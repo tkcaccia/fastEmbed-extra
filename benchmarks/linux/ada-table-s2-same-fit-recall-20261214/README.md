@@ -72,6 +72,28 @@ uses the untouched baseline timing comparisons and includes measured
 recall and observed limitations. The older nine failed receipts,
 published figures and existing scheduler jobs remain independent.
 
+## Reproduce the frozen A3 launch bindings
+
+Use the existing A3 source lock for the cohort submitted on 14 December
+2026. Ada fit jobs 1758227 and 1758229 used the read-only A2 package
+overlay built by job 1758195 and the inputs audited by job 1758197.
+The source lock is fastEmbedR `d6489386a9123960caca9f3171040eae0b594762`
+with the faissR and gpuinfo commits listed above. The original SIF
+digest is `15b600745f2ed6faba08ac0ade385ba718c54c4480e99d8bc2eefb75e2eade50`.
+
+```sh
+python3 -B prepare.py /absolute/verified/companion/checkout \
+  /absolute/new/local/a3-stage --replay-a3
+(cd /absolute/new/local/a3-stage && \
+  sha256sum --check --strict /absolute/recipe/directory/a3-replay.sha256)
+```
+
+The replay verifies the exact A3 fit and submission scripts, the A2
+build settings, and the historical report baseline from the audited
+receipts. This option produces local files for reproduction and review.
+The historical launch scripts contain their original scratch paths.
+Use the fresh-cohort recipe above to prepare a new benchmark output.
+
 ## R library selection
 
 `prepare.py` stages the R library setup used in the qualified rerun. The

@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,21 @@ def example():
 
 
 class AggregationTests(unittest.TestCase):
+    def test_publication_requires_all_published_site_runner_sources(self):
+        report = Path(__file__).resolve().parent
+        replay = runpy.run_path(str(report / "replay-workstation-figures.py"))
+        verify = replay["verify_runner_source"]
+        pins = {path: checksum for checksum, path in (
+            line.split() for line in (report.parent / "SHA256SUMS").read_text().splitlines())}
+        for site in ("linux", "mac"):
+            hashes = {name: pins[f"{site}-a1/{name}"] for name in replay["RUNNER_FILES"]}
+            verify(report, site, hashes)
+            with self.assertRaisesRegex(ValueError, "differs from published sources"):
+                verify(report, site, hashes | {"worker.R": "1" * 64})
+            del hashes["plan.py"]
+            with self.assertRaisesRegex(ValueError, "differs from published sources"):
+                verify(report, site, hashes)
+
     def test_coverage(self):
         rows = [*uncollected("linux"), *uncollected("mac")]
         cells = list(aggregate(rows))

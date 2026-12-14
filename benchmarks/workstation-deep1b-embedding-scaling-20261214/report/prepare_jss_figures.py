@@ -278,6 +278,19 @@ def handoff(companion, inputs, output, receipts_only, manuscript_source=None):
     report_dir = companion / replay.BENCHMARK
     tool = replay.renderer(report_dir)
     normalized = [(site, (inputs[site][0], inputs[site][1])) for site in PEERS]
+    provenance = {}
+    for site, (plan_path, root) in normalized:
+        lock_path = root / "campaign-lock.json"
+        need(lock_path.is_file(), f"{site} campaign lock is missing")
+        lock = json.loads(lock_path.read_text())
+        replay.verify_runner_source(report_dir, site, lock["source_code_sha256"])
+        provenance[site] = {
+            "plan_sha256": digest(plan_path), "campaign_lock_sha256": digest(lock_path),
+            **{name: lock[name] for name in (
+                "package_source", "native_library_sha256", "source_code_sha256", "system")},
+            "prefix_payload_sha256": json.loads(plan_path.read_text())["reference"][
+                "prefix_payload_sha256"],
+        }
     attempts, cells = tool.collect(normalized, receipts_only)
     eligibility(attempts, cells)
     import matplotlib
@@ -295,16 +308,6 @@ def handoff(companion, inputs, output, receipts_only, manuscript_source=None):
         written = list(tool.render(cells, figures, report_dir / "plot_style.py"))
         need(tuple(written) == replay.PLOTS, "The audited report did not render both panels")
         (evidence / "coverage.md").write_text(tool.human_table(cells, False, written), encoding="utf-8")
-        provenance = {}
-        for site, plan_root in normalized:
-            plan_path, root = plan_root
-            lock_path = root / "campaign-lock.json"
-            lock = json.loads(lock_path.read_text())
-            provenance[site] = {"plan_sha256": digest(plan_path), "campaign_lock_sha256": digest(lock_path),
-                                **{name: lock[name] for name in (
-                                    "package_source", "native_library_sha256", "source_code_sha256", "system")},
-                                "prefix_payload_sha256": json.loads(plan_path.read_text())["reference"][
-                                    "prefix_payload_sha256"]}
         meta = {"schema": "fer-jss-workstation-figures-final-v1",
                 "audited_utc": datetime.now(timezone.utc).isoformat(), "campaigns": provenance,
                 "evidence_sha256": {p.name: digest(p) for p in sorted(evidence.iterdir())},

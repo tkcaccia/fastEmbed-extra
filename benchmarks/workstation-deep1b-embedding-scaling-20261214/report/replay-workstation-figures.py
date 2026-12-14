@@ -13,6 +13,7 @@ EVIDENCE = "workstation-figures-2-3-final"
 PLOTS = ("deep1b-tsne-scale.pdf", "deep1b-umap-scale.pdf")
 MEASURED = {"measured", "single_long"}
 CENSORED = {"memory_limit", "ssd_limit", "resource_limit", "native_ram_limit", "timeout"}
+RUNNER_FILES = ("run.py", "plan.py", "worker.R", "embedding-neighbors.R")
 
 
 def digest(path):
@@ -23,6 +24,12 @@ def digest(path):
 def need(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def verify_runner_source(report_dir, site, recorded):
+    source = report_dir.parent / f"{site}-a1"
+    expected = {name: digest(source / name) for name in RUNNER_FILES}
+    need(recorded == expected, f"{site} campaign runner differs from published sources")
 
 
 def renderer(report_dir):
@@ -51,6 +58,9 @@ def load_rows(evidence):
 def replay(report_dir, evidence, output):
     meta = json.loads((evidence / "manifest.json").read_text())
     need(meta["schema"] == "fer-jss-workstation-figures-final-v1", "Wrong figure evidence schema")
+    need(set(meta["campaigns"]) == {"linux", "mac"}, "Expected both workstation source locks")
+    for site, campaign in meta["campaigns"].items():
+        verify_runner_source(report_dir, site, campaign["source_code_sha256"])
     need(set(meta["evidence_sha256"]) == {"cells.csv", "attempts.csv", "coverage.md"},
          "Incomplete figure evidence manifest")
     for name, checksum in meta["evidence_sha256"].items():

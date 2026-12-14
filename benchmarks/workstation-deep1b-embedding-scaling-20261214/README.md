@@ -104,7 +104,9 @@ Omit this option when the full JSS source is in the companion checkout.
 The handoff checks the two six-size cohorts and requires an eligible
 measurement or a verified resource, admission or time limit for every configuration.
 It stages the two figures, the LaTeX section, the compact receipts and
-the required replication updates. Use `base-source-sha256.json` to verify
+the required replication updates. The handoff and figure replay check that
+both campaign locks match the published site-specific runner files. Use
+`base-source-sha256.json` to verify
 the files this overlay replaces before applying it to a clean copy.
 Build both PDFs and refresh their page links with
 `bash manuscript/jss/build.sh release`. The five-size recordings remain
