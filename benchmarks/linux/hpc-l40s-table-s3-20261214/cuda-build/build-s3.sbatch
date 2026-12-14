@@ -9,7 +9,10 @@
 #SBATCH --job-name=fer-s3-cuda-build
 set -euo pipefail
 umask 077
-test "$#" -eq 3
+[[ $# == 3 && ${SLURM_JOB_ID:?} =~ ^[1-9][0-9]*$ &&
+   ${SLURM_JOB_PARTITION:?} == ada && ${SLURM_JOB_ACCOUNT:?} == immunology &&
+   ${SLURM_JOB_NUM_NODES:?} == 1 && ${SLURM_CPUS_PER_TASK:?} == 2 &&
+   -z ${SLURM_JOB_GPUS:-} && -z ${SLURM_STEP_GPUS:-} ]]
 controls=$(realpath -e -- "$1")
 sources=$(realpath -e -- "$2")
 destination=$(realpath -m -- "$3")

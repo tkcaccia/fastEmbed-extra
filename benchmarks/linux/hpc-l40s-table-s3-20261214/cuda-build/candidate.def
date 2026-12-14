@@ -9,6 +9,8 @@ From: @BASE@
     mkdir /opt/cagra-build-input
     tar -xf /opt/cagra-build-input.tar -C /opt/cagra-build-input
     /bin/bash /opt/cagra-build-input/build-packages.sh
+    # The child closes its script before the parent removes the NFS build tree.
+    rm -rf /opt/cagra-build-input
     rm /opt/cagra-build-input.tar
 
 %labels

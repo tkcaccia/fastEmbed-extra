@@ -51,6 +51,9 @@ exception in any displayed cell.
 
 ## Checks and permitted execution
 
+The [Ada verification record](cuda-build/ada-verification.md) links the
+corrected builder and input verifier to their completed CPU jobs.
+
 1. Re-resolve the official GitHub main commit for gpuinfo, faissR and
    fastEmbedR. Regenerate the source lock and its controls digest if
    any version advances. Create the three source archives with layout

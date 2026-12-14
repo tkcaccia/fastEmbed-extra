@@ -2,6 +2,7 @@
 # Ada input qualification only. No scientific fit is executed here.
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
 source(file.path(dirname(normalizePath(script, mustWork = TRUE)), "common.R"))
+suppressPackageStartupMessages(library(float))
 args <- commandArgs(TRUE)
 stopifnot(length(args) == 4L)
 verify <- function() {
