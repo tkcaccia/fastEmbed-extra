@@ -1,0 +1,17 @@
+gpuinfo 0.2.0
+faissR 0.1.2
+fastEmbedR 0.1
+$cuda_compiled
+[1] FALSE
+
+$cuvs_compiled
+[1] FALSE
+
+$raft_compiled
+[1] FALSE
+
+$metal_compiled
+[1] FALSE
+
+$diagnostic_only
+[1] FALSE

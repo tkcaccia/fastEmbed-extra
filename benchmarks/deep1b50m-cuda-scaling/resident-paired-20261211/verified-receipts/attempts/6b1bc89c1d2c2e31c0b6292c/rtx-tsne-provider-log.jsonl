@@ -1,0 +1,1 @@
+{"record": "allocation_terminal", "sha256": "13ddb86a4b404ab994ed27408abb4d9e2479b0198dd2e3962b72659a563a2df2", "status": "partial", "cleanup_verified": true, "cases": {"qualification": {"nvidia": {"knn": "pass", "tsne": "pass"}}, "full": {"nvidia": {"knn": "pass", "tsne": "failed"}}}, "wall_seconds": 1684.522641833988}

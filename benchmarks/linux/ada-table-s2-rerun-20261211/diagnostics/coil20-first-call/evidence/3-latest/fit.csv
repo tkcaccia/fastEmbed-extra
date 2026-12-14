@@ -1,0 +1,2 @@
+"variant","method","threads","nn_elapsed_s","index_build_s","index_search_s","input_layout","umap_elapsed_s","blas_threads_after","omp_threads_after"
+"latest","faiss_flat_l2",4,1.481,"0.0800000000000001","0.198","float32_column_major_payload_to_row_major;fitted_index_query:float32_column_major_payload_to_row_major",0.615,4,4

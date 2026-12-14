@@ -1,0 +1,134 @@
+{
+  "status": "pass",
+  "method": "knn",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 8,
+  "gpu_uuids": [
+    "GPU-CCA4B38B-9D53-8496-F13B-C54FB9EF5ED3",
+    "GPU-587CD0DD-7034-DB17-DED5-9F270BC16C6D",
+    "GPU-66638503-788D-AF2A-4773-E1C76C02F48C",
+    "GPU-FFFDD405-4F51-E3E3-F55A-0E570D7B9828",
+    "GPU-E5C992D3-A9F8-A3B4-954B-C71079D27848",
+    "GPU-3FD8FD04-040C-FFE4-F119-34590A9B6399",
+    "GPU-86D9332A-3DA0-1146-AD58-0D616991C3E5",
+    "GPU-FC2718B5-A819-1CD8-CD9F-61BC2A201B71"
+  ],
+  "phases": {
+    "input_load": 21.004,
+    "knn": 510.01,
+    "graph_export": 110.689,
+    "audit_rows": 0.00700000000006185,
+    "graph_digest": 9.09299999999996
+  },
+  "actual_backend": "cuda_cuvs_multi_cagra",
+  "fit_seconds": 510.01,
+  "timing_scope": "Public precompute_knn after resident float32 input loading",
+  "metric": "euclidean",
+  "requested_recall": 0.99,
+  "knn_provider": "faissR",
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "per_device_work": [
+    50000000,
+    50000000,
+    50000000,
+    50000000,
+    50000000,
+    50000000,
+    50000000,
+    50000000
+  ],
+  "device_reference_rows": [
+    6250000,
+    6250000,
+    6250000,
+    6250000,
+    6250000,
+    6250000,
+    6250000,
+    6250000
+  ],
+  "graph_export": {
+    "indices_path": "/tmp/deep1b-umap-pair/full/native-graph.indices.u32",
+    "distances_path": "/tmp/deep1b-umap-pair/full/native-graph.distances.f32",
+    "dtype": "uint32",
+    "distance_dtype": "float32",
+    "index_base": 1,
+    "rows": 50000000,
+    "k": 30,
+    "finite": true,
+    "nonself": true,
+    "distinct": true,
+    "sorted": true,
+    "rows_audited": 50000000,
+    "bytes_per_file": 6000000000,
+    "indices_sha256": "a38a6c70db94a28367d6f76b282076aa3603bec0fa759d81b55290b249f8246f",
+    "distances_sha256": "c262c293deb1e0d259ecaa035f1767e1a35c1f2b4dcb01be59d3bd46feec7e26"
+  },
+  "build_seconds": 256.791689578,
+  "search_seconds": 249.544684406,
+  "query_merge_seconds": null,
+  "settings": {
+    "width": 4,
+    "queue": 384,
+    "builder": "nn_descent",
+    "graph_degree": 32,
+    "intermediate_degree": 64,
+    "batch_rows": 4096,
+    "memory_limit_bytes": 2027505008640
+  },
+  "selection": {
+    "provider": "faissR",
+    "backend": "cuda",
+    "method": "cagra_width4",
+    "reason": "cuda_cagra_reference_shards_fit",
+    "shape": "general",
+    "target_recall": 0.99,
+    "cuda_cagra_admission": {
+      "fits": true,
+      "reason": "within_budget",
+      "profile_source": "shape_extrapolation",
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 4096,
+      "memory_limit_bytes": 2027505008640,
+      "free_device_bytes": 101449400320,
+      "host_available_bytes": 2027505008640,
+      "host_workspace_required_bytes": 136111600640,
+      "device_count": 8,
+      "largest_reference_shard_rows": 6250000,
+      "device_bytes_estimate": 7683096576,
+      "host_payload_bytes_upper_bound": 56461341696
+    },
+    "cuda_cagra_profile": {
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 4096,
+      "memory_limit_bytes": 2027505008640,
+      "builder": "nn_descent"
+    }
+  },
+  "search_timing": {
+    "query_read_seconds": 9.86021740899998,
+    "search_seconds": 239.684466997,
+    "merge_seconds": 42.7300610009999,
+    "query_and_merge_overlap_seconds": 42.727778451,
+    "merge_cpu_workers": 2,
+    "device_query_rows": [50000000, 50000000, 50000000, 50000000, 50000000, 50000000, 50000000, 50000000],
+    "device_query_seconds": [199.684156933001, 201.317318531, 203.777957661, 206.435681836, 209.522937549001, 210.395284012002, 209.468087204999, 210.520921725999]
+  },
+  "build_timing": {
+    "device_build_seconds": [256.791689578, 255.920548213, 256.581478438, 256.303584417, 253.637317484, 252.773691117, 254.600400908, 254.07086427],
+    "device_upload_seconds": [1.116347116, 1.116171772, 1.116635893, 1.116007758, 1.116246632, 1.116463698, 1.116770896, 1.117285727]
+  }
+}

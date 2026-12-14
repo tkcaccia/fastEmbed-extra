@@ -1,0 +1,32 @@
+{
+  "backend": "cpu",
+  "bins_per_axis": 1024,
+  "color_transform": "log10(1 + rows per bin)",
+  "coordinate_audit_sha256": "fe95a7c3885e70d3cffc665e9b8962759b4126f97f9439b4b8c4db54c9c7f6ab",
+  "coordinate_bytes": 8000000000,
+  "coordinate_sha256": "07ef593e4a413cd56902645711e1d61d711047efe76dea200d220491ccd0108b",
+  "dataset": "Deep1B 1B, original graph",
+  "dimensions": 2,
+  "grid_dtype": "little-endian uint64",
+  "grid_sha256": "a0bd2ae7563e2684916a85b4239c29d8edd63690fbe73c67fc7e9c1bbe940044",
+  "hardware": "Intel Xeon Gold 6442Y, 40 fit cores",
+  "input_extent": [
+    -81.34378051757812,
+    86.08175659179688,
+    -81.44417572021484,
+    80.3257064819336
+  ],
+  "max_bin_count": 1648485,
+  "method": "umap",
+  "points_counted": 1000000000,
+  "rendered_extent": [
+    -83.5203125,
+    88.25828857421875,
+    -86.44853515625,
+    85.33006591796875
+  ],
+  "rows": 1000000000,
+  "sampling": false,
+  "status": "verified_full_extent",
+  "storage": "resident"
+}

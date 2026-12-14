@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "cleanup_verified": true,
+  "cases": {
+    "qualification": {
+      "native": {
+        "knn": "pass",
+        "umap": "pass"
+      }
+    },
+    "full": {
+      "native": {
+        "knn": "pass",
+        "umap": "pass"
+      }
+    }
+  },
+  "wall_seconds": 1176.5335429360275
+}

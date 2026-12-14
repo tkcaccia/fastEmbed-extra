@@ -1,0 +1,91 @@
+{
+  "stage": "umap",
+  "method": "umap",
+  "rows": 50000000,
+  "started_utc": "2026-12-11T08:57:08.757671+00:00",
+  "storage": "resident",
+  "n_features": 96,
+  "k": 30,
+  "epochs": 200,
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "plan_sha256": "bcabbfa360dda576f66e0939116d5fe68970e70136035879cd4ef329f695b125",
+  "worker_sha256": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "omp_threads": "8",
+  "versions": {
+    "cuml": "26.12.00",
+    "cuvs": "26.12.00",
+    "cupy": "14.2.0"
+  },
+  "devices": [
+    {
+      "id": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    }
+  ],
+  "gpu_count": 1,
+  "cuda_driver": 13050,
+  "cuda_runtime": 12090,
+  "visible_devices": "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7",
+  "input_materialization_seconds": 4.612566288997186,
+  "actual_backend": "cuda_cuml_umap_precomputed_knn",
+  "fit_seconds": 254.75421454000025,
+  "graph_materialization_seconds": 4.379847149000852,
+  "initializer_load_seconds": 0.13326738600153476,
+  "graph_build_gpu_count": 2,
+  "fit_gpu_count": 1,
+  "export_and_audit_seconds": 7.413286710001557,
+  "init_sha256": "eb1f7053ee70e4353e53fa23e46c5a0293a79ff72a8b9a2f2fce8f533269f1ec",
+  "controls": {
+    "n_neighbors": 31,
+    "n_components": 2,
+    "metric": "euclidean",
+    "min_dist": 0.1,
+    "spread": 1.0,
+    "learning_rate": 1.0,
+    "repulsion_strength": 1.0,
+    "negative_sample_rate": 5,
+    "random_state": 42,
+    "force_serial_epochs": false
+  },
+  "initialization": {
+    "method": "supplied_float32",
+    "rescaled": false
+  },
+  "graph": {
+    "rows": 50000000,
+    "observed_coo_shape": [
+      50000000,
+      50000000
+    ],
+    "directed_edges": 2599135208,
+    "finite_weights": true
+  },
+  "layout_path": "/tmp/deep1b-umap-pair/full/nvidia-umap/layout.f32",
+  "layout_sha256": "ac6cd69ab74c7eb381de59233f89de7c29ab4184636fc3580546174fbf7148d4",
+  "coordinate_bytes": 400000000,
+  "finite_rows": 50000000,
+  "coordinate_min": [
+    -22.01763153076172,
+    -22.83033561706543
+  ],
+  "coordinate_max": [
+    21.738018035888672,
+    22.851139068603516
+  ],
+  "timing_scope": "Public cuML fit_transform with precomputed KNN and supplied initialization",
+  "status": "pass",
+  "completed_utc": "2026-12-11T09:01:41.883279+00:00",
+  "peak_rss_bytes": 101463687168
+}

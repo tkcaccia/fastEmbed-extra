@@ -1,0 +1,21 @@
+R version 4.6.1 (2026-06-24)
+Platform: x86_64-conda-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS/LAPACK: /tmp/fastembedr-scaling-runtime/r/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] float_0.3-4    fastEmbedR_0.1
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.1 tools_4.6.1    Rcpp_1.1.2    

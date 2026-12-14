@@ -1,0 +1,10 @@
+dataset	runner	method	seed	workers	timeout_s
+Macosko2015_retina	r	fastembedr_tsne	42	4	1500
+Macosko2015_retina	r	fastembedr_umap	42	4	1500
+Macosko2015_retina	r	fastembedr_umap_binary	42	4	1500
+Macosko2015_retina	r	fastembedr_tsne	43	4	1500
+Macosko2015_retina	r	fastembedr_umap	43	4	1500
+Macosko2015_retina	r	fastembedr_umap_binary	43	4	1500
+Macosko2015_retina	r	fastembedr_tsne	44	4	1500
+Macosko2015_retina	r	fastembedr_umap	44	4	1500
+Macosko2015_retina	r	fastembedr_umap_binary	44	4	1500

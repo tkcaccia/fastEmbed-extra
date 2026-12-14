@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "nvidia-knn",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 1515.0527342829737,
+  "peak_group_ram_bytes": 80932937728,
+  "peak_worker_rss_bytes": [
+    81243303936
+  ],
+  "work_disk_baseline_bytes": 20000010240,
+  "peak_work_disk_bytes": 38813597696,
+  "work_disk_final_bytes": 38600146944,
+  "sampled_fit_ram_bytes": 80932937728,
+  "peak_device_vram_mib": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 13011
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 13011
+  },
+  "sampled_fit_vram_sum_mib": 13011,
+  "sampled_process_vram_sum_mib": 13011,
+  "gpu_active_fit_samples": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 567
+  },
+  "idle_device_vram_mib": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 0
+  },
+  "device_activity_evidence": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": "sampled_utilization"
+  }
+}

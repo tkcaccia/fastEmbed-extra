@@ -1,0 +1,15 @@
+{
+  "schema": "figure4/rtx-tsne-join/1",
+  "original_job_id": "6b1bb3b77e960a4a6337de04",
+  "original_archive_sha256": "1e60f79ebe4c9826c0c68150c6fa940d0e07448b20d6c6fc18f2c85f8406b29a",
+  "retry_job_id": "6b1bc89c1d2c2e31c0b6292c",
+  "retry_archive_sha256": "b41117e65fc16c2f062632cf4f5c688090671f1db7d99dea4c0b6baf363518bb",
+  "retry_proof_sha256": "6fa429c7472890bda6a51da2059d8ba54c3d0648ae44f91c415829ada90d9c47",
+  "source_lock_sha256": "d2b0aa97eefc5bfaed42960b843a9707d9e4cab23e8eae0106a09dbf7270aa12",
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "worker_sha256": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+  "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "original_driver": "620.73.04",
+  "retry_driver": "620.73.04",
+  "status": "cuda_memory_limit"
+}

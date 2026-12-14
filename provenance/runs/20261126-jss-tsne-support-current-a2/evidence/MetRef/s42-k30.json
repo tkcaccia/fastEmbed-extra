@@ -1,0 +1,28 @@
+{
+  "dataset": "MetRef",
+  "n": 873,
+  "p": 375,
+  "seed": 42,
+  "width": 30,
+  "perplexity": 30,
+  "input_sha256": "b98114c6435544dfb7c9df991bf28dc5d7321567a7165bfef6715cfaef152929",
+  "fit_seconds": 3.523,
+  "prepared_load_seconds": 0.004,
+  "rss_before_fit_kib": 289084,
+  "rss_through_fit_kib": 294800,
+  "config": {
+    "backend": "cpu",
+    "early_exaggeration_iter": 250,
+    "n_iter": 500,
+    "negative_gradient_method": "fft",
+    "affinity_support_k": 30
+  },
+  "quality": [
+    {
+      "trustworthiness": 0.848427007379261,
+      "preserve_at_30": 0.442688048873616,
+      "label_knn_accuracy": 0.672394043528064
+    }
+  ],
+  "quality_rows": 873
+}

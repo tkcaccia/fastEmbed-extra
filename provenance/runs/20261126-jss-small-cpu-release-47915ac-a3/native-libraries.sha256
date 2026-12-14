@@ -1,0 +1,4 @@
+cc49e783ed2a3569934bdab82f0c223aa309de151ec50b3c5f298ddb1c7c2836  lib/baseline/gpuinfo/libs/gpuinfo.so
+5aea0a41005e3ab09eb1811d4cd6e492d1d36bbddac7de0d66082fb9f303f93f  lib/baseline/faissR/libs/faissR.so
+47e254294a23effa062b5d7c682357417868eb7ccb0e3de6b564e12cab63d68b  lib/baseline/fastEmbedR/libs/fastEmbedR.so
+2faeb77f567d2228ca1fd4997011a61f33d6b6a6b53ce9bbef32417eff7d81a8  lib/candidate/fastEmbedR/libs/fastEmbedR.so

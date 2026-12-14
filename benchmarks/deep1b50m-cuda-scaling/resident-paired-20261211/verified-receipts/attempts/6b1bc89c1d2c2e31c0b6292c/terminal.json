@@ -1,0 +1,19 @@
+{
+  "status": "partial",
+  "cleanup_verified": true,
+  "cases": {
+    "qualification": {
+      "nvidia": {
+        "knn": "pass",
+        "tsne": "pass"
+      }
+    },
+    "full": {
+      "nvidia": {
+        "knn": "pass",
+        "tsne": "failed"
+      }
+    }
+  },
+  "wall_seconds": 1684.522641833988
+}

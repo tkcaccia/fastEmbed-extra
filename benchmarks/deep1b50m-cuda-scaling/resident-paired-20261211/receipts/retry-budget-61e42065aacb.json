@@ -1,0 +1,13 @@
+{
+  "authorized_usd": "104.00",
+  "previous_guarded_ceiling_usd": "100.266631",
+  "single_rtx_cuml_retry_ceiling_usd": "2.520815",
+  "aggregate_ceiling_usd": "102.787446",
+  "remaining_reservation_usd": "1.212554",
+  "runner_archive_sha256": "61e42065aacbf561dcd14deea4f9205c700da12c42404cb0240bbecf7d26bd31",
+  "methods": [
+    "knn",
+    "tsne"
+  ],
+  "figure_hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+}

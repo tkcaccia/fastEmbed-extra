@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+__pycache__/
+*.pyc
+/manuscript/jss/*.aux
+/manuscript/jss/*.blg
+/manuscript/jss/*.log
+/manuscript/jss/*.out
+/manuscript/jss/*.build.txt
+/manuscript/jss/*.bib-build.txt

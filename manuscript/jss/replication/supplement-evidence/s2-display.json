@@ -1,0 +1,353 @@
+{
+  "PCA": {
+    "methods": [
+      "fastembedr_pca",
+      "irlba_pca",
+      "sklearn_pca"
+    ],
+    "rows": [
+      {
+        "dataset": "MetRef",
+        "cells": {
+          "fastembedr_pca": "0.052",
+          "irlba_pca": "0.708",
+          "sklearn_pca": "0.079"
+        }
+      },
+      {
+        "dataset": "USPS",
+        "cells": {
+          "fastembedr_pca": "0.117",
+          "irlba_pca": "0.593",
+          "sklearn_pca": "0.087"
+        }
+      },
+      {
+        "dataset": "Tabula Muris",
+        "cells": {
+          "fastembedr_pca": "0.174",
+          "irlba_pca": "1.882",
+          "sklearn_pca": "0.360"
+        }
+      },
+      {
+        "dataset": "Macosko retina",
+        "cells": {
+          "fastembedr_pca": "0.178",
+          "irlba_pca": "1.380",
+          "sklearn_pca": "0.185"
+        }
+      },
+      {
+        "dataset": "flow18",
+        "cells": {
+          "fastembedr_pca": "0.245",
+          "irlba_pca": "2.527",
+          "sklearn_pca": "0.689"
+        }
+      },
+      {
+        "dataset": "mass41",
+        "cells": {
+          "fastembedr_pca": "0.251",
+          "irlba_pca": "55.562",
+          "sklearn_pca": "0.893"
+        }
+      },
+      {
+        "dataset": "COIL-20",
+        "cells": {
+          "fastembedr_pca": "0.317",
+          "irlba_pca": "1.508",
+          "sklearn_pca": "0.313"
+        }
+      },
+      {
+        "dataset": "Fashion-MNIST",
+        "cells": {
+          "fastembedr_pca": "0.381",
+          "irlba_pca": "2.334",
+          "sklearn_pca": "0.715"
+        }
+      },
+      {
+        "dataset": "MNIST",
+        "cells": {
+          "fastembedr_pca": "0.496",
+          "irlba_pca": "3.057",
+          "sklearn_pca": "1.016"
+        }
+      },
+      {
+        "dataset": "FlowRepository",
+        "cells": {
+          "fastembedr_pca": "2.165",
+          "irlba_pca": "639.540",
+          "sklearn_pca": "13.306"
+        }
+      },
+      {
+        "dataset": "ImageNet",
+        "cells": {
+          "fastembedr_pca": "11.124",
+          "irlba_pca": "103.056",
+          "sklearn_pca": "22.987"
+        }
+      }
+    ]
+  },
+  "t-SNE": {
+    "methods": [
+      "fastembedr_tsne",
+      "fitsne",
+      "rtsne",
+      "sklearn_tsne",
+      "python_opentsne"
+    ],
+    "rows": [
+      {
+        "dataset": "COIL-20",
+        "cells": {
+          "fastembedr_tsne": "5.078",
+          "fitsne": "14.538",
+          "rtsne": "11.308",
+          "sklearn_tsne": "3.157",
+          "python_opentsne": "53.807"
+        }
+      },
+      {
+        "dataset": "USPS",
+        "cells": {
+          "fastembedr_tsne": "5.823",
+          "fitsne": "7.201",
+          "rtsne": "15.361",
+          "sklearn_tsne": "41.545",
+          "python_opentsne": "75.288"
+        }
+      },
+      {
+        "dataset": "MetRef",
+        "cells": {
+          "fastembedr_tsne": "5.916",
+          "fitsne": "5.701",
+          "rtsne": "1.528",
+          "sklearn_tsne": "2.351",
+          "python_opentsne": "28.772"
+        }
+      },
+      {
+        "dataset": "Tabula Muris",
+        "cells": {
+          "fastembedr_tsne": "28.075",
+          "fitsne": "55.852",
+          "rtsne": "99.861",
+          "sklearn_tsne": "682.769",
+          "python_opentsne": "238.851"
+        }
+      },
+      {
+        "dataset": "Fashion-MNIST",
+        "cells": {
+          "fastembedr_tsne": "34.558",
+          "fitsne": "120.453",
+          "rtsne": "428.536",
+          "sklearn_tsne": "497.196",
+          "python_opentsne": "145.710"
+        }
+      },
+      {
+        "dataset": "MNIST",
+        "cells": {
+          "fastembedr_tsne": "51.230",
+          "fitsne": "108.252",
+          "rtsne": "1346.706",
+          "sklearn_tsne": "925.282",
+          "python_opentsne": "198.196"
+        }
+      },
+      {
+        "dataset": "mass41",
+        "cells": {
+          "fastembedr_tsne": "193.471",
+          "fitsne": "677.016",
+          "rtsne": "3572.949",
+          "sklearn_tsne": "2 h limit",
+          "python_opentsne": "697.410"
+        }
+      },
+      {
+        "dataset": "flow18",
+        "cells": {
+          "fastembedr_tsne": "260.875",
+          "fitsne": "800.244",
+          "rtsne": "2870.750",
+          "sklearn_tsne": "2 h limit",
+          "python_opentsne": "1082.475"
+        }
+      },
+      {
+        "dataset": "ImageNet",
+        "cells": {
+          "fastembedr_tsne": "636.154",
+          "fitsne": "3300.497",
+          "rtsne": "2 h limit",
+          "sklearn_tsne": "2 h limit",
+          "python_opentsne": "1539.425"
+        }
+      },
+      {
+        "dataset": "FlowRepository",
+        "cells": {
+          "fastembedr_tsne": "1778.726",
+          "fitsne": "4437.643†",
+          "rtsne": "2 h limit",
+          "sklearn_tsne": "2 h limit",
+          "python_opentsne": "5682.559†"
+        }
+      },
+      {
+        "dataset": "Macosko retina",
+        "cells": {
+          "fastembedr_tsne": "KNN guard",
+          "fitsne": "45.069",
+          "rtsne": "55.427",
+          "sklearn_tsne": "392.903",
+          "python_opentsne": "110.575"
+        }
+      }
+    ]
+  },
+  "UMAP": {
+    "methods": [
+      "fastembedr_umap",
+      "fastembedr_umap_binary",
+      "uwot",
+      "uwot_fast_sgd",
+      "r_umap",
+      "python_umap"
+    ],
+    "rows": [
+      {
+        "dataset": "MetRef",
+        "cells": {
+          "fastembedr_umap": "1.005",
+          "fastembedr_umap_binary": "1.235",
+          "uwot": "2.499",
+          "uwot_fast_sgd": "1.865",
+          "r_umap": "6.211",
+          "python_umap": "15.959"
+        }
+      },
+      {
+        "dataset": "COIL-20",
+        "cells": {
+          "fastembedr_umap": "1.115",
+          "fastembedr_umap_binary": "1.339",
+          "uwot": "17.026",
+          "uwot_fast_sgd": "24.483",
+          "r_umap": "182.808",
+          "python_umap": "18.265"
+        }
+      },
+      {
+        "dataset": "USPS",
+        "cells": {
+          "fastembedr_umap": "2.943",
+          "fastembedr_umap_binary": "8.542",
+          "uwot": "7.812",
+          "uwot_fast_sgd": "5.492",
+          "r_umap": "137.215",
+          "python_umap": "21.633"
+        }
+      },
+      {
+        "dataset": "Tabula Muris",
+        "cells": {
+          "fastembedr_umap": "17.922",
+          "fastembedr_umap_binary": "61.634",
+          "uwot": "71.386",
+          "uwot_fast_sgd": "43.975",
+          "r_umap": "1024.364",
+          "python_umap": "85.517"
+        }
+      },
+      {
+        "dataset": "Fashion-MNIST",
+        "cells": {
+          "fastembedr_umap": "22.028",
+          "fastembedr_umap_binary": "57.137",
+          "uwot": "62.443",
+          "uwot_fast_sgd": "46.680",
+          "r_umap": "2906.197",
+          "python_umap": "67.000"
+        }
+      },
+      {
+        "dataset": "MNIST",
+        "cells": {
+          "fastembedr_umap": "28.287",
+          "fastembedr_umap_binary": "59.783",
+          "uwot": "78.279",
+          "uwot_fast_sgd": "56.159",
+          "r_umap": "2409.981",
+          "python_umap": "82.623"
+        }
+      },
+      {
+        "dataset": "mass41",
+        "cells": {
+          "fastembedr_umap": "247.376",
+          "fastembedr_umap_binary": "784.825",
+          "uwot": "1334.748",
+          "uwot_fast_sgd": "359.315",
+          "r_umap": "2 h limit",
+          "python_umap": "2111.189"
+        }
+      },
+      {
+        "dataset": "flow18",
+        "cells": {
+          "fastembedr_umap": "332.379",
+          "fastembedr_umap_binary": "718.272",
+          "uwot": "1970.625",
+          "uwot_fast_sgd": "768.851",
+          "r_umap": "2 h limit",
+          "python_umap": "1906.499"
+        }
+      },
+      {
+        "dataset": "ImageNet",
+        "cells": {
+          "fastembedr_umap": "761.365",
+          "fastembedr_umap_binary": "1612.440",
+          "uwot": "2900.989",
+          "uwot_fast_sgd": "1939.191",
+          "r_umap": "2 h limit",
+          "python_umap": "5084.329†"
+        }
+      },
+      {
+        "dataset": "FlowRepository",
+        "cells": {
+          "fastembedr_umap": "1687.379",
+          "fastembedr_umap_binary": "6927.307†",
+          "uwot": "2 h limit",
+          "uwot_fast_sgd": "6120.141†",
+          "r_umap": "2 h limit",
+          "python_umap": "2 h limit"
+        }
+      },
+      {
+        "dataset": "Macosko retina",
+        "cells": {
+          "fastembedr_umap": "KNN guard",
+          "fastembedr_umap_binary": "KNN guard",
+          "uwot": "31.362",
+          "uwot_fast_sgd": "13.991",
+          "r_umap": "513.716",
+          "python_umap": "48.426"
+        }
+      }
+    ]
+  }
+}

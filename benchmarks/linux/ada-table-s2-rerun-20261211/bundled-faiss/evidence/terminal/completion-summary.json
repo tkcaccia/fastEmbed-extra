@@ -1,0 +1,11 @@
+{
+  "planned_assignments": 462,
+  "method_cells": 154,
+  "qualification_passed": true,
+  "dispositions": {
+    "pass": 407,
+    "fit_time_limit": 36,
+    "not_run_replication_policy": 10,
+    "failed": 9
+  }
+}

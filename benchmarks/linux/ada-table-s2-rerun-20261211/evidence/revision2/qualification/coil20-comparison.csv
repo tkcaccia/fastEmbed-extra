@@ -1,0 +1,5 @@
+dataset,runner,method,matched_seeds,baseline_statuses,rerun_statuses,baseline_backends,rerun_backends,rerun_nonpass_for_baseline_pass,slowdown_class,baseline_matched_median_seconds,rerun_matched_median_seconds,difference_seconds,ratio,percent_change,slower_matched_seeds,slower_than_threshold
+COIL20,r,fastembedr_pca,42 43 44,pass pass pass,pass pass pass,cpu_rsvd,cpu_rsvd,,relative_increase_below_absolute_threshold,0.335,0.403,0.068,1.2029850746268658,20.298507462686576,3,False
+COIL20,r,fastembedr_tsne,42 43 44,pass pass pass,pass pass pass,cpu,cpu,,no_material_slowdown,5.432,6.234,0.8019999999999996,1.147643593519882,14.76435935198821,3,False
+COIL20,r,fastembedr_umap,42 43 44,pass pass pass,pass pass pass,cpu,cpu,,relative_increase_below_absolute_threshold,1.113,1.934,0.821,1.737646001796945,73.76460017969451,3,False
+COIL20,r,fastembedr_umap_binary,42 43 44,pass pass pass,pass pass pass,cpu,cpu,,relative_increase_below_absolute_threshold,1.421,2.223,0.8019999999999998,1.5643912737508796,56.43912737508796,3,False

@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "method": "tsne",
+  "storage": "resident",
+  "rows": 1000000,
+  "dimensions": 96,
+  "gpu_count": 4,
+  "gpu_uuids": [
+    "GPU-A63A6560-C6EB-14E3-843A-EDAB0D9C2569",
+    "GPU-B1CAB9A1-2CEB-6355-03C1-4ED6268773A8",
+    "GPU-32A1A8A3-6C2A-C1E6-E98B-71836FBE156B",
+    "GPU-06A0FFA8-60F8-70BF-BBB0-537D17C53306"
+  ],
+  "phases": {
+    "graph_validation": 0.629,
+    "neighbor_repair": 0.0209999999999999,
+    "graph_materialization": 2.301,
+    "initialization_load": 0.0800000000000001,
+    "optimizer": 4.166
+  },
+  "actual_backend": "cuda_resident_coordinated_nccl",
+  "fit_seconds": 7.197,
+  "timing_scope": "Resident t-SNE from supplied KNN with initialization",
+  "output_audit": {
+    "rows": 1000000,
+    "dimensions": 2,
+    "bytes": 8000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-1.20776128768921, -2.40092825889587],
+    "maximum": [0.492240995168686, 1.45926558971405]
+  },
+  "layout_sha256": "a711b6158b356e7f8d5b4d2b86b24a19d3ad3154a25f323900d51fb83bd765de",
+  "per_device_work": [
+    7500000,
+    7500000,
+    7500000,
+    7500000
+  ],
+  "native_stage_seconds": {
+    "context_create": 2.971427276,
+    "knn_shard_upload": 0.066463061,
+    "knn_shard_ready": 0.002123796,
+    "layout_upload": 0.00793108,
+    "iteration_begin": 0.000804099,
+    "iteration_attract": 0.0002417,
+    "iteration_finish": 0.129418166,
+    "layout_download": 0.000731112,
+    "output_convert": 0.010097246
+  },
+  "early_exaggeration_iter": 5,
+  "normal_iterations": 5,
+  "neighbor_repair": {
+    "method": "tsne",
+    "slots": 2,
+    "changed_rows": 0,
+    "status": "no_eligible_rows",
+    "metadata": {
+      "slots": 2,
+      "changed_rows": 0,
+      "groups": 0,
+      "scanned_zero_rows": 0,
+      "search_passes": 0,
+      "search_backend": "cpu_exact"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "native-umap",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 9.317213797010481,
+  "peak_group_ram_bytes": 2372354048,
+  "peak_worker_rss_bytes": [
+    2365935616
+  ],
+  "work_disk_baseline_bytes": 648175616,
+  "peak_work_disk_bytes": 656224256,
+  "work_disk_final_bytes": 656224256,
+  "sampled_fit_ram_bytes": 2372354048,
+  "peak_device_vram_mib": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": 1399
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": 1399
+  },
+  "sampled_fit_vram_sum_mib": 1399,
+  "sampled_process_vram_sum_mib": 1399,
+  "gpu_active_fit_samples": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": 1
+  },
+  "idle_device_vram_mib": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": 0
+  },
+  "device_activity_evidence": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": "sampled_utilization"
+  }
+}

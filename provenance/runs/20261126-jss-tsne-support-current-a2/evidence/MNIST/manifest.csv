@@ -1,0 +1,2 @@
+"dataset","n","p","source_n","quality_n","perplexity","n_neighbors","full_source","source_sha256","feature_sha256","selected_rows_sha256"
+"MNIST",70000,784,70000,2000,30,30,TRUE,"0e1fefab430cded89c2c36871540aea87deee1a1316e1a7d6ea4d31c07f835b0","778d3f6cdc9365dd0e52bce14ea3b39cde420ba1c1dd3e82616b34a55defb071","e1f7b030fd66adf7aadd7b7df754db5815fbc5741e8783fde2ce9335114e418b"

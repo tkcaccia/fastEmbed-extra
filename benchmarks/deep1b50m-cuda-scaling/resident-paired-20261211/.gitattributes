@@ -1,0 +1,8 @@
+# Preserve bytes used by archive, receipt and output checksums.
+verified-receipts/** -text
+runner-source/** -text
+runtime/** -text
+*.csv -text whitespace=cr-at-eol
+runner-source/shared/admission.patch -whitespace
+runner-source/shared/native/coordinated-umap-admission.R -whitespace
+runtime/blackwell-overlay/terminal/sessionInfo.txt -whitespace

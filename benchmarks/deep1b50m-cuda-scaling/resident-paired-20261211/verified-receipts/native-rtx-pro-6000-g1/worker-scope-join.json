@@ -1,0 +1,21 @@
+{
+  "schema": "figure4/worker-scope-join/1",
+  "retry_job_id": "6b1bc4927e960a4a63382c12",
+  "retry_archive_sha256": "d4bab36facd4d9e7afeb55780618f427808bca3a7a7d8acb11f371991b4324e5",
+  "retry_runtime_sha256": "9ee2c95dbf49b57481df9b0fb1fab170148849425d11157c05903df3b746846f",
+  "donor_job_id": "6b1bbbb11d2c2e31c0b5ea0f",
+  "donor_archive_sha256": "023411a76f5c619084438d4e40cd401827600d09ff09e45dab014b6a90834266",
+  "donor_runtime_sha256": "bd90b5f13d4eb733be96136bb6bbaeef6f7a93d8aa11fde719da1ee285c795e5",
+  "donor_proof_sha256": "c9d4b894b23eeb97319270f014a3b0b21335cf0ac44fdf8d2c1015421c3bebdf",
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "matching_source_lock_sha256": "d2b0aa97eefc5bfaed42960b843a9707d9e4cab23e8eae0106a09dbf7270aa12",
+  "donor_tsne_graph": {
+    "indices_sha256": "87f38174dd9786b6da24213747715e445218a7324abf65f7121442e9661fd71a",
+    "distances_sha256": "9bc55bd91b62b58eaec764c33bc15721cab24678b2e6db71de9d325589d530aa"
+  },
+  "methods": [
+    "pca",
+    "tsne"
+  ],
+  "allocation_cleanup_proof_available_for_donor": false
+}

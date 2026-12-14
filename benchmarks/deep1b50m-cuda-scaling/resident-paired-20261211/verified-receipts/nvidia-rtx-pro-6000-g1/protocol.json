@@ -1,0 +1,49 @@
+{
+  "gpus": [
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f"
+  ],
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "row_limit": 50000000,
+  "quality_rows": 2000,
+  "audit_queries": 128,
+  "holdout_queries": 64,
+  "seed": 42,
+  "epochs": 200,
+  "qualification_epochs": 8,
+  "k": 30,
+  "recall_target_native": 0.99,
+  "graph": "fuzzy",
+  "learning_rate": 1,
+  "min_dist": 0.1,
+  "spread": 1,
+  "negative_sample_rate": 5,
+  "arm": "nvidia",
+  "image": "docker.io/rapidsai/base@sha256:4e22c5f87283ebe51d7e52e9a26931ee1d8b7d2e14cb5b8f2ff544b5d558a422",
+  "hardware": "rtx-pro-6000",
+  "requested_gpu_count": 1,
+  "methods": [
+    "knn",
+    "pca",
+    "umap"
+  ],
+  "storage": "resident",
+  "tsne_iterations": [
+    250,
+    500
+  ],
+  "nvidia_tsne_devices": 1,
+  "nvidia_umap_layout_devices": 1,
+  "worker_ratio_threshold": 1.2,
+  "max_trustworthiness_drop": 0.01,
+  "max_preservation_drop": 0.02,
+  "timing_scope": "worker wall clock includes each workflow's import, export and audits"
+}

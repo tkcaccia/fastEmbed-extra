@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{t-SNE sensitivity to neighbor support on four data sets.
+Both widths drew from the same precomputed neighbor candidates and used the
+same starting coordinates. Each call used four host threads,
+250 early-exaggeration iterations, and 500 normal iterations.
+Times are medians across the data-set medians of five timed calls at seed 4.
+Quality per data set is the median across seeds 4, 17, and 29.
+Differences are medians of within-data-set changes from $k=P$ to $k=3P$.}
+\label{tab:support-width}
+\vspace{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{Time (s)} & \multicolumn{3}{c}{Paired difference} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Backend & $P$ & Data sets & $k=P$ & $k=3P$ & Time (s) & Trust@30 & Preserve@30 \\
+\midrule
+CPU & 10 & 4 & 7.905 & 7.399 & +0.083 & -0.018 & -0.025 \\
+CPU & 20 & 4 & 7.332 & 7.729 & +0.396 & -0.014 & -0.021 \\
+CPU & 30 & 4 & 7.324 & 7.927 & +0.111 & -0.013 & -0.026 \\
+CUDA & 10 & 4 & 0.054 & 0.066 & +0.012 & -0.013 & -0.012 \\
+CUDA & 20 & 4 & 0.060 & 0.090 & +0.030 & -0.011 & -0.010 \\
+CUDA & 30 & 4 & 0.067 & 0.115 & +0.049 & -0.011 & -0.014 \\
+\bottomrule
+\end{tabular}
+\end{table}

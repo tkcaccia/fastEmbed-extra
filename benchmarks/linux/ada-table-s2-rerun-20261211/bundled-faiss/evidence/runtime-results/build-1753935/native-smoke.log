@@ -1,0 +1,130 @@
+./faissR/CITATION: OK
+./faissR/COPYRIGHTS: OK
+./faissR/DESCRIPTION: OK
+./faissR/FAISS-APACHE-LICENSE: OK
+./faissR/FAISS-LICENSE: OK
+./faissR/FAISS-METAL-LICENSE: OK
+./faissR/FAISS-MLX-LICENSE: OK
+./faissR/INDEX: OK
+./faissR/LICENSE: OK
+./faissR/Meta/Rd.rds: OK
+./faissR/Meta/features.rds: OK
+./faissR/Meta/hsearch.rds: OK
+./faissR/Meta/links.rds: OK
+./faissR/Meta/nsInfo.rds: OK
+./faissR/Meta/package.rds: OK
+./faissR/NAMESPACE: OK
+./faissR/NEWS.md: OK
+./faissR/R/faissR: OK
+./faissR/R/faissR.rdb: OK
+./faissR/R/faissR.rdx: OK
+./faissR/README.md: OK
+./faissR/THIRD-PARTY-NOTICES: OK
+./faissR/THIRD_PARTY_LICENSES.md: OK
+./faissR/help/AnIndex: OK
+./faissR/help/aliases.rds: OK
+./faissR/help/faissR.rdb: OK
+./faissR/help/faissR.rdx: OK
+./faissR/help/paths.rds: OK
+./faissR/html/00Index.html: OK
+./faissR/html/R.css: OK
+./faissR/include/faissR_api.h: OK
+./faissR/include/faissR_api_v1.h: OK
+./faissR/libs/faissR.so: OK
+./faissR/licenses/DLPACK-LICENSE.txt: OK
+./fastEmbedR/ALGORITHMIC_REFERENCES.md: OK
+./fastEmbedR/COPYRIGHTS: OK
+./fastEmbedR/DESCRIPTION: OK
+./fastEmbedR/INDEX: OK
+./fastEmbedR/LICENSE: OK
+./fastEmbedR/LICENSES/APPLESILICONFFT-LICENSE: OK
+./fastEmbedR/LICENSES/CUVS-LICENSE: OK
+./fastEmbedR/LICENSES/DLPACK-LICENSE: OK
+./fastEmbedR/LICENSES/FAISS-LICENSE: OK
+./fastEmbedR/LICENSES/FAISS-MLX-LICENSE: OK
+./fastEmbedR/LICENSES/FAISSR-LICENSE: OK
+./fastEmbedR/LICENSES/FASTEMBEDR-LICENSE: OK
+./fastEmbedR/LICENSES/FASTPLS-LICENSE: OK
+./fastEmbedR/LICENSES/NETWORKIT-LICENSE: OK
+./fastEmbedR/LICENSES/README.md: OK
+./fastEmbedR/Meta/Rd.rds: OK
+./fastEmbedR/Meta/features.rds: OK
+./fastEmbedR/Meta/hsearch.rds: OK
+./fastEmbedR/Meta/links.rds: OK
+./fastEmbedR/Meta/nsInfo.rds: OK
+./fastEmbedR/Meta/package.rds: OK
+./fastEmbedR/NAMESPACE: OK
+./fastEmbedR/NEWS.md: OK
+./fastEmbedR/NOTICE: OK
+./fastEmbedR/R/fastEmbedR: OK
+./fastEmbedR/R/fastEmbedR.rdb: OK
+./fastEmbedR/R/fastEmbedR.rdx: OK
+./fastEmbedR/README.md: OK
+./fastEmbedR/THIRD_PARTY_DEPENDENCIES.json: OK
+./fastEmbedR/examples/jss_manuscript.R: OK
+./fastEmbedR/examples/mloss_canonical_api.R: OK
+./fastEmbedR/help/AnIndex: OK
+./fastEmbedR/help/aliases.rds: OK
+./fastEmbedR/help/fastEmbedR.rdb: OK
+./fastEmbedR/help/fastEmbedR.rdx: OK
+./fastEmbedR/help/paths.rds: OK
+./fastEmbedR/html/00Index.html: OK
+./fastEmbedR/html/R.css: OK
+./fastEmbedR/libs/fastEmbedR.so: OK
+./gpuinfo/DESCRIPTION: OK
+./gpuinfo/INDEX: OK
+./gpuinfo/LICENSE: OK
+./gpuinfo/Meta/Rd.rds: OK
+./gpuinfo/Meta/features.rds: OK
+./gpuinfo/Meta/hsearch.rds: OK
+./gpuinfo/Meta/links.rds: OK
+./gpuinfo/Meta/nsInfo.rds: OK
+./gpuinfo/Meta/package.rds: OK
+./gpuinfo/NAMESPACE: OK
+./gpuinfo/NEWS.md: OK
+./gpuinfo/R/gpuinfo: OK
+./gpuinfo/R/gpuinfo.rdb: OK
+./gpuinfo/R/gpuinfo.rdx: OK
+./gpuinfo/README.md: OK
+./gpuinfo/VALIDATION.md: OK
+./gpuinfo/extdata/validation.csv: OK
+./gpuinfo/help/AnIndex: OK
+./gpuinfo/help/aliases.rds: OK
+./gpuinfo/help/gpuinfo.rdb: OK
+./gpuinfo/help/gpuinfo.rdx: OK
+./gpuinfo/help/paths.rds: OK
+./gpuinfo/html/00Index.html: OK
+./gpuinfo/html/R.css: OK
+./gpuinfo/libs/gpuinfo.so: OK
+PASS clean CPU packages and resident PCA/KNN
+Warning: Your system is mis-configured: ‘/etc/localtime’ is not a symlink
+Warning: ‘/etc/localtime’ is not identical to any known timezone file
+R version 4.6.1 (2026-06-24)
+Platform: x86_64-conda-linux-gnu
+Running under: Debian GNU/Linux 13 (trixie)
+
+Matrix products: default
+BLAS/LAPACK: /opt/r46/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: NA
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.1      tools_4.6.1         faissR_0.1.2       
+[4] float_0.3-3         Rcpp_1.1.2          fastEmbedR_0.1     
+[7] RhpcBLASctl_0.23-42 gpuinfo_0.2.0      
+float 0.3.3 /opt/r46/lib/R/library/float 
+irlba 2.3.7 /opt/r46/lib/R/library/irlba 
+Rtsne 0.17 /opt/r46/lib/R/library/Rtsne 
+uwot 0.2.5 /opt/r46/lib/R/library/uwot 
+umap 0.2.10.0 /opt/r46/lib/R/library/umap 
+Python comparators 2.2.6 1.9.0 1.0.4 0.5.12

@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "error": "RuntimeError: Worker exited unsuccessfully",
+  "cleanup_verified": true,
+  "case": "native-umap",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 138.97444710100535,
+  "peak_group_ram_bytes": 30042845184,
+  "peak_worker_rss_bytes": [
+    30121865216
+  ],
+  "work_disk_baseline_bytes": 32400199680,
+  "peak_work_disk_bytes": 32400523264,
+  "work_disk_final_bytes": 32400248832,
+  "sampled_fit_ram_bytes": 0,
+  "peak_device_vram_mib": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": 3
+  },
+  "sampled_fit_vram_mib": {},
+  "sampled_fit_vram_sum_mib": 0,
+  "sampled_process_vram_sum_mib": 3,
+  "gpu_active_fit_samples": {},
+  "idle_device_vram_mib": {
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b": 0
+  },
+  "device_activity_evidence": {}
+}

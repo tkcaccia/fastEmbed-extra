@@ -1,0 +1,82 @@
+{
+  "status": "pass",
+  "method": "umap",
+  "storage": "resident",
+  "rows": 1000000,
+  "dimensions": 96,
+  "gpu_count": 2,
+  "gpu_uuids": [
+    "GPU-78AA0049-8991-54FC-199D-BB79C968DE2F",
+    "GPU-23459792-2403-FC8C-062D-7415C0AE576C"
+  ],
+  "phases": {
+    "graph_validation": 0.63,
+    "neighbor_repair": 0.0209999999999999,
+    "repair_digest": 0.002,
+    "graph_materialization": 1.284,
+    "fuzzy_graph": 3.101,
+    "initialization_load": 0.0709999999999997,
+    "optimizer": 4.859,
+    "coordinate_export": 0.177,
+    "coordinate_digest": 0.0109999999999992
+  },
+  "actual_backend": "cuda_resident_umap_coordinated_nccl",
+  "fit_seconds": 9.966,
+  "timing_scope": "KNN import, neighbor repair, fuzzy graph, initializer load and coordinated optimizer",
+  "optimizer_seconds": 4.859,
+  "native_optimizer_seconds": 4.116628357,
+  "graph_nnz": 50299948,
+  "graph_offset_dtype": "int32",
+  "graph_cache": {
+    "graph_cache_mode": "resident_device_shards",
+    "graph_cache_bytes": 804799168
+  },
+  "synchronization_seconds": 0.054829938,
+  "per_device_work": [
+    77966584,
+    78013128
+  ],
+  "devices": [
+    0,
+    1
+  ],
+  "neighbor_repair": {
+    "method": "umap",
+    "slots": 1,
+    "changed_rows": 0,
+    "status": "no_eligible_rows",
+    "metadata": {
+      "slots": 1,
+      "changed_rows": 0,
+      "groups": 0,
+      "scanned_zero_rows": 0,
+      "search_passes": 0,
+      "search_backend": "cpu_exact"
+    }
+  },
+  "repair_sha256": "1e8d93415411c9caecc3ce4932c05f26923726fcdab89e7c8f63ea3d4f3720fc",
+  "layout_sha256": "eaf964466e2c627a8d1f4edd8da4b117989180f8011db4876f4396ed4d445920",
+  "output_audit": {
+    "rows": 1000000,
+    "dimensions": 2,
+    "bytes": 8000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-12.680588722229, -12.0287799835205],
+    "maximum": [12.0765380859375, 11.556679725647],
+    "sha256": "eaf964466e2c627a8d1f4edd8da4b117989180f8011db4876f4396ed4d445920"
+  },
+  "settings": {
+    "epochs": 8,
+    "seed": 42,
+    "n_neighbors": 30,
+    "n_components": 2,
+    "graph_mode": "fuzzy",
+    "init": "external",
+    "min_dist": 0.1,
+    "spread": 1,
+    "learning_rate": 1,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1
+  }
+}

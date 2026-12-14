@@ -1,0 +1,1 @@
+{"purpose":"RTX PRO 6000 single-card cuML t-SNE comparator","methods":["knn","tsne"],"storage":"resident","rows":50000000}

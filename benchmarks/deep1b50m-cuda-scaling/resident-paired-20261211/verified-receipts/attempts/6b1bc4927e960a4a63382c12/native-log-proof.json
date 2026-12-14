@@ -1,0 +1,42 @@
+{
+  "schema": "figure4/provider-log-replay/1",
+  "job_id": "6b1bc4927e960a4a63382c12",
+  "provider_stage": "COMPLETED",
+  "provider_finished_at": "2026-12-11T09:59:36.956000+00:00",
+  "archive_sha256": "d4bab36facd4d9e7afeb55780618f427808bca3a7a7d8acb11f371991b4324e5",
+  "code_sha256": {
+    "launch.sh": "86f4f523736814b172be927f12f4c04afe08e3cec32f1752a135f9ac2fe8a02b",
+    "pair.py": "03f1833be0863b7d322769cee5a227137a11f7edcfb833598907c2c93f0c9459",
+    "run.py": "b7783c79f2f812f338494c8607e1502deff67b9423557865a2de57b2932de613",
+    "score.py": "a7728e618af983704f673127da0581031ee37257701ba195a928a7521f489896",
+    "native/fit.R": "3697e1ac00564141314f34e2f5ac5e2e28bb7f6fe240475a337f63f57b0113de",
+    "native/embedding-neighbors.R": "c45a624a333b907f70baa7fdaf1b5ad3b2675b74cc7b3ae7926212e4330ac222",
+    "exact-50m.csv": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83",
+    "native/coordinated-umap-admission.R": "1ca659abb25fae9cde4408d3fd955d38e13d4ce778f23d2eef5284cd697c0031",
+    "admission.patch": "52a40c6b772a2d055554a98fc8ad57871259419052e5531bc16e7bd6b328491f",
+    "admission-source/R/fast_knn_umap.R": "ae2af56ac982cd659febf9595195519e95188e5cade3d0f60091dc556a11db55"
+  },
+  "runtime_sha256": "9ee2c95dbf49b57481df9b0fb1fab170148849425d11157c05903df3b746846f",
+  "logged_terminal_sha256": "e4e00136445ceb0846319203e7fefe046ff88dec29ee016e3512770a64daee81",
+  "provider_log_sha256": "1136e3e53d83f0627b7186f721318636238b39d170ff9c44409a94594a0729d1",
+  "cleanup_verified": true,
+  "cell_evidence": {
+    "knn": {
+      "result_sha256": "9c10a550309123be30ff62469796638696c6d43ecb9956087f9a4652802ec0f2",
+      "attempt_sha256": "c6ab4ea013c4f1caca6bfa78bc952c499b49401a66f117a2dce21eb4a942a949",
+      "row_audit": "observed_full_knn_graph",
+      "exact_reference_receipt": true
+    },
+    "umap": {
+      "result_sha256": "f465184f61a3f45f5d924e64a118d78ff995e018f13f42abe4969761da8255d8",
+      "attempt_sha256": "cf1393ae6724ceaa7e43d378525267e37d917603178937e43db8231d7fcafcb5",
+      "row_audit": "matched_logged_full_layout",
+      "rows": 50000000,
+      "coordinate_bytes": 400000000,
+      "coordinate_sha256": "cae00da46eb65b35d5dde25d024a1dd6b0cb6b54325d4806d37d30d54726c6f6",
+      "quality_receipt": "full/native-umap/logged-quality.json",
+      "quality_receipt_sha256": "0967902e87e3f3f7f5c84f22baee8e59df8614eb41cbfd8ebf4193924db2a106",
+      "durable_layout_verified": false
+    }
+  }
+}

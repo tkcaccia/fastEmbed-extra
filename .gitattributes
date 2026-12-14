@@ -1,0 +1,4 @@
+*.pdf binary
+*.csv whitespace=cr-at-eol
+benchmarks/linux/ada-table-s2-rerun-20261211/**/evidence/** whitespace=-blank-at-eol,-blank-at-eof
+provenance/runs/**/stdout.txt whitespace=-blank-at-eol,-blank-at-eof

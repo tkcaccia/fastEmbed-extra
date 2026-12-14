@@ -1,0 +1,117 @@
+{
+  "stage": "knn",
+  "method": "knn",
+  "rows": 50000000,
+  "started_utc": "2026-12-11T08:34:04.451785+00:00",
+  "storage": "resident",
+  "n_features": 96,
+  "k": 30,
+  "epochs": 200,
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "plan_sha256": "38ae20f5be04c54ddcda386e569c05380d0c99d22ce55f7a3bdf3046960aa3d1",
+  "worker_sha256": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "omp_threads": "8",
+  "versions": {
+    "cuml": "26.12.00",
+    "cuvs": "26.12.00",
+    "cupy": "14.2.0"
+  },
+  "devices": [
+    {
+      "id": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 1,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    }
+  ],
+  "gpu_count": 2,
+  "cuda_driver": 13050,
+  "cuda_runtime": 12090,
+  "visible_devices": "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7,GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8",
+  "input_materialization_seconds": 4.765855138000916,
+  "knn_controls": {
+    "n_clusters": 32,
+    "overlap_factor": 4,
+    "graph_degree": 64,
+    "intermediate_graph_degree": 128,
+    "max_iterations": 20,
+    "termination_threshold": 0.0001
+  },
+  "knn_output_memory": "host",
+  "actual_backend": "cuda_cuvs_all_neighbors_nn_descent",
+  "fit_seconds": 1277.2834019700022,
+  "allocation_seconds": 0.2816251229996851,
+  "graph_build_seconds": 1277.0017768470025,
+  "export_and_audit_seconds": 26.547102552998695,
+  "graph": {
+    "rows": 50000000,
+    "k": 30,
+    "width": 31,
+    "metric": "euclidean",
+    "self_position": 0,
+    "index_base": 0,
+    "audited_rows": 50000000,
+    "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+    "files": {
+      "nvidia.indices.i64": {
+        "sha256": "3f60335fe92179f98b9586922a5f89fd9d0cb7819e9105b0c322595ccdb60df1",
+        "identity": [
+          1048776,
+          18791632092,
+          12400000000,
+          0,
+          1796979354969113648
+        ]
+      },
+      "nvidia.distances.f32": {
+        "sha256": "952306a51c30f5933b7b06a6f128ffc611cfc0499b33c897f610f8408760891d",
+        "identity": [
+          1048776,
+          18791632093,
+          6200000000,
+          0,
+          1796979354969113648
+        ]
+      }
+    },
+    "gpu_count": 2,
+    "output_memory": "host",
+    "source_versions": {
+      "cuml": "26.12.00",
+      "cuvs": "26.12.00",
+      "cupy": "14.2.0"
+    },
+    "controls": {
+      "n_clusters": 32,
+      "overlap_factor": 4,
+      "graph_degree": 64,
+      "intermediate_graph_degree": 128,
+      "max_iterations": 20,
+      "termination_threshold": 0.0001
+    },
+    "self_normalization": {
+      "normalized_existing_self": 0,
+      "inserted_missing_self": 0
+    }
+  },
+  "timing_scope": "cuVS resource/output allocation through synchronized graph build",
+  "status": "pass",
+  "completed_utc": "2026-12-11T08:55:55.018086+00:00",
+  "peak_rss_bytes": 105164320768
+}

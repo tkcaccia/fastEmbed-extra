@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "nvidia-knn",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 46.54844357899856,
+  "peak_group_ram_bytes": 7431356416,
+  "peak_worker_rss_bytes": [
+    7414296576
+  ],
+  "work_disk_baseline_bytes": 400011264,
+  "peak_work_disk_bytes": 772136960,
+  "work_disk_final_bytes": 772136960,
+  "sampled_fit_ram_bytes": 7431356416,
+  "peak_device_vram_mib": {
+    "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3": 757,
+    "GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d": 801,
+    "GPU-66638503-788d-af2a-4773-e1c76c02f48c": 789,
+    "GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828": 709,
+    "GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848": 801,
+    "GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399": 819,
+    "GPU-86d9332a-3da0-1146-ad58-0d616991c3e5": 705,
+    "GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71": 733
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3": 757,
+    "GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d": 801,
+    "GPU-66638503-788d-af2a-4773-e1c76c02f48c": 789,
+    "GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828": 709,
+    "GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848": 801,
+    "GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399": 819,
+    "GPU-86d9332a-3da0-1146-ad58-0d616991c3e5": 705,
+    "GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71": 733
+  },
+  "sampled_fit_vram_sum_mib": 6114,
+  "sampled_process_vram_sum_mib": 6114,
+  "gpu_active_fit_samples": {
+    "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3": 12,
+    "GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d": 13,
+    "GPU-66638503-788d-af2a-4773-e1c76c02f48c": 14,
+    "GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828": 12,
+    "GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848": 15,
+    "GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399": 16,
+    "GPU-86d9332a-3da0-1146-ad58-0d616991c3e5": 14,
+    "GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71": 16
+  },
+  "idle_device_vram_mib": {
+    "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3": 0,
+    "GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d": 0,
+    "GPU-66638503-788d-af2a-4773-e1c76c02f48c": 0,
+    "GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828": 0,
+    "GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848": 0,
+    "GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399": 0,
+    "GPU-86d9332a-3da0-1146-ad58-0d616991c3e5": 0,
+    "GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71": 0
+  },
+  "device_activity_evidence": {
+    "GPU-66638503-788d-af2a-4773-e1c76c02f48c": "sampled_utilization",
+    "GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d": "sampled_utilization",
+    "GPU-86d9332a-3da0-1146-ad58-0d616991c3e5": "sampled_utilization",
+    "GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828": "sampled_utilization",
+    "GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399": "sampled_utilization",
+    "GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848": "sampled_utilization",
+    "GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71": "sampled_utilization",
+    "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3": "sampled_utilization"
+  }
+}

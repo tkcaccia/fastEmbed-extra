@@ -1,0 +1,79 @@
+{
+  "status": "pass",
+  "method": "umap",
+  "storage": "resident",
+  "rows": 1000000,
+  "dimensions": 96,
+  "gpu_count": 1,
+  "gpu_uuids": [
+    "GPU-B6DF9A6D-8FFA-40E4-6490-F599B8D9B62B"
+  ],
+  "phases": {
+    "graph_validation": 0.647,
+    "neighbor_repair": 0.0250000000000001,
+    "repair_digest": 0.00299999999999989,
+    "graph_materialization": 1.187,
+    "fuzzy_graph": 3.733,
+    "initialization_load": 0.0900000000000007,
+    "optimizer": 1.435,
+    "coordinate_export": 0.196999999999999,
+    "coordinate_digest": 0.0129999999999999
+  },
+  "actual_backend": "cuda_resident_umap_coordinated",
+  "fit_seconds": 7.117,
+  "timing_scope": "KNN import, neighbor repair, fuzzy graph, initializer load and coordinated optimizer",
+  "optimizer_seconds": 1.435,
+  "native_optimizer_seconds": 0.997171154,
+  "graph_nnz": 50300014,
+  "graph_offset_dtype": "int32",
+  "graph_cache": {
+    "graph_cache_mode": "resident_device_shards",
+    "graph_cache_bytes": 804800224
+  },
+  "synchronization_seconds": 0,
+  "per_device_work": [
+    155984080
+  ],
+  "devices": [
+    0
+  ],
+  "neighbor_repair": {
+    "method": "umap",
+    "slots": 1,
+    "changed_rows": 0,
+    "status": "no_eligible_rows",
+    "metadata": {
+      "slots": 1,
+      "changed_rows": 0,
+      "groups": 0,
+      "scanned_zero_rows": 0,
+      "search_passes": 0,
+      "search_backend": "cpu_exact"
+    }
+  },
+  "repair_sha256": "1e8d93415411c9caecc3ce4932c05f26923726fcdab89e7c8f63ea3d4f3720fc",
+  "layout_sha256": "68831d4307f5eadc518ddd96d3522faad84a2ec2d19db5bb64b29ae814b3bf32",
+  "output_audit": {
+    "rows": 1000000,
+    "dimensions": 2,
+    "bytes": 8000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-12.6535177230835, -12.0286312103271],
+    "maximum": [12.0766315460205, 11.5571947097778],
+    "sha256": "68831d4307f5eadc518ddd96d3522faad84a2ec2d19db5bb64b29ae814b3bf32"
+  },
+  "settings": {
+    "epochs": 8,
+    "seed": 42,
+    "n_neighbors": 30,
+    "n_components": 2,
+    "graph_mode": "fuzzy",
+    "init": "external",
+    "min_dist": 0.1,
+    "spread": 1,
+    "learning_rate": 1,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1
+  }
+}

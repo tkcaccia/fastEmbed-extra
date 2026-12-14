@@ -1,0 +1,16 @@
+timestamp_utc=2026-11-24 23:32:27 UTC
+source_root=/scratch/firenze/NN/fastembedr-jss-memory-aware-20261124/tsne-numerics-cpu-a2/source
+package_version=0.1
+installed_package=/opt/cagra-library/fastEmbedR
+git_commit=unavailable
+git_dirty=TRUE
+git_dirty_file_count=NA
+requested_backends=cpu
+available_backends=cpu
+public_repulsion=fft
+cross_backend_reference=cpu_fft
+R_version=R version 4.6.1 (2026-06-24)
+platform=x86_64-conda-linux-gnu
+machine=x86_64
+trajectory_protocol=independent deterministic prefixes from identical optimizer state
+cuda_unavailable_is_reported_not_passed

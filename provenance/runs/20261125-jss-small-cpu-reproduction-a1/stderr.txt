@@ -1,0 +1,6 @@
+EXPERIMENTAL out-of-core PCA: 192 x 8; method=streamed_covariance; backend=cpu; CPU workers=1; chunk rows=192; estimated algorithm RAM=0 MB; scores=0 MB
+EXPERIMENTAL full KNN: 192/192 rows
+EXPERIMENTAL fuzzy graph sort: 5760 directed edges; initial disk admission=0 GiB
+EXPERIMENTAL full-graph UMAP: 192 rows; 8026 edges; backend=cpu; layout storage=memory
+EXPERIMENTAL out-of-core PCA: 192 x 8; method=streamed_covariance; backend=cpu; CPU workers=2; chunk rows=192; estimated algorithm RAM=0 MB; scores=0 MB
+EXPERIMENTAL full-graph t-SNE: 192 rows; 8026 edges; backend=cpu

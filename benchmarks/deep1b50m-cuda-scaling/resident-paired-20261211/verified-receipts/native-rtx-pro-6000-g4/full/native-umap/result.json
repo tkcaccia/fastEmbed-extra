@@ -1,0 +1,94 @@
+{
+  "status": "pass",
+  "method": "umap",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 4,
+  "gpu_uuids": [
+    "GPU-A63A6560-C6EB-14E3-843A-EDAB0D9C2569",
+    "GPU-B1CAB9A1-2CEB-6355-03C1-4ED6268773A8",
+    "GPU-32A1A8A3-6C2A-C1E6-E98B-71836FBE156B",
+    "GPU-06A0FFA8-60F8-70BF-BBB0-537D17C53306"
+  ],
+  "phases": {
+    "graph_validation": 31.46,
+    "neighbor_repair": 24.099,
+    "repair_digest": 0.00299999999999301,
+    "graph_materialization": 62.904,
+    "fuzzy_graph": 112.902,
+    "initialization_load": 3.215,
+    "optimizer": 41.244,
+    "coordinate_export": 5.71000000000004,
+    "coordinate_digest": 0.308999999999969
+  },
+  "actual_backend": "cuda_resident_umap_coordinated_nccl",
+  "fit_seconds": 275.824,
+  "timing_scope": "KNN import, neighbor repair, fuzzy graph, initializer load and coordinated optimizer",
+  "optimizer_seconds": 41.244,
+  "native_optimizer_seconds": 32.815558744,
+  "graph_nnz": 2599296016,
+  "graph_offset_dtype": "uint64",
+  "graph_cache": {
+    "graph_cache_mode": "resident_device_shards",
+    "graph_cache_bytes": 41588736256
+  },
+  "synchronization_seconds": 22.742375132,
+  "per_device_work": [
+    129697531400,
+    129544821000,
+    129581343400,
+    129579350600
+  ],
+  "devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "neighbor_repair": {
+    "method": "umap",
+    "slots": 1,
+    "changed_rows": 18512,
+    "status": "applied",
+    "metadata": {
+      "slots": 1,
+      "changed_rows": 18512,
+      "groups": 131,
+      "scanned_zero_rows": 18512,
+      "search_passes": 1,
+      "search_backend": "cpu_exact",
+      "source_graph": {
+        "paths": ["/tmp/deep1b-umap-pair/full/native-graph.indices.u32", "/tmp/deep1b-umap-pair/full/native-graph.distances.f32"],
+        "bytes": [6000000000, 6000000000],
+        "modified": [1796981237.11684, 1796981237.11684],
+        "status_changed": [1796981237.11684, 1796981237.11684]
+      }
+    }
+  },
+  "repair_sha256": "4c8fa84f9deab72d676575e68fbc830c66daaaaaac83455c3a4a6b065be64181",
+  "layout_sha256": "481b0a35e6cd21f78cc68f4f35690b20e66fa68e3e6c39d0bb76e439d6fd0fcd",
+  "output_audit": {
+    "rows": 50000000,
+    "dimensions": 2,
+    "bytes": 400000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-16, -15.1658210754395],
+    "maximum": [15.1395721435547, 14.8236045837402],
+    "sha256": "481b0a35e6cd21f78cc68f4f35690b20e66fa68e3e6c39d0bb76e439d6fd0fcd"
+  },
+  "settings": {
+    "epochs": 200,
+    "seed": 42,
+    "n_neighbors": 30,
+    "n_components": 2,
+    "graph_mode": "fuzzy",
+    "init": "external",
+    "min_dist": 0.1,
+    "spread": 1,
+    "learning_rate": 1,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1
+  }
+}

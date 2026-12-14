@@ -1,0 +1,7 @@
+"metric","value","precision_tested"
+"affinity_max_abs",2.05795740509593e-08,"float32 production vs float64 independent reference"
+"attractive_relative_l2",4.11866286570498e-07,"float32 production vs float64 independent reference"
+"repulsive_relative_l2",1.63522935606353e-07,"float32 production vs float64 independent reference"
+"objective_gradient_relative_l2",7.67130799338234e-07,"float32 production vs float64 independent reference"
+"sum_q_absolute",3.64135960353451e-05,"float32 production vs float64 independent reference"
+"kl_absolute",1.20954986870814e-06,"float32 production vs float64 independent reference"

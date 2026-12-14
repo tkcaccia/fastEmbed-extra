@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "method": "knn",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 2,
+  "gpu_uuids": [
+    "GPU-78AA0049-8991-54FC-199D-BB79C968DE2F",
+    "GPU-23459792-2403-FC8C-062D-7415C0AE576C"
+  ],
+  "phases": {
+    "input_load": 19.844,
+    "knn": 503.709,
+    "graph_export": 112.329,
+    "audit_rows": 0.00699999999994816,
+    "graph_digest": 9.0920000000001
+  },
+  "actual_backend": "cuda_cuvs_multi_cagra",
+  "fit_seconds": 503.709,
+  "timing_scope": "Public precompute_knn after resident float32 input loading",
+  "metric": "euclidean",
+  "requested_recall": 0.99,
+  "knn_provider": "faissR",
+  "devices": [
+    0,
+    1
+  ],
+  "per_device_work": [
+    50000000,
+    50000000
+  ],
+  "device_reference_rows": [
+    25000000,
+    25000000
+  ],
+  "graph_export": {
+    "indices_path": "/tmp/deep1b-umap-pair/full/native-graph.indices.u32",
+    "distances_path": "/tmp/deep1b-umap-pair/full/native-graph.distances.f32",
+    "dtype": "uint32",
+    "distance_dtype": "float32",
+    "index_base": 1,
+    "rows": 50000000,
+    "k": 30,
+    "finite": true,
+    "nonself": true,
+    "distinct": true,
+    "sorted": true,
+    "rows_audited": 50000000,
+    "bytes_per_file": 6000000000,
+    "indices_sha256": "cd5c44caae34f81c85f21a16d248c0f79371bafd5838b69704dc5d5e3d70e2ed",
+    "distances_sha256": "a953d85d2d07bcbe99f2ffa332dc180ea7f0678873b98e76c759ef2f8eedb20a"
+  },
+  "build_seconds": 292.841963834,
+  "search_seconds": 205.172708819,
+  "query_merge_seconds": null,
+  "settings": {
+    "width": 4,
+    "queue": 384,
+    "builder": "nn_descent",
+    "graph_degree": 32,
+    "intermediate_degree": 64,
+    "batch_rows": 4096,
+    "memory_limit_bytes": 490960719872
+  },
+  "selection": {
+    "provider": "faissR",
+    "backend": "cuda",
+    "method": "cagra_width4",
+    "reason": "cuda_cagra_reference_shards_fit",
+    "shape": "general",
+    "target_recall": 0.99,
+    "cuda_cagra_admission": {
+      "fits": true,
+      "reason": "within_budget",
+      "profile_source": "shape_extrapolation",
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 4096,
+      "memory_limit_bytes": 490960719872,
+      "free_device_bytes": 101453594624,
+      "host_available_bytes": 490960719872,
+      "host_workspace_required_bytes": 136111600640,
+      "device_count": 2,
+      "largest_reference_shard_rows": 25000000,
+      "device_bytes_estimate": 30723096576,
+      "host_payload_bytes_upper_bound": 56415335424
+    },
+    "cuda_cagra_profile": {
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 4096,
+      "memory_limit_bytes": 490960719872,
+      "builder": "nn_descent"
+    }
+  },
+  "search_timing": {
+    "query_read_seconds": 7.74917246700001,
+    "search_seconds": 197.423536352,
+    "merge_seconds": 15.1070779130001,
+    "query_and_merge_overlap_seconds": 15.105531524,
+    "merge_cpu_workers": 2,
+    "device_query_rows": [50000000, 50000000],
+    "device_query_seconds": [195.148555277999, 195.030270667]
+  },
+  "build_timing": {
+    "device_build_seconds": [288.544452932, 292.841963834],
+    "device_upload_seconds": [6.218276934, 4.065808273]
+  }
+}

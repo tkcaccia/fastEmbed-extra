@@ -1,0 +1,38 @@
+{
+  "image": "docker.io/rapidsai/base@sha256:4e22c5f87283ebe51d7e52e9a26931ee1d8b7d2e14cb5b8f2ff544b5d558a422",
+  "flavor": "rtx-pro-6000x8",
+  "timeout_minutes": 56,
+  "namespace": "tkcaccia",
+  "volumes": [
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-runner-20261113",
+      "mount_path": "/runner",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-deep1b-100m-20261110",
+      "mount_path": "/data",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+      "mount_path": "/results",
+      "read_only": false,
+      "type": "bucket"
+    }
+  ],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; printf '%s\\n' 'a08b2065398acef5004c1528c32da54b2afc535fe821299373760636740a43ed  /runner/figure4-resident-paired-20261211/resident-native-v3.tar' | sha256sum --strict -c -; mkdir /tmp/fer-worker; tar -xf /runner/figure4-resident-paired-20261211/resident-native-v3.tar -C /tmp/fer-worker; exec /bin/bash /tmp/fer-worker/launch.sh /tmp/fer-worker nvidia - /results/figure4-resident-paired-20261211/a08b2065398a/nvidia-rtx-pro-6000-g8 2880 docker.io/rapidsai/base@sha256:4e22c5f87283ebe51d7e52e9a26931ee1d8b7d2e14cb5b8f2ff544b5d558a422 --gpu-count 8 --hardware rtx-pro-6000 --methods knn pca umap"
+  ],
+  "labels": {
+    "name": "fer-figure4-resident-nvidia-rtx-pro-6000-g8-a08b2065",
+    "campaign": "figure4-resident-20261211",
+    "arm": "nvidia",
+    "gpu-count": "8",
+    "hardware": "rtx-pro-6000"
+  }
+}

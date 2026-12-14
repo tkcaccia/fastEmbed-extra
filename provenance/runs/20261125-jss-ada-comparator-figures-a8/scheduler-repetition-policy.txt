@@ -1,0 +1,38 @@
+plan.tsv: OK
+before|1672486_148|FlowRepository_FR-FCM-ZYRM_files|r|uwot_fast_sgd|43|PENDING
+before|1672486_152|FlowRepository_FR-FCM-ZYRM_files|python|python_opentsne|43|PENDING
+before|1672486_153|FlowRepository_FR-FCM-ZYRM_files|python|python_umap|43|PENDING
+before|1672486_158|FlowRepository_FR-FCM-ZYRM_files|r|fitsne|44|PENDING
+before|1672486_160|FlowRepository_FR-FCM-ZYRM_files|r|fastembedr_umap_binary|44|PENDING
+before|1672486_161|FlowRepository_FR-FCM-ZYRM_files|r|uwot|44|PENDING
+before|1672486_162|FlowRepository_FR-FCM-ZYRM_files|r|uwot_fast_sgd|44|PENDING
+before|1672486_166|FlowRepository_FR-FCM-ZYRM_files|python|python_opentsne|44|PENDING
+before|1672486_167|FlowRepository_FR-FCM-ZYRM_files|python|python_umap|44|PENDING
+2026-11-25T06:25:46Z
+retained|1672486_147|RUNNING|fer-comparator-fit
+retained|1671664_137|RUNNING|fer-comparator-fit
+plan.tsv: OK
+1672486|1672486_[148-167%1]|CANCELLED by 465061756|0:0|4|None assigned|00:00:00|None
+restore|149|FlowRepository_FR-FCM-ZYRM_files|r|r_umap|43
+restore|150|FlowRepository_FR-FCM-ZYRM_files|python|sklearn_pca|43
+restore|151|FlowRepository_FR-FCM-ZYRM_files|python|sklearn_tsne|43
+restore|154|FlowRepository_FR-FCM-ZYRM_files|r|fastembedr_pca|44
+restore|155|FlowRepository_FR-FCM-ZYRM_files|r|irlba_pca|44
+restore|156|FlowRepository_FR-FCM-ZYRM_files|r|fastembedr_tsne|44
+restore|157|FlowRepository_FR-FCM-ZYRM_files|r|rtsne|44
+restore|159|FlowRepository_FR-FCM-ZYRM_files|r|fastembedr_umap|44
+restore|163|FlowRepository_FR-FCM-ZYRM_files|r|r_umap|44
+restore|164|FlowRepository_FR-FCM-ZYRM_files|python|sklearn_pca|44
+restore|165|FlowRepository_FR-FCM-ZYRM_files|python|sklearn_tsne|44
+restoration_array|1676081
+1676081_149|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_150|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_151|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_154|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_155|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_156|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_157|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_159|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_163|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_164|PENDING|afterany:1672486_*(unfulfilled)|(None)
+1676081_165|PENDING|afterany:1672486_*(unfulfilled)|(None)

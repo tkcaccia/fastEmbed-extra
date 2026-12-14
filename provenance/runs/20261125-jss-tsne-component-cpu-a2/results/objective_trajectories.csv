@@ -1,0 +1,6 @@
+"backend","method","iteration","status","kl","cpu_kl","relative_kl_difference_vs_cpu","threshold","passed"
+"cpu","fft",1,"success",2.32678728283845,2.32678728283845,0,0.05,TRUE
+"cpu","fft",10,"success",2.32678723109285,2.32678723109285,0,0.05,TRUE
+"cpu","fft",25,"success",2.32675276001023,2.32675276001023,0,0.05,TRUE
+"cpu","fft",50,"success",1.62975147045027,1.62975147045027,0,0.05,TRUE
+"cpu","fft",100,"success",1.16824449024278,1.16824449024278,0,0.05,TRUE

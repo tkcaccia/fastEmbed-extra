@@ -1,0 +1,28 @@
+{
+  "dataset": "COIL20",
+  "n": 1440,
+  "p": 16384,
+  "seed": 44,
+  "width": 90,
+  "perplexity": 30,
+  "input_sha256": "e81942ab9be1978acc398a41d44665352eda2e51ef646d9fb768f5e864959792",
+  "fit_seconds": 3.688,
+  "prepared_load_seconds": 0.138,
+  "rss_before_fit_kib": 380480,
+  "rss_through_fit_kib": 387192,
+  "config": {
+    "backend": "cpu",
+    "early_exaggeration_iter": 250,
+    "n_iter": 500,
+    "negative_gradient_method": "fft",
+    "affinity_support_k": 90
+  },
+  "quality": [
+    {
+      "trustworthiness": 0.971562736544361,
+      "preserve_at_30": 0.71974537037037,
+      "label_knn_accuracy": 0.888888888888889
+    }
+  ],
+  "quality_rows": 1440
+}

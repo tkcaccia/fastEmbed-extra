@@ -1,0 +1,23 @@
+Bootstrap: localimage
+From: @BASE@
+
+%files
+    @INPUT@ /opt/cagra-build-input.tar
+
+%post
+    set -eu
+    mkdir /opt/cagra-build-input
+    tar -xf /opt/cagra-build-input.tar -C /opt/cagra-build-input
+    /bin/bash /opt/cagra-build-input/build-packages.sh
+    rm /opt/cagra-build-input.tar
+
+%labels
+    Candidate JSSMemoryAwareResident
+    FastEmbedRJSSBaseSHA256 @BASE_SHA@
+
+%environment
+    export PATH="/opt/r46/bin:/opt/conda/bin:$PATH"
+    export R_LIBS="/opt/cagra-library"
+    export R_ENVIRON_USER=/dev/null
+    export R_PROFILE_USER=/dev/null
+    export LD_LIBRARY_PATH="/opt/conda/lib:/opt/conda/targets/x86_64-linux/lib:${LD_LIBRARY_PATH:-}"

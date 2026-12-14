@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "method": "tsne",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 1,
+  "gpu_uuids": [
+    "GPU-B6DF9A6D-8FFA-40E4-6490-F599B8D9B62B"
+  ],
+  "phases": {
+    "graph_validation": 31.519,
+    "neighbor_repair": 23.301,
+    "graph_materialization": 63.159,
+    "initialization_load": 3.078,
+    "optimizer": 312.581
+  },
+  "actual_backend": "opentsne_fitsne_fft_grid_native_cuda",
+  "fit_seconds": 433.638,
+  "timing_scope": "Resident t-SNE from supplied KNN with initialization",
+  "output_audit": {
+    "rows": 50000000,
+    "dimensions": 2,
+    "bytes": 400000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-92.4257354736328, -91.5983047485352],
+    "maximum": [94.2864685058594, 90.9054641723633]
+  },
+  "layout_sha256": "ee3d310ad168328d138feb8318348924a14c4b962a6f2451862880a7311b41a8",
+  "per_device_work": [],
+  "native_stage_seconds": null,
+  "early_exaggeration_iter": 250,
+  "normal_iterations": 500,
+  "neighbor_repair": {
+    "method": "tsne",
+    "slots": 2,
+    "changed_rows": 17623,
+    "status": "applied",
+    "metadata": {
+      "slots": 2,
+      "changed_rows": 17623,
+      "groups": 127,
+      "scanned_zero_rows": 17623,
+      "search_passes": 1,
+      "search_backend": "cpu_exact",
+      "source_graph": {
+        "paths": ["/tmp/deep1b-umap-pair/full/native-graph.indices.u32", "/tmp/deep1b-umap-pair/full/native-graph.distances.f32"],
+        "bytes": [6000000000, 6000000000],
+        "modified": [1796980773.71681, 1796980773.71681],
+        "status_changed": [1796980773.71681, 1796980773.71681]
+      }
+    }
+  }
+}

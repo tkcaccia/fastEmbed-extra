@@ -1,0 +1,9 @@
+"check","available","passed"
+"float32_exact_force_reference",TRUE,TRUE
+"finite_difference_gradient",TRUE,TRUE
+"fft_grid_convergence",TRUE,TRUE
+"perplexity_support_sweep",TRUE,TRUE
+"pathological_inputs",TRUE,TRUE
+"cpu_first_step",TRUE,TRUE
+"cpu_pathological_inputs",TRUE,TRUE
+"cpu_objective_trajectory",TRUE,TRUE

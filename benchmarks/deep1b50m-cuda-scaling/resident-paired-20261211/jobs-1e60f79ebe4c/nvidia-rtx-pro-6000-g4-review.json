@@ -1,0 +1,9 @@
+{
+  "account": "tkcaccia",
+  "flavor": "rtx-pro-6000x4",
+  "price_usd_per_minute": 0.183333,
+  "timeout_minutes": 60,
+  "nominal_cost_ceiling_usd": 11.3666,
+  "approved_cap_usd": 11.37,
+  "submitting": false
+}

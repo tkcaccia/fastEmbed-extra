@@ -1,0 +1,29 @@
+{
+  "schema": "figure4/rtx-tsne-proof/1",
+  "status": "cuda_memory_limit",
+  "archive_sha256": "b41117e65fc16c2f062632cf4f5c688090671f1db7d99dea4c0b6baf363518bb",
+  "job_id": "6b1bc89c1d2c2e31c0b6292c",
+  "provider_stage": "ERROR",
+  "provider_finished_at": "2026-12-11T10:24:19.944000+00:00",
+  "code_sha256": {
+    "launch.sh": "86f4f523736814b172be927f12f4c04afe08e3cec32f1752a135f9ac2fe8a02b",
+    "pair.py": "df9542366968151a6e0df863e1fad5adb67bed8d1a14a6dd7116e70c5f63e8fd",
+    "run.py": "b7783c79f2f812f338494c8607e1502deff67b9423557865a2de57b2932de613",
+    "score.py": "a7728e618af983704f673127da0581031ee37257701ba195a928a7521f489896",
+    "nvidia/worker.py": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+    "exact-50m.csv": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83",
+    "rtx-tsne-scope.json": "0a24a632a7557daa3a9411f7632b15d835034174d3c1f8d5fac466eb73e6e63f"
+  },
+  "cleanup_verified": true,
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "provider_log_sha256": "8adceb4ee86c73d3138de54eacd930b22e6b0839400bb21e29ef8321fc4fca14",
+  "terminal_receipt": "terminal.json",
+  "terminal_sha256": "13ddb86a4b404ab994ed27408abb4d9e2479b0198dd2e3962b72659a563a2df2",
+  "tsne": {
+    "result_sha256": "45129217531287af929b397be8460f1f7cfcddd339c9c5a9ab0d1fbb42e68c86",
+    "attempt_sha256": null,
+    "failure_reason": "std::bad_alloc: out_of_memory: CUDA error (failed to allocate 12400000000 bytes) at: /tmp/conda-bld-output/bld/rattler-build_librmm-split/work/cpp/src/mr/cuda_memory_resource.cpp:26: cudaErrorMemoryAllocation out of memory",
+    "timing_available": false,
+    "peak_memory_available": false
+  }
+}

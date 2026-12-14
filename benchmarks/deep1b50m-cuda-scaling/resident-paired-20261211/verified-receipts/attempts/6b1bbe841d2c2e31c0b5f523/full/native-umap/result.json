@@ -1,0 +1,88 @@
+{
+  "status": "pass",
+  "method": "umap",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 2,
+  "gpu_uuids": [
+    "GPU-78AA0049-8991-54FC-199D-BB79C968DE2F",
+    "GPU-23459792-2403-FC8C-062D-7415C0AE576C"
+  ],
+  "phases": {
+    "graph_validation": 31.391,
+    "neighbor_repair": 23.347,
+    "repair_digest": 0.00300000000000011,
+    "graph_materialization": 127.032,
+    "fuzzy_graph": 103.656,
+    "initialization_load": 3.15899999999999,
+    "optimizer": 62.03,
+    "coordinate_export": 5.495,
+    "coordinate_digest": 0.307999999999993
+  },
+  "actual_backend": "cuda_resident_umap_coordinated_nccl",
+  "fit_seconds": 350.615,
+  "timing_scope": "KNN import, neighbor repair, fuzzy graph, initializer load and coordinated optimizer",
+  "optimizer_seconds": 62.03,
+  "native_optimizer_seconds": 55.00443389,
+  "graph_nnz": 2599694516,
+  "graph_offset_dtype": "uint64",
+  "graph_cache": {
+    "graph_cache_mode": "resident_device_shards",
+    "graph_cache_bytes": 41595112256
+  },
+  "synchronization_seconds": 30.258510712,
+  "per_device_work": [
+    259292284400,
+    259187934800
+  ],
+  "devices": [
+    0,
+    1
+  ],
+  "neighbor_repair": {
+    "method": "umap",
+    "slots": 1,
+    "changed_rows": 17642,
+    "status": "applied",
+    "metadata": {
+      "slots": 1,
+      "changed_rows": 17642,
+      "groups": 126,
+      "scanned_zero_rows": 17642,
+      "search_passes": 1,
+      "search_backend": "cpu_exact",
+      "source_graph": {
+        "paths": ["/tmp/deep1b-umap-pair/full/native-graph.indices.u32", "/tmp/deep1b-umap-pair/full/native-graph.distances.f32"],
+        "bytes": [6000000000, 6000000000],
+        "modified": [1796981143.44116, 1796981143.44116],
+        "status_changed": [1796981143.44116, 1796981143.44116]
+      }
+    }
+  },
+  "repair_sha256": "01a91df0353402e745ba4a8c1d97e2c288a0f436a98f5758c6fed515706043b0",
+  "layout_sha256": "d2c54ae4d28ffa149954fb734c6145ff1e5fce47baf1beaa5af914e4593f09e3",
+  "output_audit": {
+    "rows": 50000000,
+    "dimensions": 2,
+    "bytes": 400000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-15.4984741210938, -16],
+    "maximum": [16, 16],
+    "sha256": "d2c54ae4d28ffa149954fb734c6145ff1e5fce47baf1beaa5af914e4593f09e3"
+  },
+  "settings": {
+    "epochs": 200,
+    "seed": 42,
+    "n_neighbors": 30,
+    "n_components": 2,
+    "graph_mode": "fuzzy",
+    "init": "external",
+    "min_dist": 0.1,
+    "spread": 1,
+    "learning_rate": 1,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1
+  }
+}

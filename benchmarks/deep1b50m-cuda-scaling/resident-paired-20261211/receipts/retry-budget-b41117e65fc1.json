@@ -1,0 +1,21 @@
+{
+  "authorized_usd": "104.00",
+  "previous_guarded_ceiling_excluding_rtx_tsne_usd": "100.266631",
+  "terminal_launcher_attempt": {
+    "job": "6b1bc8121d2c2e31c0b6260f",
+    "status": "ERROR",
+    "created_utc": "2026-12-11T09:53:22.954000+00:00",
+    "ended_utc": "2026-12-11T09:53:32.686000+00:00",
+    "scope": "argparse before GPU initialization",
+    "conservative_start_and_elapsed_charge_usd": "0.137499"
+  },
+  "single_rtx_cuml_retry_ceiling_usd": "2.520815",
+  "aggregate_ceiling_usd": "102.924945",
+  "remaining_reservation_usd": "1.075055",
+  "runner_archive_sha256": "b41117e65fc16c2f062632cf4f5c688090671f1db7d99dea4c0b6baf363518bb",
+  "methods": [
+    "knn",
+    "tsne"
+  ],
+  "figure_hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+}

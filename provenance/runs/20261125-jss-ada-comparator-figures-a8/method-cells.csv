@@ -1,0 +1,155 @@
+dataset,runner,method,status,passing_seeds,prior_failures,recall_misses,recall_unmeasured_seeds,unavailable_seeds,timing_scope,actual_backend,quality_rows,job_ids,median_seconds,median_worker_peak_rss_kib,median_trustworthiness,median_preserve_at_30,median_retained_variance_fraction,median_reconstruction_relative_l2,median_preprocess_median_sec,median_knn_median_sec,median_initialization_median_sec,median_embedding_median_sec,median_recall_at_30,policy_skipped_seeds,observed_seconds,timeout_attempts,memory_limit_attempts
+COIL20,r,fastembedr_pca,pass,3,0,0,0,0,R_public_fit,cpu_rsvd,1440,1671626 1671758 1671886,0.335,1613456,,,0.876071342535443,0.206447488630683,,,,,,0,,0,0
+COIL20,r,irlba_pca,pass,3,0,0,0,0,R_public_fit,cpu,1440,1671657 1671760 1671892,1.245,1517320,,,0.87633907808801,0.206224369509258,,,,,,0,,0,0
+COIL20,r,fastembedr_tsne,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671658 1671763 1671896,5.432,1484404,0.988251729678765,0.796759259259259,,,0.0089999999999999,0.739,0.113,4.333,,0,,0,0
+COIL20,r,rtsne,pass,3,0,0,3,0,R_workflow_fit,cpu,1440,1671661 1671768 1671901,11.804,1384572,0.980793344886658,0.757175925925926,,,,,,,,0,,0,0
+COIL20,r,fitsne,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671628 1671775 1671907,16.52,1275088,0.980151205795254,0.741828703703704,,,,,,,,0,,0,0
+COIL20,r,fastembedr_umap,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671667 1671782 1671916,1.113,1461548,0.983529258462478,0.726736111111111,,,0.01,0.752,,0.209,,0,,0,0
+COIL20,r,fastembedr_umap_binary,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671672 1671785 1671919,1.421,1461132,0.958620639283959,0.64875,,,0.01,0.732,,0.529,,0,,0,0
+COIL20,r,uwot,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671636 1671789 1671923,17.394,1290220,0.984141601264226,0.740601851851852,,,,,,,,0,,0,0
+COIL20,r,uwot_fast_sgd,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671674 1671801 1671933,16.53,1289852,0.983344870058298,0.740393518518519,,,,,,,,0,,0,0
+COIL20,r,r_umap,pass,3,0,0,3,0,R_public_fit,cpu,1440,1671682 1671811 1671941,196.668,1791888,0.984380187376333,0.736736111111111,,,,,,,,0,,0,0
+COIL20,python,sklearn_pca,pass,3,2,0,0,0,direct_Python_fit,cpu,1440,1671793 1672021 1672051,0.3354735067114234,600456,,,0.8763150572776794,0.2062148153781891,,,,,,0,,0,0
+COIL20,python,sklearn_tsne,pass,3,3,0,3,0,direct_Python_fit,cpu,1440,1671795 1672024 1672053,3.43748532095924,683384,0.9825066066424977,0.7549537037037036,,,,,,,,0,,0,0
+COIL20,python,python_opentsne,pass,3,3,0,3,0,direct_Python_fit,cpu,1440,1671799 1672027 1672056,37.60307632898912,868884,0.9828365237772732,0.7589120370370371,,,,,,,,0,,0,0
+COIL20,python,python_umap,pass,3,2,0,3,0,direct_Python_fit,cpu,1440,1671792 1672042 1671887,20.884676545858383,930116,0.9847551226378763,0.7480555555555556,,,,,,,,0,,0,0
+USPS,r,fastembedr_pca,pass,3,0,0,0,0,R_public_fit,cpu_rsvd,2000,1671665 1671889 1672067,0.137,504944,,,0.857552846195906,0.293407988961083,,,,,,0,,0,0
+USPS,r,irlba_pca,pass,3,0,0,0,0,R_public_fit,cpu,2000,1671666 1671891 1672069,0.692,604132,,,0.857956344865329,0.293158339168336,,,,,,0,,0,0
+USPS,r,fastembedr_tsne,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671668 1671894 1672071,7.549,831136,0.945659017651573,0.459883333333333,,,0.002,1.29,0.052,6.097,,0,,0,0
+USPS,r,rtsne,pass,3,0,0,3,0,R_workflow_fit,cpu,2000,1671670 1671899 1672076,20.327,828240,0.940756783491089,0.454566666666667,,,,,,,,0,,0,0
+USPS,r,fitsne,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671676 1671910 1672084,8.702,821624,0.94054767630255,0.457033333333333,,,,,,,,0,,0,0
+USPS,r,fastembedr_umap,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671678 1671917 1672089,3.223,812304,0.89024862283619,0.358933333333333,,,0.002,1.116,,1.953,,0,,0,0
+USPS,r,fastembedr_umap_binary,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671679 1671922 1672094,7.547,812328,0.942205048179415,0.4463,,,0.00299999999999989,1.274,,6.287,,0,,0,0
+USPS,r,uwot,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671683 1671930 1672096,8.628,831660,0.888461302976038,0.37635,,,,,,,,0,,0,0
+USPS,r,uwot_fast_sgd,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671685 1671936 1672102,6.641,832524,0.889405602455871,0.376483333333333,,,,,,,,0,,0,0
+USPS,r,r_umap,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671687 1671942 1672104,157.787,1537996,0.888842082374009,0.380633333333333,,,,,,,,0,,0,0
+USPS,python,sklearn_pca,pass,3,1,0,0,0,direct_Python_fit,cpu,2000,1672169 1672000 1672139,0.10828703222796321,243412,,,0.8576739430427551,0.2934623062610626,,,,,,0,,0,0
+USPS,python,sklearn_tsne,pass,3,1,0,3,0,direct_Python_fit,cpu,2000,1672172 1672002 1672140,45.93694321718067,338672,0.9399503368295387,0.4502833333333333,,,,,,,,0,,0,0
+USPS,python,python_opentsne,pass,3,1,0,3,0,direct_Python_fit,cpu,2000,1672189 1672023 1672158,88.79668642114848,604920,0.9432843779312697,0.44695,,,,,,,,0,,0,0
+USPS,python,python_umap,pass,3,1,0,3,0,direct_Python_fit,cpu,2000,1672167 1672059 1671888,24.357695772778243,723908,0.8925479406497825,0.379,,,,,,,,0,,0,0
+FashionMNIST,r,fastembedr_pca,pass,3,0,0,0,0,R_public_fit,cpu_rsvd,2000,1671708 1672170 1672660,0.47,2045736,,,0.862017118272247,0.240573825886196,,,,,,0,,0,0
+FashionMNIST,r,irlba_pca,pass,3,0,0,0,0,R_public_fit,cpu,2000,1671710 1672174 1672661,2.579,2054352,,,0.862571269654065,0.240066322845174,,,,,,0,,0,0
+FashionMNIST,r,fastembedr_tsne,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671714 1672176 1672662,39.359,1546432,0.97075041357551,0.4811,,,0.022,17.249,0.194000000000003,21.649,,0,,0,0
+FashionMNIST,r,rtsne,pass,3,0,0,3,0,R_workflow_fit,cpu,2000,1671728 1672190 1672663,459.939,2634168,0.96485506949774,0.479316666666667,,,,,,,,0,,0,0
+FashionMNIST,r,fitsne,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671743 1672308 1672671,90.88,1715600,0.965940078451437,0.471616666666667,,,,,,,,0,,0,0
+FashionMNIST,r,fastembedr_umap,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671791 1672331 1672675,24.589,1504332,0.970153739234246,0.48405,,,0.02,15.127,,9.146,,0,,0,0
+FashionMNIST,r,fastembedr_umap_binary,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671807 1672338 1672677,60.836,1503972,0.972861200648077,0.4919,,,0.02,14.29,,46.387,,0,,0,0
+FashionMNIST,r,uwot,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671827 1672353 1672682,70.538,1611500,0.97127337767545,0.485383333333333,,,,,,,,0,,0,0
+FashionMNIST,r,uwot_fast_sgd,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671853 1672374 1672685,49.413,1612268,0.971240555981922,0.484766666666667,,,,,,,,0,,0,0
+FashionMNIST,r,r_umap,pass,3,0,0,3,0,R_public_fit,cpu,2000,1671872 1672388 1672692,2845.365,8237788,0.970749833717063,0.487733333333333,,,,,,,,0,,0,0
+FashionMNIST,python,sklearn_pca,pass,3,1,0,0,0,direct_Python_fit,cpu,2000,1672668 1672646 1673215,0.7829951043240726,778420,,,0.8624987602233887,0.2401282787322998,,,,,,0,,0,0
+FashionMNIST,python,sklearn_tsne,pass,3,1,0,3,0,direct_Python_fit,cpu,2000,1672669 1672647 1673216,526.7190717910416,876812,0.9652904067536454,0.46879999999999994,,,,,,,,0,,0,0
+FashionMNIST,python,python_opentsne,pass,3,1,0,3,0,direct_Python_fit,cpu,2000,1672670 1672654 1673257,157.84834465803578,1437288,0.9671700434893835,0.47098333333333336,,,,,,,,0,,0,0
+FashionMNIST,python,python_umap,pass,3,1,0,3,0,direct_Python_fit,cpu,2000,1672673 1672656 1672168,70.0076170982793,1906952,0.9707497484437623,0.48799999999999993,,,,,,,,0,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,fastembedr_pca,incomplete,2,0,0,0,0,,,,1672196 1672488,,,,,,,,,,,,0,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,irlba_pca,incomplete,2,0,0,0,0,,,,1672208 1672519,,,,,,,,,,,,0,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,fastembedr_tsne,incomplete,2,0,0,2,0,,,,1672326 1672594,,,,,,,,,,,,0,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,rtsne,incomplete,0,2,0,0,0,,,,,,,,,,,,,,,,0,,2,0
+FlowRepository_FR-FCM-ZYRM_files,r,fitsne,incomplete,2,0,0,2,0,,,,1672521 1674857,,,,,,,,,,,,1,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,fastembedr_umap,incomplete,2,0,0,2,0,,,,1672718 1675224,,,,,,,,,,,,0,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,fastembedr_umap_binary,incomplete,2,0,0,2,0,,,,1673251 1675375,,,,,,,,,,,,1,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,uwot,incomplete,1,0,0,1,0,,,,1673893,,,,,,,,,,,,1,,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,uwot_fast_sgd,single_repetition,1,0,0,1,0,R_public_fit,cpu,2000,1674519,,,,,,,,,,,,2,3881.99,0,0
+FlowRepository_FR-FCM-ZYRM_files,r,r_umap,incomplete,0,1,0,0,0,,,,,,,,,,,,,,,,0,,0,1
+FlowRepository_FR-FCM-ZYRM_files,python,sklearn_pca,incomplete,1,1,0,0,0,,,,1672678,,,,,,,,,,,,0,,0,0
+FlowRepository_FR-FCM-ZYRM_files,python,sklearn_tsne,incomplete,0,1,0,0,0,,,,,,,,,,,,,,,,0,,1,0
+FlowRepository_FR-FCM-ZYRM_files,python,python_opentsne,single_repetition,1,1,0,1,0,direct_Python_fit,cpu,2000,1672694,,,,,,,,,,,,2,5318.2632282203995,0,0
+FlowRepository_FR-FCM-ZYRM_files,python,python_umap,single_repetition,1,1,0,1,0,direct_Python_fit,cpu,2000,1673359,,,,,,,,,,,,2,4880.958518777043,0,0
+flow18,r,fastembedr_pca,incomplete,2,0,0,0,0,,,,1675837 1672421,,,,,,,,,,,,0,,0,0
+flow18,r,irlba_pca,incomplete,2,0,0,0,0,,,,1675838 1672425,,,,,,,,,,,,0,,0,0
+flow18,r,fastembedr_tsne,incomplete,2,0,0,2,0,,,,1675839 1672430,,,,,,,,,,,,0,,0,0
+flow18,r,rtsne,incomplete,2,0,0,2,0,,,,1675840 1672462,,,,,,,,,,,,0,,0,0
+flow18,r,fitsne,incomplete,2,0,0,2,0,,,,1675979 1672625,,,,,,,,,,,,0,,0,0
+flow18,r,fastembedr_umap,incomplete,2,0,0,2,0,,,,1676064 1672648,,,,,,,,,,,,0,,0,0
+flow18,r,fastembedr_umap_binary,incomplete,1,0,0,1,0,,,,1672653,,,,,,,,,,,,0,,0,0
+flow18,r,uwot,incomplete,1,0,0,1,0,,,,1672691,,,,,,,,,,,,0,,0,0
+flow18,r,uwot_fast_sgd,incomplete,1,0,0,1,0,,,,1672728,,,,,,,,,,,,0,,0,0
+flow18,r,r_umap,incomplete,1,0,0,1,0,,,,1673192,,,,,,,,,,,,0,,0,0
+flow18,python,sklearn_pca,incomplete,2,0,0,0,0,,,,1674064 1674442,,,,,,,,,,,,0,,0,0
+flow18,python,sklearn_tsne,incomplete,2,0,0,2,0,,,,1674066 1674443,,,,,,,,,,,,0,,0,0
+flow18,python,python_opentsne,incomplete,2,0,0,2,0,,,,1674992 1675941,,,,,,,,,,,,0,,0,0
+flow18,python,python_umap,incomplete,1,0,0,1,0,,,,1675051,,,,,,,,,,,,0,,0,0
+MNIST,r,fastembedr_pca,incomplete,2,0,0,0,0,,,,1672422 1672688,,,,,,,,,,,,0,,0,0
+MNIST,r,irlba_pca,incomplete,2,0,0,0,0,,,,1672423 1672689,,,,,,,,,,,,0,,0,0
+MNIST,r,fastembedr_tsne,incomplete,2,0,0,2,0,,,,1672427 1672690,,,,,,,,,,,,0,,0,0
+MNIST,r,rtsne,incomplete,2,0,0,2,0,,,,1672442 1672693,,,,,,,,,,,,0,,0,0
+MNIST,r,fitsne,incomplete,2,0,0,2,0,,,,1672475 1672712,,,,,,,,,,,,0,,0,0
+MNIST,r,fastembedr_umap,incomplete,2,0,0,2,0,,,,1672478 1672715,,,,,,,,,,,,0,,0,0
+MNIST,r,fastembedr_umap_binary,incomplete,2,0,0,2,0,,,,1672480 1672716,,,,,,,,,,,,0,,0,0
+MNIST,r,uwot,incomplete,2,0,0,2,0,,,,1672485 1672720,,,,,,,,,,,,0,,0,0
+MNIST,r,uwot_fast_sgd,incomplete,2,0,0,2,0,,,,1672520 1672723,,,,,,,,,,,,0,,0,0
+MNIST,r,r_umap,incomplete,2,0,0,2,0,,,,1672523 1672725,,,,,,,,,,,,0,,0,0
+MNIST,python,sklearn_pca,pass,3,0,0,0,0,direct_Python_fit,cpu,2000,1675136 1672657 1673261,0.7650626003742218,773404,,,0.8253758549690247,0.3257700800895691,,,,,,0,,0,0
+MNIST,python,sklearn_tsne,pass,3,0,0,3,0,direct_Python_fit,cpu,2000,1675137 1672658 1673262,550.3768232390285,856064,0.9298194764219323,0.42324999999999996,,,,,,,,0,,0,0
+MNIST,python,python_opentsne,pass,3,0,0,3,0,direct_Python_fit,cpu,2000,1675183 1672672 1673289,171.637921245303,1409004,0.9266520337682271,0.4191166666666667,,,,,,,,0,,0,0
+MNIST,python,python_umap,pass,3,0,0,3,0,direct_Python_fit,cpu,2000,1675201 1672684 1672420,68.99744682386518,1849988,0.9358943378528183,0.4536666666666666,,,,,,,,0,,0,0
+imagenet,r,fastembedr_pca,incomplete,1,0,0,0,0,,,,1672489,,,,,,,,,,,,0,,0,0
+imagenet,r,irlba_pca,incomplete,1,0,0,0,0,,,,1672522,,,,,,,,,,,,0,,0,0
+imagenet,r,fastembedr_tsne,incomplete,1,0,0,1,0,,,,1672595,,,,,,,,,,,,0,,0,0
+imagenet,r,rtsne,incomplete,0,1,0,0,0,,,,,,,,,,,,,,,,0,,1,0
+imagenet,r,fitsne,incomplete,1,0,0,1,0,,,,1674805,,,,,,,,,,,,0,,0,0
+imagenet,r,fastembedr_umap,incomplete,1,0,0,1,0,,,,1675005,,,,,,,,,,,,0,,0,0
+imagenet,r,fastembedr_umap_binary,incomplete,1,0,0,1,0,,,,1675058,,,,,,,,,,,,0,,0,0
+imagenet,r,uwot,incomplete,1,0,0,1,0,,,,1675185,,,,,,,,,,,,0,,0,0
+imagenet,r,uwot_fast_sgd,incomplete,1,0,0,1,0,,,,1675392,,,,,,,,,,,,0,,0,0
+imagenet,r,r_umap,incomplete,0,0,0,0,0,,,,,,,,,,,,,,,,0,,0,0
+imagenet,python,sklearn_pca,incomplete,1,0,0,0,0,,,,1675208,,,,,,,,,,,,0,,0,0
+imagenet,python,sklearn_tsne,incomplete,0,0,0,0,0,,,,,,,,,,,,,,,,0,,0,0
+imagenet,python,python_opentsne,incomplete,1,0,0,1,0,,,,1675528,,,,,,,,,,,,0,,0,0
+imagenet,python,python_umap,incomplete,1,0,0,1,0,,,,1675651,,,,,,,,,,,,0,,0,0
+MetRef,r,fastembedr_pca,incomplete,2,0,0,0,0,,,,1673198 1673218,,,,,,,,,,,,0,,0,0
+MetRef,r,irlba_pca,incomplete,2,0,0,0,0,,,,1673200 1673219,,,,,,,,,,,,0,,0,0
+MetRef,r,fastembedr_tsne,incomplete,2,0,0,2,0,,,,1673202 1673220,,,,,,,,,,,,0,,0,0
+MetRef,r,rtsne,incomplete,2,0,0,2,0,,,,1673204 1673221,,,,,,,,,,,,0,,0,0
+MetRef,r,fitsne,incomplete,2,0,0,2,0,,,,1673205 1673222,,,,,,,,,,,,0,,0,0
+MetRef,r,fastembedr_umap,incomplete,2,0,0,2,0,,,,1673206 1673224,,,,,,,,,,,,0,,0,0
+MetRef,r,fastembedr_umap_binary,incomplete,2,0,0,2,0,,,,1673207 1673225,,,,,,,,,,,,0,,0,0
+MetRef,r,uwot,incomplete,2,0,0,2,0,,,,1673208 1673226,,,,,,,,,,,,0,,0,0
+MetRef,r,uwot_fast_sgd,incomplete,2,0,0,2,0,,,,1673209 1673227,,,,,,,,,,,,0,,0,0
+MetRef,r,r_umap,incomplete,2,0,0,2,0,,,,1673211 1673228,,,,,,,,,,,,0,,0,0
+MetRef,python,sklearn_pca,pass,3,0,0,0,0,direct_Python_fit,cpu,873,1675937 1673212 1673229,0.07122474303469062,209512,,,0.8224008083343506,0.4214247763156891,,,,,,0,,0,0
+MetRef,python,sklearn_tsne,pass,3,0,0,3,0,direct_Python_fit,cpu,873,1675938 1673213 1673230,2.281146185938269,243308,0.8274568947120104,0.4163039327987781,,,,,,,,0,,0,0
+MetRef,python,python_opentsne,pass,3,0,0,3,0,direct_Python_fit,cpu,873,1675939 1673214 1673231,20.937653167173266,425088,0.8226547574141556,0.4073692248949981,,,,,,,,0,,0,0
+MetRef,python,python_umap,pass,3,0,0,3,0,direct_Python_fit,cpu,873,1675940 1673217 1673196,13.767812971957028,507748,0.820579520561456,0.41008018327605955,,,,,,,,0,,0,0
+mass41,r,fastembedr_pca,incomplete,1,0,0,0,0,,,,1673236,,,,,,,,,,,,0,,0,0
+mass41,r,irlba_pca,incomplete,1,0,0,0,0,,,,1673241,,,,,,,,,,,,0,,0,0
+mass41,r,fastembedr_tsne,incomplete,1,0,0,1,0,,,,1673244,,,,,,,,,,,,0,,0,0
+mass41,r,rtsne,incomplete,1,0,0,1,0,,,,1673254,,,,,,,,,,,,0,,0,0
+mass41,r,fitsne,incomplete,1,0,0,1,0,,,,1673339,,,,,,,,,,,,0,,0,0
+mass41,r,fastembedr_umap,incomplete,1,0,0,1,0,,,,1673365,,,,,,,,,,,,0,,0,0
+mass41,r,fastembedr_umap_binary,incomplete,1,0,0,1,0,,,,1673392,,,,,,,,,,,,0,,0,0
+mass41,r,uwot,incomplete,1,0,0,1,0,,,,1673690,,,,,,,,,,,,0,,0,0
+mass41,r,uwot_fast_sgd,incomplete,1,0,0,1,0,,,,1673786,,,,,,,,,,,,0,,0,0
+mass41,r,r_umap,incomplete,0,1,0,0,0,,,,,,,,,,,,,,,,0,,0,1
+mass41,python,sklearn_pca,incomplete,2,0,0,0,0,,,,1675942 1674695,,,,,,,,,,,,0,,0,0
+mass41,python,sklearn_tsne,incomplete,1,0,0,1,0,,,,1674697,,,,,,,,,,,,0,,0,0
+mass41,python,python_opentsne,incomplete,1,0,0,1,0,,,,1675954,,,,,,,,,,,,0,,0,0
+mass41,python,python_umap,incomplete,0,0,0,0,0,,,,,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,fastembedr_pca,incomplete,2,0,0,0,0,,,,1673199 1673329,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,irlba_pca,incomplete,2,0,0,0,0,,,,1673201 1673330,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,fastembedr_tsne,incomplete,2,0,0,2,0,,,,1673203 1673331,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,rtsne,incomplete,2,0,0,2,0,,,,1673210 1673332,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,fitsne,incomplete,2,0,0,2,0,,,,1673223 1673334,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,fastembedr_umap,incomplete,2,0,0,2,0,,,,1673232 1673335,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,fastembedr_umap_binary,incomplete,2,0,0,2,0,,,,1673233 1673336,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,uwot,incomplete,2,0,0,2,0,,,,1673238 1673337,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,uwot_fast_sgd,incomplete,2,0,0,2,0,,,,1673246 1673338,,,,,,,,,,,,0,,0,0
+TabulaMuris,r,r_umap,incomplete,2,0,0,2,0,,,,1673250 1673353,,,,,,,,,,,,0,,0,0
+TabulaMuris,python,sklearn_pca,incomplete,2,0,0,0,0,,,,1673287 1673638,,,,,,,,,,,,0,,0,0
+TabulaMuris,python,sklearn_tsne,incomplete,2,0,0,2,0,,,,1673288 1673640,,,,,,,,,,,,0,,0,0
+TabulaMuris,python,python_opentsne,incomplete,2,0,0,2,0,,,,1673312 1673718,,,,,,,,,,,,0,,0,0
+TabulaMuris,python,python_umap,incomplete,2,0,0,2,0,,,,1673318 1673197,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,fastembedr_pca,incomplete,2,0,0,0,0,,,,1673237 1673282,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,irlba_pca,incomplete,2,0,0,0,0,,,,1673239 1673283,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,fastembedr_tsne,incomplete,0,2,0,0,0,,,,,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,rtsne,incomplete,2,0,0,2,0,,,,1673242 1673285,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,fitsne,incomplete,2,0,0,2,0,,,,1673245 1673286,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,fastembedr_umap,incomplete,0,2,0,0,0,,,,,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,fastembedr_umap_binary,incomplete,0,2,0,0,0,,,,,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,uwot,incomplete,2,0,0,2,0,,,,1673249 1673292,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,uwot_fast_sgd,incomplete,2,0,0,2,0,,,,1673252 1673293,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,r,r_umap,incomplete,2,0,0,2,0,,,,1673253 1673294,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,python,sklearn_pca,incomplete,2,0,0,0,0,,,,1673263 1673310,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,python,sklearn_tsne,incomplete,2,0,0,2,0,,,,1673264 1673311,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,python,python_opentsne,incomplete,2,0,0,2,0,,,,1673279 1673319,,,,,,,,,,,,0,,0,0
+Macosko2015_retina,python,python_umap,incomplete,2,0,0,2,0,,,,1673281 1673235,,,,,,,,,,,,0,,0,0

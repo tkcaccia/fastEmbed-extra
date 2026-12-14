@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "mode": "binary",
+  "seed": 46,
+  "seconds": 13.007,
+  "peak_through_fit_kib": 335928,
+  "n": 11000,
+  "k": 30,
+  "actual_backend": "cpu",
+  "knn_seconds": 0,
+  "trustworthiness": 0.941511136693101,
+  "preservation": 0.4438,
+  "config": {
+    "graph_elapsed_sec": 0.0249999999999999,
+    "initialization_elapsed_sec": 0.048,
+    "graph_nnz": 469884,
+    "n_epochs": 200,
+    "init_backend": "cpu_binary_csr",
+    "n.cores_effective": 2,
+    "graph_prep_backend": "cpu_binary_csr",
+    "optimizer_schedule": "epochs_per_sample_binary_csr"
+  }
+}

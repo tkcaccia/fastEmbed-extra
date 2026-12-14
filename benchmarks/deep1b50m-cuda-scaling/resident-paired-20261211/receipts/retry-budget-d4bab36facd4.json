@@ -1,0 +1,13 @@
+{
+  "authorized_usd": "104.00",
+  "previous_guarded_ceiling_usd": "97.745816",
+  "rtx1_retry_ceiling_usd": "2.520815",
+  "aggregate_ceiling_usd": "100.266631",
+  "remaining_reservation_usd": "3.733369",
+  "retry_source_bundle_sha256": "d4bab36facd4d9e7afeb55780618f427808bca3a7a7d8acb11f371991b4324e5",
+  "replaces_failed_umap_cell": "6b1bbbb11d2c2e31c0b5ea0f",
+  "methods": [
+    "knn",
+    "umap"
+  ]
+}

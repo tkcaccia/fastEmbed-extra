@@ -1,0 +1,20 @@
+{
+  "evaluated_rows": 2000,
+  "k": 30,
+  "trustworthiness": 0.5051745970836531,
+  "preserve_at_30": 0.014616666666666667,
+  "scope": "exact_within_common_evaluation_rows",
+  "rows": 1000000,
+  "dimensions": 2,
+  "all_finite": true,
+  "coordinate_min": [
+    -12.653118133544922,
+    -12.028745651245117
+  ],
+  "coordinate_max": [
+    12.076592445373535,
+    11.55789566040039
+  ],
+  "sha256": "4ee856a82ea650f7f757ead539456f0fbbec086fd8ff0db710635f9fab86f16b",
+  "bytes": 8000000
+}

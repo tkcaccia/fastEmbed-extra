@@ -1,0 +1,105 @@
+{
+  "authorized_credit_usd": "104",
+  "planned_build_ceiling_usd": "1.90",
+  "total_ceiling_usd": "96.462481",
+  "reserved_for_retries_usd": "7.537519",
+  "archive": "resident-native-v2.tar",
+  "archive_sha256": "023411a76f5c619084438d4e40cd401827600d09ff09e45dab014b6a90834266",
+  "allocations": [
+    {
+      "case": "native-rtx-pro-6000-g1",
+      "flavor": "rtx-pro-6000",
+      "minutes": 70,
+      "methods": [
+        "knn",
+        "pca",
+        "umap",
+        "tsne"
+      ],
+      "planned_ceiling_usd": "3.299976"
+    },
+    {
+      "case": "native-rtx-pro-6000-g2",
+      "flavor": "rtx-pro-6000x2",
+      "minutes": 63,
+      "methods": [
+        "knn",
+        "pca",
+        "umap",
+        "tsne"
+      ],
+      "planned_ceiling_usd": "5.958355"
+    },
+    {
+      "case": "native-rtx-pro-6000-g4",
+      "flavor": "rtx-pro-6000x4",
+      "minutes": 58,
+      "methods": [
+        "knn",
+        "pca",
+        "umap",
+        "tsne"
+      ],
+      "planned_ceiling_usd": "10.999980"
+    },
+    {
+      "case": "native-rtx-pro-6000-g8",
+      "flavor": "rtx-pro-6000x8",
+      "minutes": 54,
+      "methods": [
+        "knn",
+        "pca",
+        "umap",
+        "tsne"
+      ],
+      "planned_ceiling_usd": "20.533352"
+    },
+    {
+      "case": "nvidia-rtx-pro-6000-g1",
+      "flavor": "rtx-pro-6000",
+      "minutes": 75,
+      "methods": [
+        "knn",
+        "pca",
+        "umap"
+      ],
+      "planned_ceiling_usd": "3.529141"
+    },
+    {
+      "case": "nvidia-rtx-pro-6000-g2",
+      "flavor": "rtx-pro-6000x2",
+      "minutes": 65,
+      "methods": [
+        "knn",
+        "pca",
+        "umap"
+      ],
+      "planned_ceiling_usd": "6.141689"
+    },
+    {
+      "case": "nvidia-rtx-pro-6000-g4",
+      "flavor": "rtx-pro-6000x4",
+      "minutes": 60,
+      "methods": [
+        "knn",
+        "pca",
+        "umap"
+      ],
+      "planned_ceiling_usd": "11.366646"
+    },
+    {
+      "case": "nvidia-rtx-pro-6000-g8",
+      "flavor": "rtx-pro-6000x8",
+      "minutes": 56,
+      "methods": [
+        "knn",
+        "pca",
+        "umap"
+      ],
+      "planned_ceiling_usd": "21.266686"
+    }
+  ],
+  "runtime_recovery_ceiling_usd": "1.466696",
+  "allocation_scope": "rtx-pro-6000",
+  "budget_totals_scope": "original historical submission plan"
+}

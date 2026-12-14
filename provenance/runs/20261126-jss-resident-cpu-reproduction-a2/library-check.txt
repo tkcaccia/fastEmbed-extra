@@ -1,0 +1,3 @@
+lib/fastEmbedR/libs/fastEmbedR.so: OK
+lib/faissR/libs/faissR.so: OK
+lib/gpuinfo/libs/gpuinfo.so: OK

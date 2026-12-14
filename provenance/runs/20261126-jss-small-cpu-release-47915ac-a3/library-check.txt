@@ -1,0 +1,4 @@
+lib/baseline/gpuinfo/libs/gpuinfo.so: OK
+lib/baseline/faissR/libs/faissR.so: OK
+lib/baseline/fastEmbedR/libs/fastEmbedR.so: OK
+lib/candidate/fastEmbedR/libs/fastEmbedR.so: OK

@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "mode": "fuzzy",
+  "seed": 41,
+  "seconds": 2.956,
+  "peak_through_fit_kib": 328000,
+  "n": 11000,
+  "k": 30,
+  "actual_backend": "cpu",
+  "knn_seconds": 0,
+  "trustworthiness": 0.879958002899292,
+  "preservation": 0.35645,
+  "config": {
+    "graph_elapsed_sec": 0.0579999999999998,
+    "initialization_elapsed_sec": 0.0430000000000001,
+    "graph_nnz": 359602,
+    "n_epochs": 200,
+    "init_backend": "cpu_fuzzy_csr",
+    "n.cores_effective": 2,
+    "graph_prep_backend": "cpu_fuzzy_csr",
+    "optimizer_schedule": "epochs_per_sample_fuzzy_csr"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "image": "docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707",
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nprintf '%s  %s\\n' e3931f65020a9a475a0434838dbd7446ebb6e993101e810bb9e3cc2bcceff6db /runner/figure4-resident-paired-20261211/overlay-capsule-e3931f65020a/build.tar | sha256sum --check --strict -\ntemp=$(mktemp -d /tmp/fer-blackwell-overlay.XXXXXXXX)\ntar -xf /runner/figure4-resident-paired-20261211/overlay-capsule-e3931f65020a/build.tar -C \"$temp\"\nexec bash \"$temp/build-overlay.sh\" \"$temp\" blackwell-overlay-e3931f65020a\n"
+  ],
+  "flavor": "cpu-xl",
+  "timeout_minutes": 15,
+  "namespace": "tkcaccia",
+  "labels": {
+    "campaign": "figure4",
+    "stage": "blackwell-package-overlay",
+    "arch": "blackwell"
+  },
+  "volumes": [
+    {
+      "type": "bucket",
+      "source": "tkcaccia/fastembedr-faissr-knn-runner-20261113",
+      "mount_path": "/runner",
+      "read_only": false
+    },
+    {
+      "type": "bucket",
+      "source": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+      "mount_path": "/results",
+      "read_only": true
+    }
+  ]
+}

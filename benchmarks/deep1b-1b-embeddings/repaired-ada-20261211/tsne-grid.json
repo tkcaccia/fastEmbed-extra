@@ -1,0 +1,22 @@
+{
+  "method": "tsne",
+  "status": "verified_full_extent",
+  "rows": 1000000000,
+  "dimensions": 2,
+  "coordinate_bytes": 8000000000,
+  "coordinate_sha256": "074ead29596ab10381ed4c46d69c55cb9c8f0b26eacbf88308497abe6c9ba3ad",
+  "terminal_audit_sha256": "cc22b67ce2926cc6d7da448a1d53cecb11273ac83cb03de9b0e89b2e0ddac315",
+  "grid_sha256": "53fa3208f589cf3c0ad6d9f59d7aa9785edbac2342422f72bab121333a605504",
+  "bins_per_axis": 1024,
+  "grid_dtype": "little-endian uint64",
+  "points_counted": 1000000000,
+  "max_bin_count": 103046,
+  "rendered_extent": [
+    -156.73558297729494,
+    147.7608210144043,
+    -155.51141610717775,
+    148.9849878845215
+  ],
+  "sampling": false,
+  "slurm_job_id": "1753619"
+}

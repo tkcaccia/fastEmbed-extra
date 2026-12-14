@@ -1,0 +1,14 @@
+* installing *source* package ‘fastEmbedR’ ...
+** this is package ‘fastEmbedR’ version ‘0.1’
+  build mode:             cpu_only
+  C++ standard:           C++17
+  Metal compiled:         0
+  CUDA compiled:          0
+* DONE (fastEmbedR)
+* installing *source* package ‘gpuinfo’ ...
+** this is package ‘gpuinfo’ version ‘0.2.0’
+* DONE (gpuinfo)
+* installing *source* package ‘faissR’ ...
+** this is package ‘faissR’ version ‘0.1.2’
+Bundled CPU FAISS static library built successfully.
+* DONE (faissR)

@@ -1,0 +1,5 @@
+method,matched_seeds,published_seconds,external_faiss_seconds,bundled_faiss_seconds,bundled_vs_published_percent,bundled_slowdown_class
+fastembedr_pca,42 43 44,0.335,0.403,0.317,-5.3731343283582085,no_material_slowdown
+fastembedr_tsne,42 43 44,5.432,6.234,5.078,-6.516936671575846,no_material_slowdown
+fastembedr_umap,42 43 44,1.113,1.934,1.115,0.17969451931716396,no_material_slowdown
+fastembedr_umap_binary,42 43 44,1.421,2.223,1.339,-5.770584095707254,no_material_slowdown

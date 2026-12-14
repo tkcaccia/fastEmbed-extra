@@ -1,0 +1,23 @@
+	Command being timed: "taskset -c 20,21 ionice -c 3 nice -n 12 singularity exec --no-home --cleanenv --bind /tmp/fer-spectral-fused-4448b04.XWKc1V:/tmp/fer-spectral-fused-4448b04.XWKc1V:ro --bind /tmp/fer-jss-latest-cpu-replay.UOMtBx:/tmp/fer-jss-latest-cpu-replay.UOMtBx:rw --bind /tmp/fer-native-multigpu.7ThLzj/fastEmbedR-extra:/tmp/fer-native-multigpu.7ThLzj/fastEmbedR-extra:ro --env R_LIBS=/tmp/fer-spectral-fused-4448b04.XWKc1V/verified-libraries/lib/candidate:/tmp/fer-spectral-fused-4448b04.XWKc1V/verified-libraries/lib/baseline:/opt/cagra-library,LD_LIBRARY_PATH=/opt/conda/lib,OMP_NUM_THREADS=2,OPENBLAS_NUM_THREADS=1,CUDA_VISIBLE_DEVICES= /mnt/sata_ssd/benchmarks/fastembedr-jss-rebuild-20261124/image-a3/resident-cuda.sif /opt/r46/bin/Rscript --vanilla /tmp/fer-native-multigpu.7ThLzj/fastEmbedR-extra/benchmarks/linux/jss-memory-aware-20261124/reproduce-cpu.R /tmp/fer-native-multigpu.7ThLzj/fastEmbedR-extra/benchmarks/linux/jss-memory-aware-20261124/fit-precomputed.R"
+	User time (seconds): 3.34
+	System time (seconds): 0.36
+	Percent of CPU this job got: 147%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 130872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 118
+	Minor (reclaiming a frame) page faults: 40025
+	Voluntary context switches: 17144
+	Involuntary context switches: 498
+	Swaps: 0
+	File system inputs: 52622
+	File system outputs: 1464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

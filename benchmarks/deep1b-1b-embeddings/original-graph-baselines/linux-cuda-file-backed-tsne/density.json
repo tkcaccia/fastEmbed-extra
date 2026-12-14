@@ -1,0 +1,32 @@
+{
+  "backend": "cuda",
+  "bins_per_axis": 1024,
+  "color_transform": "log10(1 + rows per bin)",
+  "coordinate_audit_sha256": "a5ddc6646e2c4679951bac9f5a5e1841d7d80dc381b957857246b974b287436c",
+  "coordinate_bytes": 8000000000,
+  "coordinate_sha256": "bfe250fe2a9ba7acb8b01ca3eb0dc50217581a7381d00a840da3e7c3f33ab0ed",
+  "dataset": "Deep1B 1B, original graph",
+  "dimensions": 2,
+  "grid_dtype": "little-endian uint64",
+  "grid_sha256": "765c8df8e63c5dec670095e1df725d78d7df0e0580c331c4dabcd6191e0b5341",
+  "hardware": "NVIDIA GeForce RTX 5060 Ti",
+  "input_extent": [
+    -185.16656494140625,
+    182.33824157714844,
+    -129.28970336914062,
+    180.4384002685547
+  ],
+  "max_bin_count": 66258,
+  "method": "tsne",
+  "points_counted": 1000000000,
+  "rendered_extent": [
+    -189.94412742614747,
+    187.11580406188966,
+    -162.95561729431154,
+    214.1043141937256
+  ],
+  "rows": 1000000000,
+  "sampling": false,
+  "status": "verified_full_extent",
+  "storage": "file-backed"
+}

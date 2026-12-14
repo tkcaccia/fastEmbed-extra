@@ -1,0 +1,26 @@
+{
+  "case": "nvidia-rtx-pro-6000-g1",
+  "job_id": "6b1bc8121d2c2e31c0b6260f",
+  "url": "https://huggingface.co/jobs/tkcaccia/6b1bc8121d2c2e31c0b6260f",
+  "namespace": "tkcaccia",
+  "bucket": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+  "results_prefix": "figure4-resident-paired-20261211/61e42065aacb/nvidia-rtx-pro-6000-g1",
+  "archive_sha256": "61e42065aacbf561dcd14deea4f9205c700da12c42404cb0240bbecf7d26bd31",
+  "methods": [
+    "knn",
+    "tsne"
+  ],
+  "provider_verified": true,
+  "provider_terminal": true,
+  "report_eligible": false,
+  "collection_state": "no_artifacts",
+  "artifact_state": "no_artifacts",
+  "provider_stage": "ERROR",
+  "provider_outcome": "error",
+  "started_at": "2026-12-11T09:53:28.208000+00:00",
+  "finished_at": "2026-12-11T09:53:32.686000+00:00",
+  "message": "Job failed with exit code: 2. Reason: Error",
+  "scheduled_timeout_minutes": 53,
+  "running_seconds": 4,
+  "receipts": {}
+}

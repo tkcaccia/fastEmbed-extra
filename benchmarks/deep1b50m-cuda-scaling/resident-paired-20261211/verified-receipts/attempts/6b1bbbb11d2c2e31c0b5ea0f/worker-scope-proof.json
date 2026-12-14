@@ -1,0 +1,66 @@
+{
+  "schema": "figure4/worker-scope-partial/1",
+  "status": "worker_audited_partial_allocation",
+  "archive_sha256": "023411a76f5c619084438d4e40cd401827600d09ff09e45dab014b6a90834266",
+  "job_id": "6b1bbbb11d2c2e31c0b5ea0f",
+  "provider_stage": "ERROR",
+  "provider_finished_at": "2026-12-11T09:30:32.235000+00:00",
+  "provider_log_sha256": "d8e507bd362eb7005f9a77b445c3e586d927a84ccebb07e69af1ea24831f215f",
+  "runtime_sha256": "bd90b5f13d4eb733be96136bb6bbaeef6f7a93d8aa11fde719da1ee285c795e5",
+  "code_sha256": {
+    "launch.sh": "86f4f523736814b172be927f12f4c04afe08e3cec32f1752a135f9ac2fe8a02b",
+    "pair.py": "0f520ede3f84b927d6e337aa63bce273a9570fab28e959226e044b23714f45dd",
+    "run.py": "b8f419fdd135e1ccd2af8b29f0328d8ed9b0d770f2abeceb2083a2f5daac9732",
+    "score.py": "a7728e618af983704f673127da0581031ee37257701ba195a928a7521f489896",
+    "native/fit.R": "412fc04f5d31875c41ebaad54fee3f8331be972503b08a161125008b7be5c13c",
+    "native/embedding-neighbors.R": "c45a624a333b907f70baa7fdaf1b5ad3b2675b74cc7b3ae7926212e4330ac222",
+    "exact-50m.csv": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83"
+  },
+  "source_lock_sha256": "d2b0aa97eefc5bfaed42960b843a9707d9e4cab23e8eae0106a09dbf7270aa12",
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "device_signature": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "97887",
+    "620.73.04",
+    "12.0"
+  ],
+  "gpu_uuids": [
+    "GPU-b6df9a6d-8ffa-40e4-6490-f599b8d9b62b"
+  ],
+  "final_cleanup_verified": false,
+  "worker_cleanup_verified": true,
+  "knn_graph": {
+    "indices_sha256": "87f38174dd9786b6da24213747715e445218a7324abf65f7121442e9661fd71a",
+    "distances_sha256": "9bc55bd91b62b58eaec764c33bc15721cab24678b2e6db71de9d325589d530aa"
+  },
+  "cell_evidence": {
+    "knn": {
+      "result_sha256": "0d0b9ee86424b3eb56be29caf1b908dcfaaa2ecd29e9e31b8a3dedf0d446eb57",
+      "attempt_sha256": "dee193e85934375467eacbdc6c525ea29ef696324faf925d6870c312a83592ae",
+      "row_audit": "observed_full_knn_graph",
+      "exact_reference_receipt": true
+    },
+    "pca": {
+      "result_sha256": "f3352ce9dd4f3b536553fae84e2a8be7cd5e819af9adbd2425fbd779a4589385",
+      "attempt_sha256": "280f8841ae50dee716b400d40da2d71dc3e12cd3586b21aab26802987f9a1381",
+      "rows": 50000000,
+      "dimensions": 2,
+      "coordinate_bytes": 400000000,
+      "coordinate_sha256": "8211fb385093d556591cd2395054fb41e6c82074c7b8b553991dc07604ebd39c",
+      "row_audit": "observed_worker_full_layout",
+      "quality_available": false,
+      "durable_layout_verified": false
+    },
+    "tsne": {
+      "result_sha256": "5b56bc094ce4fdd82f03e77f6ff5bc914003a0a351873269a0acc3ebe9d00462",
+      "attempt_sha256": "1bb644dd868c1a7bf286b05cf63ed15a2d7befa1b5dd45452d86406b77361e67",
+      "rows": 50000000,
+      "dimensions": 2,
+      "coordinate_bytes": 400000000,
+      "coordinate_sha256": "ee3d310ad168328d138feb8318348924a14c4b962a6f2451862880a7311b41a8",
+      "row_audit": "observed_worker_full_layout",
+      "quality_available": false,
+      "durable_layout_verified": false
+    }
+  }
+}

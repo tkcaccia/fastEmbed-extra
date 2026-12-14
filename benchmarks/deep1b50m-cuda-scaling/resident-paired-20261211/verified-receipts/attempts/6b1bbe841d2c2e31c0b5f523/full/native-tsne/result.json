@@ -1,0 +1,69 @@
+{
+  "status": "pass",
+  "method": "tsne",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 2,
+  "gpu_uuids": [
+    "GPU-78AA0049-8991-54FC-199D-BB79C968DE2F",
+    "GPU-23459792-2403-FC8C-062D-7415C0AE576C"
+  ],
+  "phases": {
+    "graph_validation": 31.414,
+    "neighbor_repair": 23.537,
+    "graph_materialization": 133.305,
+    "initialization_load": 3.08100000000002,
+    "optimizer": 190.473
+  },
+  "actual_backend": "cuda_resident_coordinated_nccl",
+  "fit_seconds": 381.81,
+  "timing_scope": "Resident t-SNE from supplied KNN with initialization",
+  "output_audit": {
+    "rows": 50000000,
+    "dimensions": 2,
+    "bytes": 400000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-93.6038589477539, -92.6113433837891],
+    "maximum": [94.5717697143555, 90.0964202880859]
+  },
+  "layout_sha256": "7efeec67f7e9e2a24090894fda0a9fb8228bfeb9a889a203a7b05b5f0b0117f0",
+  "per_device_work": [
+    750000000,
+    750000000
+  ],
+  "native_stage_seconds": {
+    "context_create": 1.888952651,
+    "knn_shard_upload": 3.51967237,
+    "knn_shard_ready": 0.167257329,
+    "layout_upload": 0.288574833,
+    "iteration_begin": 0.035021651,
+    "iteration_attract": 0.005429487,
+    "iteration_finish": 169.795982668,
+    "layout_download": 0.103620227,
+    "output_convert": 0.609255209
+  },
+  "early_exaggeration_iter": 250,
+  "normal_iterations": 500,
+  "neighbor_repair": {
+    "method": "tsne",
+    "slots": 2,
+    "changed_rows": 17642,
+    "status": "applied",
+    "metadata": {
+      "slots": 2,
+      "changed_rows": 17642,
+      "groups": 126,
+      "scanned_zero_rows": 17642,
+      "search_passes": 1,
+      "search_backend": "cpu_exact",
+      "source_graph": {
+        "paths": ["/tmp/deep1b-umap-pair/full/native-graph.indices.u32", "/tmp/deep1b-umap-pair/full/native-graph.distances.f32"],
+        "bytes": [6000000000, 6000000000],
+        "modified": [1796981143.44116, 1796981143.44116],
+        "status_changed": [1796981143.44116, 1796981143.44116]
+      }
+    }
+  }
+}

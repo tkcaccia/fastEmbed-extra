@@ -1,0 +1,96 @@
+{
+  "status": "pass",
+  "method": "knn",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 1,
+  "gpu_uuids": [
+    "GPU-B6DF9A6D-8FFA-40E4-6490-F599B8D9B62B"
+  ],
+  "phases": {
+    "input_load": 18.856,
+    "knn": 585.722,
+    "graph_export": 116.763,
+    "audit_rows": 0.00699999999994816,
+    "graph_digest": 9.39600000000007
+  },
+  "actual_backend": "cuda_cuvs_cagra",
+  "fit_seconds": 585.722,
+  "timing_scope": "Public precompute_knn after resident float32 input loading",
+  "metric": "euclidean",
+  "requested_recall": 0.99,
+  "knn_provider": "faissR",
+  "devices": [
+    0
+  ],
+  "per_device_work": [
+    50000000
+  ],
+  "device_reference_rows": [
+    50000000
+  ],
+  "graph_export": {
+    "indices_path": "/tmp/deep1b-umap-pair/full/native-graph.indices.u32",
+    "distances_path": "/tmp/deep1b-umap-pair/full/native-graph.distances.f32",
+    "dtype": "uint32",
+    "distance_dtype": "float32",
+    "index_base": 1,
+    "rows": 50000000,
+    "k": 30,
+    "finite": true,
+    "nonself": true,
+    "distinct": true,
+    "sorted": true,
+    "rows_audited": 50000000,
+    "bytes_per_file": 6000000000,
+    "indices_sha256": "87f38174dd9786b6da24213747715e445218a7324abf65f7121442e9661fd71a",
+    "distances_sha256": "9bc55bd91b62b58eaec764c33bc15721cab24678b2e6db71de9d325589d530aa"
+  },
+  "build_seconds": 364.708305057,
+  "search_seconds": 202.790546825,
+  "query_merge_seconds": null,
+  "settings": {
+    "width": 4,
+    "queue": 384,
+    "builder": "nn_descent",
+    "graph_degree": 32,
+    "intermediate_degree": 64,
+    "batch_rows": 512,
+    "memory_limit_bytes": 233097981952,
+    "nn_descent_niter": 20
+  },
+  "selection": {
+    "provider": "faissR",
+    "backend": "cuda",
+    "method": "cagra_width4",
+    "reason": "cuda_cagra_profile_fits",
+    "shape": "general",
+    "target_recall": 0.99,
+    "cuda_cagra_admission": {
+      "fits": true,
+      "reason": "within_budget",
+      "profile_source": "shape_extrapolation",
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 512,
+      "memory_limit_bytes": 233097981952,
+      "free_device_bytes": 101453594624,
+      "host_available_bytes": 233097981952,
+      "host_workspace_required_bytes": 118111600640,
+      "device_count": 1,
+      "largest_reference_shard_rows": 50000000,
+      "device_bytes_estimate": 61440190464,
+      "host_payload_bytes_upper_bound": 56400958464
+    },
+    "cuda_cagra_profile": {
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 512,
+      "memory_limit_bytes": 233097981952,
+      "builder": "nn_descent"
+    }
+  },
+  "search_timing": null,
+  "build_timing": null
+}

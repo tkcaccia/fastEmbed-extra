@@ -1,0 +1,6 @@
+"case","expected","passed","error"
+"duplicated_and_zero_distances","finite_success",TRUE,NA
+"coincident_coordinates","finite_success",TRUE,NA
+"extreme_coordinates","finite_success",TRUE,NA
+"disconnected_knn","finite_success",TRUE,NA
+"nonfinite_coordinates","explicit_error",TRUE,"`layout` must contain only finite coordinates."

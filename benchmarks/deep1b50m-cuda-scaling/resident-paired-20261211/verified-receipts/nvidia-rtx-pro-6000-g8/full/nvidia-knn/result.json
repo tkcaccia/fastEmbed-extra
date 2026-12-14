@@ -1,0 +1,153 @@
+{
+  "stage": "knn",
+  "method": "knn",
+  "rows": 50000000,
+  "started_utc": "2026-12-11T08:37:57.438085+00:00",
+  "storage": "resident",
+  "n_features": 96,
+  "k": 30,
+  "epochs": 200,
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "plan_sha256": "393d51560167d7d66b3f0c2667939899ead6839a076f5a1eac7ebe175d9d1d3e",
+  "worker_sha256": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "omp_threads": "8",
+  "versions": {
+    "cuml": "26.12.00",
+    "cuvs": "26.12.00",
+    "cupy": "14.2.0"
+  },
+  "devices": [
+    {
+      "id": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 1,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 2,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 3,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 4,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 5,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 6,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 7,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    }
+  ],
+  "gpu_count": 8,
+  "cuda_driver": 13050,
+  "cuda_runtime": 12090,
+  "visible_devices": "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3,GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d,GPU-66638503-788d-af2a-4773-e1c76c02f48c,GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828,GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848,GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399,GPU-86d9332a-3da0-1146-ad58-0d616991c3e5,GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71",
+  "input_materialization_seconds": 4.633964672015281,
+  "knn_controls": {
+    "n_clusters": 32,
+    "overlap_factor": 4,
+    "graph_degree": 64,
+    "intermediate_graph_degree": 128,
+    "max_iterations": 20,
+    "termination_threshold": 0.0001
+  },
+  "knn_output_memory": "host",
+  "actual_backend": "cuda_cuvs_all_neighbors_nn_descent",
+  "fit_seconds": 1161.437663197983,
+  "allocation_seconds": 1.1377387389948126,
+  "graph_build_seconds": 1160.2999244589882,
+  "export_and_audit_seconds": 26.999240686011035,
+  "graph": {
+    "rows": 50000000,
+    "k": 30,
+    "width": 31,
+    "metric": "euclidean",
+    "self_position": 0,
+    "index_base": 0,
+    "audited_rows": 50000000,
+    "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+    "files": {
+      "nvidia.indices.i64": {
+        "sha256": "9553350e3364992e9db564cb3902541d80e8b53059e89baf2cff74596471d245",
+        "identity": [
+          224,
+          32753026007,
+          12400000000,
+          0,
+          1796979474084255634
+        ]
+      },
+      "nvidia.distances.f32": {
+        "sha256": "b74699b0fb75798191b93711196e4504eaa94b2203d0c0c3f51eabde9caaa566",
+        "identity": [
+          224,
+          32753026008,
+          6200000000,
+          0,
+          1796979474084255634
+        ]
+      }
+    },
+    "gpu_count": 8,
+    "output_memory": "host",
+    "source_versions": {
+      "cuml": "26.12.00",
+      "cuvs": "26.12.00",
+      "cupy": "14.2.0"
+    },
+    "controls": {
+      "n_clusters": 32,
+      "overlap_factor": 4,
+      "graph_degree": 64,
+      "intermediate_graph_degree": 128,
+      "max_iterations": 20,
+      "termination_threshold": 0.0001
+    },
+    "self_normalization": {
+      "normalized_existing_self": 0,
+      "inserted_missing_self": 0
+    }
+  },
+  "timing_scope": "cuVS resource/output allocation through synchronized graph build",
+  "status": "pass",
+  "completed_utc": "2026-12-11T08:57:54.132217+00:00",
+  "peak_rss_bytes": 240574107648
+}

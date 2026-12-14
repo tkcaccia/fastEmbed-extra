@@ -1,0 +1,220 @@
+{
+  "stage": "pca",
+  "method": "pca",
+  "rows": 1000000,
+  "started_utc": "2026-12-11T08:36:46.116426+00:00",
+  "storage": "resident",
+  "n_features": 96,
+  "k": 30,
+  "epochs": 8,
+  "input_sha256": "ae1fcd3870e3bd244f6cc4c3d0a0ec5bbedaac76e1ad2bd1d52c2ed73a0442e6",
+  "plan_sha256": "d4934ad964787708379e02b195f03ff5ffb2049e60c4551c5517011596d574d0",
+  "worker_sha256": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "omp_threads": "8",
+  "versions": {
+    "cuml": "26.12.00",
+    "cuvs": "26.12.00",
+    "cupy": "14.2.0"
+  },
+  "devices": [
+    {
+      "id": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 1,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 2,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 3,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 4,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 5,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 6,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 7,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    }
+  ],
+  "gpu_count": 8,
+  "cuda_driver": 13050,
+  "cuda_runtime": 12090,
+  "visible_devices": "GPU-cca4b38b-9d53-8496-f13b-c54fb9ef5ed3,GPU-587cd0dd-7034-db17-ded5-9f270bc16c6d,GPU-66638503-788d-af2a-4773-e1c76c02f48c,GPU-fffdd405-4f51-e3e3-f55a-0e570d7b9828,GPU-e5c992d3-a9f8-a3b4-954b-c71079d27848,GPU-3fd8fd04-040c-ffe4-f119-34590a9b6399,GPU-86d9332a-3da0-1146-ad58-0d616991c3e5,GPU-fc2718b5-a819-1cd8-cd9f-61bc2a201b71",
+  "input_materialization_seconds": 0.10157760902075097,
+  "fit_gpu_count": 8,
+  "device_assignments": {
+    "tcp://127.0.0.1:34959": {
+      "pci_bus_id": "0000:93:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:36437": {
+      "pci_bus_id": "0000:B5:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:36799": {
+      "pci_bus_id": "0000:92:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:37441": {
+      "pci_bus_id": "0000:C5:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:38203": {
+      "pci_bus_id": "0000:A3:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:42421": {
+      "pci_bus_id": "0000:C6:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:44497": {
+      "pci_bus_id": "0000:A4:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:45429": {
+      "pci_bus_id": "0000:B4:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "partitions": 8,
+  "input_distribution_seconds": 9.309126426000148,
+  "output_collection_seconds": 0.12171028499142267,
+  "dask_cudf_version": "26.12.00",
+  "actual_backend": "cuda_cuml_dask_pca",
+  "fit_seconds": 17.6572373189847,
+  "settings": {
+    "n_components": 2,
+    "whiten": false,
+    "svd_solver": "full"
+  },
+  "score_relative_error": 1.5186840851555417e-07,
+  "export_and_audit_seconds": 0.08314132099621929,
+  "timing_scope": "Public cuML fit and synchronized rank-two projection",
+  "layout_path": "/tmp/deep1b-umap-pair/qualification/nvidia-pca/layout.f32",
+  "layout_sha256": "e7214da0c59378ed59624434e1aad20ef052562aa8ad9f6ec51df78f5db9950c",
+  "coordinate_bytes": 8000000,
+  "finite_rows": 1000000,
+  "coordinate_min": [
+    -0.6822047233581543,
+    -0.6327778697013855
+  ],
+  "coordinate_max": [
+    0.6452227830886841,
+    0.6158841252326965
+  ],
+  "status": "pass",
+  "completed_utc": "2026-12-11T08:37:19.391201+00:00",
+  "peak_rss_bytes": 1637326848
+}

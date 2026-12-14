@@ -1,0 +1,76 @@
+{
+  "coordinate_audit_sha256": "fe95a7c3885e70d3cffc665e9b8962759b4126f97f9439b4b8c4db54c9c7f6ab",
+  "dimensions": 2,
+  "graph_scope": "original_graph",
+  "initializer": {
+    "basis_columns": 8,
+    "iterations": 50,
+    "kind": "in-memory spectral",
+    "product_columns": 2,
+    "sha256": null,
+    "workers": 40
+  },
+  "input_graph": {
+    "carrier_bytes": 366218437143,
+    "carrier_sha256": "53644e5243b7628eebb6d39f23e3ccc30accc2545ee0365779ed4d9f7a40d300",
+    "edges": 52075892202,
+    "endpoint_bytes": 4,
+    "format": "lossless_directed_frames_v3",
+    "weighted": true
+  },
+  "layout_sha256": "07ef593e4a413cd56902645711e1d61d711047efe76dea200d220491ccd0108b",
+  "method": "umap",
+  "parameters": {
+    "checkpoint_every": 0,
+    "completed_epochs": 200,
+    "cpu_update": "synchronized",
+    "learning_rate": 1,
+    "min_dist": 0.1,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1,
+    "resident_update_strategy": "paired_prefetch_fixed_point",
+    "seed": 27,
+    "started_from_epoch": 0,
+    "weight_method": "UMAP fuzzy union"
+  },
+  "processing": {
+    "backend": "native_cpu_umap_resident_reciprocal",
+    "cpu_fit_cores": 40,
+    "cpu_model": "Intel Xeon Gold 6442Y",
+    "storage": "resident"
+  },
+  "resources": {
+    "allocated_ram_bytes": 335544320000,
+    "final_layout_bytes": 8000000000,
+    "fit_ram_limit_bytes": 301989888000,
+    "measured_peak_temporary_storage_bytes": null,
+    "peak_fit_process_rss_bytes": 297456828416,
+    "peak_scheduler_step_rss_bytes": 335491059712,
+    "physical_read_bytes": 366218182656,
+    "physical_write_bytes": 8000040960
+  },
+  "rows": 1000000000,
+  "runtime": {
+    "container_sha256": "dd9ed112c638b53f06d7baed51a17de515fa7d58d730c8352fa6fd732ffd265a",
+    "fit_driver_sha256": "5cd284597ce0c2a5c44f1106140c22816d24dcf787be3686ef8fe23c68f25f07",
+    "package_commits": {
+      "faissR": "cabdb92b9892b7963e453b1877acfb091a10ced2",
+      "fastEmbedR": "b8b84cc65f86dcdf13a4fd6868a4f1ac475ddead",
+      "gpuinfo": "a1122acf1cdf59c2fb2e19283353f3231d85bde3"
+    },
+    "runtime_overlay_sha256": "de83088868361c495d65f8819d2eda9dac17d3b62720cad1fbc705d5a73edcbf",
+    "source_evidence_manifest_sha256": "0a79cbd993f4d7807b026ffe80f571ecc8747e871b132318f83f93044f4b5230",
+    "source_lock_sha256": "97904ba0f6c3326be56037fb4b0e20b5af00e4f8edfc3dc177a0ed6b650a2a53",
+    "source_terminal_sha256": "48469b8e6fcc858bfea63bee25ec7173214a2c7323d4756e57e660b48da5cd80"
+  },
+  "status": "verified_full_fit",
+  "timing": {
+    "finite_coordinate_audit_seconds": 60.2889999999898,
+    "fit_seconds": 73623.551,
+    "fit_stage_seconds": {
+      "graph_load_and_active_pack": 8653.993822175,
+      "optimizer_output_and_dispatch": 31711.24853016,
+      "spectral": 33258.308647665
+    }
+  }
+}

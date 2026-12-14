@@ -1,0 +1,4 @@
+structure(c(0.0150000000000001, 0.595, 0.609, 0, 0.016, 0.03, 
+0.0110000000000001, 0.257, 0.243, 0, 0, 0.001, 0, 0, 0.001), dim = c(3L, 
+5L), dimnames = list(c("preprocess", "knn", "embedding"), c("user.self", 
+"sys.self", "elapsed", "user.child", "sys.child")))

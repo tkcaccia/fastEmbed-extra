@@ -1,0 +1,112 @@
+  PCA mean pass: 100%
+  PCA covariance pass: 100%
+  PCA projection pass: 100%
+$method
+[1] "PCA"
+
+$minimum_loading_cosine
+   resident file_backed
+          1           1
+
+$resident_backend
+[1] "cpu_rsvd"
+
+$file_backed_backend
+[1] "cpu"
+
+$file_backed_resources
+$file_backed_resources$chunk_rows
+[1] 192
+
+$file_backed_resources$peak_ram_bytes
+[1] 11264
+
+$file_backed_resources$output_bytes
+[1] 1536
+
+$file_backed_resources$input_buffer_bytes
+[1] 6144
+
+$file_backed_resources$input_resident_bytes
+[1] 0
+
+$file_backed_resources$memory_limit_bytes
+[1] 1073741824
+
+
+Independent exact-reference recall 1 1
+Matched neighbor IDs and float32 distances in all rows
+leiden passed on the shared prepared graph
+louvain passed on the shared prepared graph
+  UMAP membership mean pass: 100%
+  UMAP epochs: 10%
+  UMAP epochs: 20%
+  UMAP epochs: 30%
+  UMAP epochs: 40%
+  UMAP epochs: 50%
+  UMAP epochs: 60%
+  UMAP epochs: 70%
+  UMAP epochs: 80%
+  UMAP epochs: 90%
+  UMAP epochs: 100%
+$method
+[1] "umap"
+
+$resident_backend
+[1] "cpu"
+
+$file_backed_backend
+[1] "cpu"
+
+umap resident and file-backed embedding passed
+     knn    graph     init optimize
+   0.000    0.005    0.003    0.136
+  PCA mean pass: 100%
+  PCA covariance pass: 100%
+  PCA projection pass: 100%
+  t-SNE iterations: 10%
+  t-SNE iterations: 20%
+  t-SNE iterations: 30%
+  t-SNE iterations: 40%
+  t-SNE iterations: 50%
+  t-SNE iterations: 60%
+  t-SNE iterations: 70%
+  t-SNE iterations: 80%
+  t-SNE iterations: 90%
+  t-SNE iterations: 100%
+$method
+[1] "tsne"
+
+$resident_backend
+[1] "cpu"
+
+$file_backed_backend
+[1] "native_cpu_fft_graph_stream"
+
+tsne resident and file-backed embedding passed
+     knn    graph     init optimize
+   0.000    0.003    0.060    0.442
+R version 4.6.0 (2026-04-24)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 22.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.10.0
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.10.0  LAPACK version 3.10.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C
+
+time zone: UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0      parallel_4.6.0      tools_4.6.0
+[4] faissR_0.1.2        Rcpp_1.1.1-1.1      float_0.3-3
+[7] fastEmbedR_0.1      RhpcBLASctl_0.23-42

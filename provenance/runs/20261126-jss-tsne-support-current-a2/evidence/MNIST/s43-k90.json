@@ -1,0 +1,28 @@
+{
+  "dataset": "MNIST",
+  "n": 70000,
+  "p": 784,
+  "seed": 43,
+  "width": 90,
+  "perplexity": 30,
+  "input_sha256": "778d3f6cdc9365dd0e52bce14ea3b39cde420ba1c1dd3e82616b34a55defb071",
+  "fit_seconds": 21.513,
+  "prepared_load_seconds": 0.0650000000000002,
+  "rss_before_fit_kib": 344360,
+  "rss_through_fit_kib": 491588,
+  "config": {
+    "backend": "cpu",
+    "early_exaggeration_iter": 250,
+    "n_iter": 500,
+    "negative_gradient_method": "fft",
+    "affinity_support_k": 90
+  },
+  "quality": [
+    {
+      "trustworthiness": 0.92341192120747,
+      "preserve_at_30": 0.41785,
+      "label_knn_accuracy": 0.965
+    }
+  ],
+  "quality_rows": 2000
+}

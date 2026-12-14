@@ -1,0 +1,96 @@
+{
+  "coordinate_audit_sha256": "a5ddc6646e2c4679951bac9f5a5e1841d7d80dc381b957857246b974b287436c",
+  "dimensions": 2,
+  "graph_scope": "original_graph",
+  "initializer": {
+    "bytes": 8000000000,
+    "dtype": "float32 little-endian",
+    "kind": "independent normalized PCA",
+    "sha256": "cac338b44da189aedc57514b2bf8cc8f0cd14e8b408c6dd7a2caaee5600ad6b0"
+  },
+  "input_graph": {
+    "access": "packed_direct",
+    "feeder": "packed_owner_pairs",
+    "format": "lossless packed rank-30 graph",
+    "neighbor_ids": {
+      "bytes": 120000000000,
+      "dtype": "uint32 little-endian",
+      "sha256": "13474b940b652c7c049f48816d6560bb606e72d9a4e9ea39f2bc2a79798c3f05"
+    },
+    "packed_carrier": {
+      "bytes": 103125014713,
+      "sha256": "919564ac7291eac953bfc199c2045a110a30703fb30fb8126f5c6f2f68d08848"
+    }
+  },
+  "layout_sha256": "bfe250fe2a9ba7acb8b01ca3eb0dc50217581a7381d00a840da3e7c3f33ab0ed",
+  "method": "tsne",
+  "parameters": {
+    "checkpoint_every": 100,
+    "completed_iterations": 750,
+    "cpu_worker_limit": 8,
+    "early_exaggeration": 12,
+    "early_exaggeration_iter": 250,
+    "exaggeration": 1,
+    "fft_grid_size": 1024,
+    "final_momentum": 0.8,
+    "initial_momentum": 0.8,
+    "k": 30,
+    "learning_rate": "auto",
+    "max_step_norm": 5,
+    "min_gain": 0.01,
+    "n_iter": 500,
+    "perplexity": 30,
+    "seed": 42,
+    "started_from_iteration": 0,
+    "weights": "uniform compact support"
+  },
+  "processing": {
+    "backend": "native_cuda_fft_compact_knn_ids",
+    "cuda_driver_version": "595.99.02",
+    "effective_cpu_workers": 3,
+    "gpu_count": 1,
+    "gpu_model": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_reported_memory_mib": 16311,
+    "storage": "file-backed"
+  },
+  "resources": {
+    "final_layout_allocated_bytes": 8000004096,
+    "fit_ram_limit_bytes": 24807411712,
+    "fit_vram_limit_bytes": 15032385536,
+    "measured_peak_temporary_storage_bytes": null,
+    "peak_observed_nvme_free_space_drop_bytes": 64746565632,
+    "peak_rss_bytes": 23327899648,
+    "peak_vram_sample_bytes": 14807990272,
+    "physical_read_bytes": 77680959221760,
+    "physical_write_bytes": 200000086016,
+    "planned_checkpoint_space_bytes": 48000000000
+  },
+  "rows": 1000000000,
+  "runtime": {
+    "fit_driver_sha256": "bb097cd8d5c89c015f5d1f57f9dc8ef2024c1c9ebb46f7af6bc92a1394ae952c",
+    "native_library_manifest_sha256": "7e89861726909f69d186ec310e3962a2098197ba6611bea44de113d146f5f39f",
+    "package_commits": {
+      "faissR": "57f5dccfcbb174be611ac115f4c2c463d661df8a",
+      "fastEmbedR": "0fb6634ab4f8e7e82921aa35bbe9542c71be483a",
+      "gpuinfo": "a1122acf1cdf59c2fb2e19283353f3231d85bde3"
+    },
+    "runner_manifest_sha256": "54f7ba85ee7c9271bdedf966df4f97e1aafece3efebfd50e91099099f920abd8",
+    "source_evidence_manifest_sha256": "b870fe97bd85278a6f2c1f88254a36e0d49b155fc72460c6d665eb3a67b94773",
+    "source_terminal_sha256": "72f530296c482470d948f5d670e07be0d9a50beaafcca06019e112039b22be28"
+  },
+  "status": "verified_full_fit",
+  "timing": {
+    "fit_seconds": 37158.15,
+    "fit_stage_seconds": {
+      "attraction_sync": 32157.086578076,
+      "fft": 416.965279812,
+      "output_write": 5.92571635400236,
+      "update_sync": 3907.549384831
+    },
+    "preparation_seconds": {
+      "cpu_normalization_seconds": 47.302,
+      "cuda_pca_seconds": 3404.158,
+      "original_graph_packing_seconds": 877.04
+    }
+  }
+}

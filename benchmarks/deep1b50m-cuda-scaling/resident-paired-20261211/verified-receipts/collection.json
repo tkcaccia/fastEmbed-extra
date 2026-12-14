@@ -1,0 +1,105 @@
+{
+  "collected_utc": "2026-12-11T10:25:58.990094+00:00",
+  "campaign": "figure4-resident-paired-20261211",
+  "figure_hardware": "rtx-pro-6000",
+  "planned": 8,
+  "submitted": 11,
+  "cases": {
+    "native-rtx-pro-6000-g1": {
+      "job_id": "6b1bc4927e960a4a63382c12",
+      "available_jobs": [
+        "6b1bbbb11d2c2e31c0b5ea0f",
+        "6b1bc4927e960a4a63382c12"
+      ],
+      "collection_state": "ready_logged",
+      "worker_scope_methods": {
+        "pca": {
+          "job_id": "6b1bbbb11d2c2e31c0b5ea0f",
+          "receipt": "attempts/6b1bbbb11d2c2e31c0b5ea0f/worker-scope-proof.json",
+          "receipt_sha256": "c9d4b894b23eeb97319270f014a3b0b21335cf0ac44fdf8d2c1015421c3bebdf",
+          "evidence": "worker_audited_partial_allocation"
+        },
+        "tsne": {
+          "job_id": "6b1bbbb11d2c2e31c0b5ea0f",
+          "receipt": "attempts/6b1bbbb11d2c2e31c0b5ea0f/worker-scope-proof.json",
+          "receipt_sha256": "c9d4b894b23eeb97319270f014a3b0b21335cf0ac44fdf8d2c1015421c3bebdf",
+          "evidence": "worker_audited_partial_allocation"
+        }
+      }
+    },
+    "native-rtx-pro-6000-g2": {
+      "job_id": "6b1bbe841d2c2e31c0b5f523",
+      "available_jobs": [
+        "6b1bbe841d2c2e31c0b5f523"
+      ],
+      "collection_state": "ready_logged"
+    },
+    "native-rtx-pro-6000-g4": {
+      "job_id": "6b1bbe851d2c2e31c0b5f527",
+      "available_jobs": [
+        "6b1bbe851d2c2e31c0b5f527"
+      ],
+      "collection_state": "ready_logged"
+    },
+    "native-rtx-pro-6000-g8": {
+      "job_id": "6b1bbe867e960a4a63380ce4",
+      "available_jobs": [
+        "6b1bbe867e960a4a63380ce4"
+      ],
+      "collection_state": "ready_logged"
+    },
+    "nvidia-rtx-pro-6000-g1": {
+      "job_id": "6b1bb3b77e960a4a6337de04",
+      "available_jobs": [
+        "6b1bb3b77e960a4a6337de04",
+        "6b1bc8121d2c2e31c0b6260f",
+        "6b1bc89c1d2c2e31c0b6292c"
+      ],
+      "collection_state": "ready_recovered",
+      "tsne_retry_attempts": [
+        {
+          "job_id": "6b1bc8121d2c2e31c0b6260f",
+          "archive_sha256": "61e42065aacbf561dcd14deea4f9205c700da12c42404cb0240bbecf7d26bd31",
+          "collection_state": "no_artifacts",
+          "provider_stage": "ERROR",
+          "finished_at": "2026-12-11T09:53:32.686000+00:00"
+        },
+        {
+          "job_id": "6b1bc89c1d2c2e31c0b6292c",
+          "archive_sha256": "b41117e65fc16c2f062632cf4f5c688090671f1db7d99dea4c0b6baf363518bb",
+          "collection_state": "ready_rtx_tsne_retry",
+          "provider_stage": "ERROR",
+          "finished_at": "2026-12-11T10:24:19.944000+00:00"
+        }
+      ],
+      "tsne_retry": {
+        "job_id": "6b1bc89c1d2c2e31c0b6292c",
+        "evidence": "source_bound_rtx_tsne_retry",
+        "status": "cuda_memory_limit",
+        "receipt": "attempts/6b1bc89c1d2c2e31c0b6292c/rtx-tsne-proof.json",
+        "receipt_sha256": "6fa429c7472890bda6a51da2059d8ba54c3d0648ae44f91c415829ada90d9c47"
+      }
+    },
+    "nvidia-rtx-pro-6000-g2": {
+      "job_id": "6b1bb4a97e960a4a6337e2c6",
+      "available_jobs": [
+        "6b1bb4a97e960a4a6337e2c6"
+      ],
+      "collection_state": "ready_recovered"
+    },
+    "nvidia-rtx-pro-6000-g4": {
+      "job_id": "6b1bb5897e960a4a6337e7a0",
+      "available_jobs": [
+        "6b1bb5897e960a4a6337e7a0"
+      ],
+      "collection_state": "ready_recovered"
+    },
+    "nvidia-rtx-pro-6000-g8": {
+      "job_id": "6b1bb58a7e960a4a6337e7aa",
+      "available_jobs": [
+        "6b1bb58a7e960a4a6337e7aa"
+      ],
+      "collection_state": "ready_recovered"
+    }
+  }
+}

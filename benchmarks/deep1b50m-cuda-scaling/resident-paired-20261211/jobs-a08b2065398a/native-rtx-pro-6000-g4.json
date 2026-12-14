@@ -1,0 +1,38 @@
+{
+  "image": "docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707",
+  "flavor": "rtx-pro-6000x4",
+  "timeout_minutes": 58,
+  "namespace": "tkcaccia",
+  "volumes": [
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-runner-20261113",
+      "mount_path": "/runner",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-deep1b-100m-20261110",
+      "mount_path": "/data",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+      "mount_path": "/results",
+      "read_only": false,
+      "type": "bucket"
+    }
+  ],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; printf '%s\\n' 'a08b2065398acef5004c1528c32da54b2afc535fe821299373760636740a43ed  /runner/figure4-resident-paired-20261211/resident-native-v3.tar' | sha256sum --strict -c -; mkdir /tmp/fer-worker; tar -xf /runner/figure4-resident-paired-20261211/resident-native-v3.tar -C /tmp/fer-worker; printf '%s\\n' '4ae550966e1c01e63a91f0d90da30c4784e03696615c44d77486ef8e3ee3b3bb  /runner/figure4-resident-paired-20261211/overlay-capsule-e3931f65020a/consumer.tar' | sha256sum --strict -c -; T=$(mktemp -d /tmp/fer-overlay-consumer.XXXXXXXX); tar -xf /runner/figure4-resident-paired-20261211/overlay-capsule-e3931f65020a/consumer.tar -C \"$T\"; bash \"$T/prepare-runtime.sh\" \"$T\" /results/deep1b50m-cuda-scaling/build-h200-ce5d08c24ba4 /runner/figure4-resident-paired-20261211/blackwell-overlay-e3931f65020a /tmp/native-runtime-compatible; exec /bin/bash /tmp/fer-worker/launch.sh /tmp/fer-worker native /tmp/native-runtime-compatible /results/figure4-resident-paired-20261211/a08b2065398a/native-rtx-pro-6000-g4 3000 docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707 --gpu-count 4 --hardware rtx-pro-6000 --methods knn pca umap tsne"
+  ],
+  "labels": {
+    "name": "fer-figure4-resident-native-rtx-pro-6000-g4-a08b2065",
+    "campaign": "figure4-resident-20261211",
+    "arm": "native",
+    "gpu-count": "4",
+    "hardware": "rtx-pro-6000"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "image": "docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707",
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nprintf '%s  %s\\n' ce5d08c24ba489ce113ad963c5dc955b7787191c856957a3acf7fdd4f02812bb /runner/figure4-resident-paired-20261211/runtime-recovery-ce5d08c24ba4/build.tar | sha256sum --check --strict -\nwork=$(mktemp -d /tmp/fer-figure4-build.XXXXXXXX)\ntar -xf /runner/figure4-resident-paired-20261211/runtime-recovery-ce5d08c24ba4/build.tar -C \"$work\"\nexec bash \"$work/build.sh\" \"$work\" build-h200-ce5d08c24ba4 90\n"
+  ],
+  "flavor": "cpu-xl",
+  "timeout_minutes": 20,
+  "namespace": "tkcaccia",
+  "labels": {
+    "campaign": "figure4",
+    "stage": "native-runtime-recovery",
+    "arch": "h200"
+  },
+  "volumes": [
+    {
+      "type": "bucket",
+      "source": "tkcaccia/fastembedr-faissr-knn-runner-20261113",
+      "mount_path": "/runner",
+      "read_only": true
+    },
+    {
+      "type": "bucket",
+      "source": "tkcaccia/fastembedr-deep1b-100m-20261110",
+      "mount_path": "/data",
+      "read_only": true
+    },
+    {
+      "type": "bucket",
+      "source": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+      "mount_path": "/results",
+      "read_only": false
+    }
+  ]
+}

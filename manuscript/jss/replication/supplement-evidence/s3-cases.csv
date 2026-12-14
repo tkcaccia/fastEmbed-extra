@@ -1,0 +1,45 @@
+dataset,label,method,timing_scope,timing_boundary,seed,measured_fits,excluded_warmups,fitted_rows,observed_seconds,table_seconds,status,measurement_job,dispatch_job,device_uuid
+COIL20,COIL-20,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,1440,0.334,0.334,pass,1500555_0,1500551_2,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+COIL20,COIL-20,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,1440,5.93883671285585,5.939,pass,1500555_0,1500551_2,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+COIL20,COIL-20,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,1440,0.279,0.279,pass,1500555_1,1500551_2,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+COIL20,COIL-20,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,1440,0.186543148010969,0.187,pass,1500555_1,1500551_2,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+FashionMNIST,Fashion-MNIST,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,70000,1.28,1.280,pass,1500557_6,1500551_4,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+FashionMNIST,Fashion-MNIST,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,70000,2.41957182902843,2.420,pass,1500557_4,1500551_4,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+FashionMNIST,Fashion-MNIST,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,70000,0.936,0.936,pass,1500557_7,1500551_4,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+FashionMNIST,Fashion-MNIST,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,70000,0.88141594780609,0.881,pass,1500557_5,1500551_4,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+flow18,flow18,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,1000021,6.109,6.109,pass,1500563_12,1500551_8,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+flow18,flow18,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,1000021,51.5312906870022,51.531,pass,1500563_8,1500551_8,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+flow18,flow18,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,1000021,1.206,1.206,pass,1500563_13,1500551_8,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+flow18,flow18,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,1000021,9.17855298200448,9.179,pass,1500563_9,1500551_8,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+FlowRepository_FR-FCM-ZYRM_files,FlowRepository,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,5220347,91.97,91.970,pass,1500641_9,1500551_9,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+FlowRepository_FR-FCM-ZYRM_files,FlowRepository,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,5220347,853.913833500352,,invalid_fitted_kl,1500644_6,1500551_10,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+FlowRepository_FR-FCM-ZYRM_files,FlowRepository,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,5220347,74.509,74.509,pass,1500653_10,1500551_11,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+FlowRepository_FR-FCM-ZYRM_files,FlowRepository,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,5220347,197.884080140997,197.884,pass,1500662_7,1500551_12,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+imagenet,ImageNet,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,1281167,469.664,469.664,pass,1501013_18,1500551_15,GPU-bca32dbb-dc25-5eb0-2b7c-8d6140fa4898
+imagenet,ImageNet,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,1281167,180.675863485318,180.676,pass,1501103_12,1500551_16,GPU-011f3a98-ffee-484d-e975-539ebcdfbdb8
+imagenet,ImageNet,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,1281167,499.372,499.372,pass,1501109_19,1500551_17,GPU-011f3a98-ffee-484d-e975-539ebcdfbdb8
+imagenet,ImageNet,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,1281167,312.880463557318,312.880,pass,1501233_13,1500551_18,GPU-cfa75cdc-517f-2cc3-8d38-2437c52e1c85
+Macosko2015_retina,Macosko retina,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,44808,0.471,0.471,pass,1500561_30,1500551_7,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+Macosko2015_retina,Macosko retina,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,44808,1.34012784100196,1.340,pass,1500561_20,1500551_7,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+Macosko2015_retina,Macosko retina,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,44808,0.171,0.171,pass,1500561_31,1500551_7,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+Macosko2015_retina,Macosko retina,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,44808,0.298910965000687,0.299,pass,1500561_21,1500551_7,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+mass41,mass41,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,965282,6.276,6.276,pass,1500559_24,1500551_5,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+mass41,mass41,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,965282,48.3848063019104,48.385,pass,1500559_16,1500551_5,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+mass41,mass41,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,965282,1.509,1.509,pass,1500559_25,1500551_5,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+mass41,mass41,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,965282,6.71424453426152,6.714,pass,1500559_17,1500551_5,GPU-819af573-ab7e-de96-8af7-ef5e1fdd764b
+MetRef,MetRef,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,873,0.217,0.217,pass,1500553_21,1500551_0,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MetRef,MetRef,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,873,0.186410697999236,0.186,pass,1500553_14,1500551_0,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MetRef,MetRef,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,873,0.117,0.117,pass,1500553_22,1500551_0,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MetRef,MetRef,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,873,0.177529264998157,0.178,pass,1500553_15,1500551_0,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MNIST,MNIST,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,70000,1.318,1.318,pass,1500556_15,1500551_3,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MNIST,MNIST,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,70000,2.401678506998,2.402,pass,1500556_10,1500551_3,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MNIST,MNIST,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,70000,0.955,0.955,pass,1500556_16,1500551_3,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+MNIST,MNIST,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,70000,0.873000247993332,0.873,pass,1500556_11,1500551_3,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+TabulaMuris,Tabula Muris,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,100102,3.271,3.271,pass,1500560_27,1500551_6,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+TabulaMuris,Tabula Muris,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,100102,2.68546646900359,2.685,pass,1500560_18,1500551_6,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+TabulaMuris,Tabula Muris,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,100102,0.383,0.383,pass,1500560_28,1500551_6,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+TabulaMuris,Tabula Muris,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,100102,0.720839985006023,0.721,pass,1500560_19,1500551_6,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+USPS,USPS,fastembedr_tsne,R_public_fit,host_float32_to_host_result,4,5,1,11000,0.25,0.250,pass,1500554_3,1500551_1,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+USPS,USPS,cuml_tsne,direct_Python_fit,host_float32_to_host_result,4,5,1,11000,0.420810019000783,0.421,pass,1500554_2,1500551_1,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+USPS,USPS,fastembedr_umap,R_public_fit,host_float32_to_host_result,4,5,1,11000,0.178,0.178,pass,1500554_4,1500551_1,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970
+USPS,USPS,cuml_umap,direct_Python_fit,host_float32_to_host_result,4,5,1,11000,0.140116989001399,0.140,pass,1500554_3,1500551_1,GPU-19b45537-e141-1b7b-3abc-5a0eb9b9f970

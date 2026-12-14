@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "nvidia-tsne",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 8.252242754038889,
+  "peak_group_ram_bytes": 2828402688,
+  "peak_worker_rss_bytes": [
+    2836254720
+  ],
+  "work_disk_baseline_bytes": 772132864,
+  "peak_work_disk_bytes": 780181504,
+  "work_disk_final_bytes": 780181504,
+  "sampled_fit_ram_bytes": 2828402688,
+  "peak_device_vram_mib": {
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 1295
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 1295
+  },
+  "sampled_fit_vram_sum_mib": 1295,
+  "sampled_process_vram_sum_mib": 1295,
+  "gpu_active_fit_samples": {
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 0
+  },
+  "gpu_samples_taken": 8,
+  "gpu_telemetry_failures": 0,
+  "idle_device_vram_mib": {
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 0
+  },
+  "device_activity_evidence": {
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": "native_backend_and_worker_vram"
+  }
+}

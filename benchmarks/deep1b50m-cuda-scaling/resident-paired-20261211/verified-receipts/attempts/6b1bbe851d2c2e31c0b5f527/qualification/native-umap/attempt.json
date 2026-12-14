@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "native-umap",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 15.10524034500122,
+  "peak_group_ram_bytes": 3970306048,
+  "peak_worker_rss_bytes": [
+    4216987648
+  ],
+  "work_disk_baseline_bytes": 648175616,
+  "peak_work_disk_bytes": 656224256,
+  "work_disk_final_bytes": 656224256,
+  "sampled_fit_ram_bytes": 3970306048,
+  "peak_device_vram_mib": {
+    "GPU-a63a6560-c6eb-14e3-843a-edab0d9c2569": 1231,
+    "GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8": 1231,
+    "GPU-32a1a8a3-6c2a-c1e6-e98b-71836fbe156b": 1233,
+    "GPU-06a0ffa8-60f8-70bf-bbb0-537d17c53306": 1231
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-a63a6560-c6eb-14e3-843a-edab0d9c2569": 1231,
+    "GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8": 1231,
+    "GPU-32a1a8a3-6c2a-c1e6-e98b-71836fbe156b": 1233,
+    "GPU-06a0ffa8-60f8-70bf-bbb0-537d17c53306": 1231
+  },
+  "sampled_fit_vram_sum_mib": 4926,
+  "sampled_process_vram_sum_mib": 4926,
+  "gpu_active_fit_samples": {
+    "GPU-a63a6560-c6eb-14e3-843a-edab0d9c2569": 1,
+    "GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8": 0,
+    "GPU-32a1a8a3-6c2a-c1e6-e98b-71836fbe156b": 2,
+    "GPU-06a0ffa8-60f8-70bf-bbb0-537d17c53306": 0
+  },
+  "gpu_samples_taken": 14,
+  "gpu_telemetry_failures": 0,
+  "idle_device_vram_mib": {
+    "GPU-a63a6560-c6eb-14e3-843a-edab0d9c2569": 0,
+    "GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8": 0,
+    "GPU-32a1a8a3-6c2a-c1e6-e98b-71836fbe156b": 0,
+    "GPU-06a0ffa8-60f8-70bf-bbb0-537d17c53306": 0
+  },
+  "device_activity_evidence": {
+    "GPU-32a1a8a3-6c2a-c1e6-e98b-71836fbe156b": "sampled_utilization",
+    "GPU-a63a6560-c6eb-14e3-843a-edab0d9c2569": "sampled_utilization",
+    "GPU-06a0ffa8-60f8-70bf-bbb0-537d17c53306": "native_work_counter_present",
+    "GPU-b1cab9a1-2ceb-6355-03c1-4ed6268773a8": "native_work_counter_present"
+  }
+}

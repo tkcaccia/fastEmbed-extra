@@ -1,0 +1,134 @@
+{
+  "status": "pass",
+  "method": "knn",
+  "storage": "resident",
+  "rows": 1000000,
+  "dimensions": 96,
+  "gpu_count": 8,
+  "gpu_uuids": [
+    "GPU-CCA4B38B-9D53-8496-F13B-C54FB9EF5ED3",
+    "GPU-587CD0DD-7034-DB17-DED5-9F270BC16C6D",
+    "GPU-66638503-788D-AF2A-4773-E1C76C02F48C",
+    "GPU-FFFDD405-4F51-E3E3-F55A-0E570D7B9828",
+    "GPU-E5C992D3-A9F8-A3B4-954B-C71079D27848",
+    "GPU-3FD8FD04-040C-FFE4-F119-34590A9B6399",
+    "GPU-86D9332A-3DA0-1146-AD58-0D616991C3E5",
+    "GPU-FC2718B5-A819-1CD8-CD9F-61BC2A201B71"
+  ],
+  "phases": {
+    "input_load": 0.472,
+    "knn": 14.149,
+    "graph_export": 2.23,
+    "audit_rows": 0.00399999999999778,
+    "graph_digest": 0.190000000000001
+  },
+  "actual_backend": "cuda_cuvs_multi_cagra",
+  "fit_seconds": 14.149,
+  "timing_scope": "Public precompute_knn after resident float32 input loading",
+  "metric": "euclidean",
+  "requested_recall": 0.99,
+  "knn_provider": "faissR",
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "per_device_work": [
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000
+  ],
+  "device_reference_rows": [
+    125000,
+    125000,
+    125000,
+    125000,
+    125000,
+    125000,
+    125000,
+    125000
+  ],
+  "graph_export": {
+    "indices_path": "/tmp/deep1b-umap-pair/qualification/native-graph.indices.u32",
+    "distances_path": "/tmp/deep1b-umap-pair/qualification/native-graph.distances.f32",
+    "dtype": "uint32",
+    "distance_dtype": "float32",
+    "index_base": 1,
+    "rows": 1000000,
+    "k": 30,
+    "finite": true,
+    "nonself": true,
+    "distinct": true,
+    "sorted": true,
+    "rows_audited": 1000000,
+    "bytes_per_file": 120000000,
+    "indices_sha256": "ea2070652e6b34fe7cab4f58f968f169be35ee0c240cc0795792077fa5842e54",
+    "distances_sha256": "65950561760c18dd282590be76d7022940c4caf8c07ee3991d02321d3ee5e6e1"
+  },
+  "build_seconds": 6.576054626,
+  "search_seconds": 6.249529855,
+  "query_merge_seconds": null,
+  "settings": {
+    "width": 4,
+    "queue": 384,
+    "builder": "nn_descent",
+    "graph_degree": 32,
+    "intermediate_degree": 64,
+    "batch_rows": 4096,
+    "memory_limit_bytes": 2044151107584
+  },
+  "selection": {
+    "provider": "faissR",
+    "backend": "cuda",
+    "method": "cagra_width4",
+    "reason": "cuda_cagra_reference_shards_fit",
+    "shape": "general",
+    "target_recall": 0.99,
+    "cuda_cagra_admission": {
+      "fits": true,
+      "reason": "within_budget",
+      "profile_source": "shape_extrapolation",
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 4096,
+      "memory_limit_bytes": 2044151107584,
+      "free_device_bytes": 101449400320,
+      "host_available_bytes": 2044151107584,
+      "host_workspace_required_bytes": 2722232012.8,
+      "device_count": 8,
+      "largest_reference_shard_rows": 125000,
+      "device_bytes_estimate": 214205440,
+      "host_payload_bytes_upper_bound": 1189341696
+    },
+    "cuda_cagra_profile": {
+      "graph_degree": 32,
+      "intermediate_degree": 64,
+      "batch_rows": 4096,
+      "memory_limit_bytes": 2044151107584,
+      "builder": "nn_descent"
+    }
+  },
+  "search_timing": {
+    "query_read_seconds": 0.109804674,
+    "search_seconds": 6.139725181,
+    "merge_seconds": 0.868954839,
+    "query_and_merge_overlap_seconds": 0.868450026,
+    "merge_cpu_workers": 2,
+    "device_query_rows": [1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000],
+    "device_query_seconds": [5.093697918, 5.141427493, 5.25063137200001, 5.344667446, 5.379327724, 5.323368911, 5.329060907, 5.367231024]
+  },
+  "build_timing": {
+    "device_build_seconds": [6.576054626, 6.575471718, 6.566159855, 6.574944246, 6.572322435, 6.565773738, 6.572616444, 6.574431879],
+    "device_upload_seconds": [0.021648208, 0.022121883, 0.023000302, 0.022660423, 0.023475054, 0.022892395, 0.025035483, 0.023215797]
+  }
+}

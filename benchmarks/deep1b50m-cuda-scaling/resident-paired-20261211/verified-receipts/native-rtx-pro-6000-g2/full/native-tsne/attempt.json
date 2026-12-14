@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "native-tsne",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 390.4379732410307,
+  "peak_group_ram_bytes": 31644827648,
+  "peak_worker_rss_bytes": [
+    31605579776
+  ],
+  "work_disk_baseline_bytes": 32800251904,
+  "peak_work_disk_bytes": 33200304128,
+  "work_disk_final_bytes": 33200304128,
+  "sampled_fit_ram_bytes": 31644827648,
+  "peak_device_vram_mib": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 11415,
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 11119
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 11415,
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 11119
+  },
+  "sampled_fit_vram_sum_mib": 22534,
+  "sampled_process_vram_sum_mib": 22534,
+  "gpu_active_fit_samples": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 164,
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 164
+  },
+  "gpu_samples_taken": 372,
+  "gpu_telemetry_failures": 0,
+  "idle_device_vram_mib": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": 0,
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": 0
+  },
+  "device_activity_evidence": {
+    "GPU-78aa0049-8991-54fc-199d-bb79c968de2f": "sampled_utilization",
+    "GPU-23459792-2403-fc8c-062d-7415c0ae576c": "sampled_utilization"
+  }
+}

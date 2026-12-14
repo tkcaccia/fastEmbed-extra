@@ -1,0 +1,2 @@
+"backend","method","status","relative_l2_vs_cpu","max_abs_vs_cpu","threshold","passed"
+"cpu","fft","success",0,0,0.002,TRUE

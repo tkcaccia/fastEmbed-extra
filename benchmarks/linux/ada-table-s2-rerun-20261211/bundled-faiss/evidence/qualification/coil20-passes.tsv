@@ -1,0 +1,5 @@
+fastembedr_pca	3
+fastembedr_tsne	3
+fastembedr_umap	3
+fastembedr_umap_binary	3
+sklearn_pca	3

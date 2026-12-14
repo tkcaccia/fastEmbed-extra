@@ -1,0 +1,60 @@
+{
+  "schema": "figure4/provider-exit-recovery/1",
+  "derived": true,
+  "status": "pass",
+  "cleanup_verified": true,
+  "cleanup_evidence": "required_by_sealed_successful_exit",
+  "archive_sha256": "1e60f79ebe4c9826c0c68150c6fa940d0e07448b20d6c6fc18f2c85f8406b29a",
+  "job_id": "6b1bb4a97e960a4a6337e2c6",
+  "provider_stage": "COMPLETED",
+  "provider_finished_at": "2026-12-11T09:01:53.286000+00:00",
+  "code_sha256": {
+    "launch.sh": "86f4f523736814b172be927f12f4c04afe08e3cec32f1752a135f9ac2fe8a02b",
+    "pair.py": "0f520ede3f84b927d6e337aa63bce273a9570fab28e959226e044b23714f45dd",
+    "run.py": "48697d43c58089592e29955d8831252c89af4c6c4ae0d850bd22f76c8146c579",
+    "score.py": "a7728e618af983704f673127da0581031ee37257701ba195a928a7521f489896",
+    "nvidia/worker.py": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+    "exact-50m.csv": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83"
+  },
+  "cases": {
+    "full": {
+      "nvidia": {
+        "knn": "pass",
+        "pca": "pass",
+        "umap": "pass"
+      }
+    }
+  },
+  "cell_evidence": {
+    "knn": {
+      "row_audit": "observed_full_knn_graph",
+      "exact_reference_receipt": true,
+      "result_sha256": "48d63d5bcdf3f65592522851be88995e2f56bcd7173b0e8ba3441206deffd89f",
+      "attempt_sha256": "77207597d0faa9fa5824abf96aeb6f8361065d2eaa5281733fa79bc5c149f762"
+    },
+    "pca": {
+      "row_audit": "observed_worker_full_layout",
+      "rows": 50000000,
+      "coordinate_bytes": 400000000,
+      "coordinate_sha256": "cde6883542f70c62fc7f5fa10674f5878945b169e5ee5e1cf88c772a995645b8",
+      "independent_layout_check": "required_by_sealed_successful_exit",
+      "quality_scores_retained": false,
+      "transfer_receipt_retained": false,
+      "durable_layout_verified": false,
+      "result_sha256": "644951bdacca9d4a0d871ab11360a42d459c48174b62b997baa0536b83476902",
+      "attempt_sha256": "0c1378ab9ec108b8e6b065e507ee030c3462c552f19b6884facdbf18a7f32b46"
+    },
+    "umap": {
+      "row_audit": "observed_worker_full_layout",
+      "rows": 50000000,
+      "coordinate_bytes": 400000000,
+      "coordinate_sha256": "ac6cd69ab74c7eb381de59233f89de7c29ab4184636fc3580546174fbf7148d4",
+      "independent_layout_check": "required_by_sealed_successful_exit",
+      "quality_scores_retained": false,
+      "transfer_receipt_retained": false,
+      "durable_layout_verified": false,
+      "result_sha256": "c34b63ee6e1829b91f7c0a560dc4befa1792ff0517319fa11d6ad92a280e7f32",
+      "attempt_sha256": "78fc2f78cefc5a24db01302061415875874570dfb527cbc13489a4e8c73f9690"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "method": "umap",
+  "status": "verified_full_extent",
+  "rows": 1000000000,
+  "dimensions": 2,
+  "coordinate_bytes": 8000000000,
+  "coordinate_sha256": "0af8197a2b47c6e965a5f6efeda90811dadd78a5945ea8da7434a05838173f09",
+  "terminal_audit_sha256": "311406f967c2307c6ffdbe41beba1bf0e0411b660dfa0be34e3b74a3f364370d",
+  "grid_sha256": "d135eb8e4ba36df0d20cfb71d21cdf3a69458453ef697d29b96fb6a26045e8e0",
+  "bins_per_axis": 1024,
+  "grid_dtype": "little-endian uint64",
+  "points_counted": 1000000000,
+  "max_bin_count": 2392361,
+  "rendered_extent": [
+    -63.99053411102295,
+    58.792551322937015,
+    -57.569441123962406,
+    65.21364430999756
+  ],
+  "sampling": false,
+  "slurm_job_id": null
+}

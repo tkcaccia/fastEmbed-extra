@@ -1,0 +1,52 @@
+{
+  "gpus": [
+    "GPU-36bb6563-f473-4d6d-5c1a-fd2cd16298ce",
+    "GPU-b1aaa7c8-45cc-7e5f-d4a0-85a5158ee579",
+    "GPU-ce0273dc-84c6-4cd4-fae9-5f1cf79ab0e1",
+    "GPU-3e95fb3e-f383-c4a5-e051-ddd786fcda73"
+  ],
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "row_limit": 50000000,
+  "quality_rows": 2000,
+  "audit_queries": 128,
+  "holdout_queries": 64,
+  "seed": 42,
+  "epochs": 200,
+  "qualification_epochs": 8,
+  "k": 30,
+  "recall_target_native": 0.99,
+  "graph": "fuzzy",
+  "learning_rate": 1,
+  "min_dist": 0.1,
+  "spread": 1,
+  "negative_sample_rate": 5,
+  "arm": "nvidia",
+  "image": "docker.io/rapidsai/base@sha256:4e22c5f87283ebe51d7e52e9a26931ee1d8b7d2e14cb5b8f2ff544b5d558a422",
+  "hardware": "rtx-pro-6000",
+  "requested_gpu_count": 4,
+  "methods": [
+    "knn",
+    "pca",
+    "umap"
+  ],
+  "storage": "resident",
+  "tsne_iterations": [
+    250,
+    500
+  ],
+  "nvidia_tsne_devices": 1,
+  "nvidia_umap_layout_devices": 1,
+  "worker_ratio_threshold": 1.2,
+  "max_trustworthiness_drop": 0.01,
+  "max_preservation_drop": 0.02,
+  "timing_scope": "worker wall clock includes each workflow's import, export and audits"
+}

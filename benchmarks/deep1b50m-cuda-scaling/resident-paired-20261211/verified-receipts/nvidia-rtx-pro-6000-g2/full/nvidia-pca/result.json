@@ -1,0 +1,106 @@
+{
+  "stage": "pca",
+  "method": "pca",
+  "rows": 50000000,
+  "started_utc": "2026-12-11T08:55:56.445064+00:00",
+  "storage": "resident",
+  "n_features": 96,
+  "k": 30,
+  "epochs": 200,
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "plan_sha256": "2fdc8ac961d43ce2c3b9b0cdbb6b9a31a4c5f90eb0bd2714b017f896936886d2",
+  "worker_sha256": "2e4d03745adb6c831ee9539d2999533b6fd5b353785043ac34a7298d44a79ad7",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "omp_threads": "8",
+  "versions": {
+    "cuml": "26.12.00",
+    "cuvs": "26.12.00",
+    "cupy": "14.2.0"
+  },
+  "devices": [
+    {
+      "id": 0,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    },
+    {
+      "id": 1,
+      "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "total_vram_bytes": 102038896640,
+      "compute_capability": "12.0"
+    }
+  ],
+  "gpu_count": 2,
+  "cuda_driver": 13050,
+  "cuda_runtime": 12090,
+  "visible_devices": "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7,GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8",
+  "input_materialization_seconds": 4.5449002379973535,
+  "fit_gpu_count": 2,
+  "device_assignments": {
+    "tcp://127.0.0.1:40859": {
+      "pci_bus_id": "0000:92:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "tcp://127.0.0.1:45179": {
+      "pci_bus_id": "0000:B4:00.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "partitions": 50,
+  "input_distribution_seconds": 25.196840468997834,
+  "output_collection_seconds": 0.44088068200289854,
+  "dask_cudf_version": "26.12.00",
+  "actual_backend": "cuda_cuml_dask_pca",
+  "fit_seconds": 30.65671413099699,
+  "settings": {
+    "n_components": 2,
+    "whiten": false,
+    "svd_solver": "full"
+  },
+  "score_relative_error": 1.2786714920220987e-07,
+  "export_and_audit_seconds": 2.457720910999342,
+  "timing_scope": "Public cuML fit and synchronized rank-two projection",
+  "layout_path": "/tmp/deep1b-umap-pair/full/nvidia-pca/layout.f32",
+  "layout_sha256": "cde6883542f70c62fc7f5fa10674f5878945b169e5ee5e1cf88c772a995645b8",
+  "coordinate_bytes": 400000000,
+  "finite_rows": 50000000,
+  "coordinate_min": [
+    -0.7185737490653992,
+    -0.6832163333892822
+  ],
+  "coordinate_max": [
+    0.6690754294395447,
+    0.6404594779014587
+  ],
+  "status": "pass",
+  "completed_utc": "2026-12-11T08:57:03.799133+00:00",
+  "peak_rss_bytes": 21106057216
+}

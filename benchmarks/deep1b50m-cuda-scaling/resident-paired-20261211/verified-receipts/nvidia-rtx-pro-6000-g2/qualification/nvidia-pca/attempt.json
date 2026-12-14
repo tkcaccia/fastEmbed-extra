@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "error": null,
+  "cleanup_verified": true,
+  "case": "nvidia-pca",
+  "scope": "fit_call_peak_and_full_worker_peaks",
+  "process_seconds": 25.89227540200227,
+  "peak_group_ram_bytes": 5833879552,
+  "peak_worker_rss_bytes": [
+    2269753344
+  ],
+  "work_disk_baseline_bytes": 772132864,
+  "peak_work_disk_bytes": 780177408,
+  "work_disk_final_bytes": 780177408,
+  "sampled_fit_ram_bytes": 5833879552,
+  "peak_device_vram_mib": {
+    "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7": 2024,
+    "GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8": 1467
+  },
+  "sampled_fit_vram_mib": {
+    "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7": 2024,
+    "GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8": 1467
+  },
+  "sampled_fit_vram_sum_mib": 3491,
+  "sampled_process_vram_sum_mib": 3491,
+  "gpu_active_fit_samples": {
+    "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7": 4,
+    "GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8": 1
+  },
+  "idle_device_vram_mib": {
+    "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7": 0,
+    "GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8": 0
+  },
+  "device_activity_evidence": {
+    "GPU-8281fe60-c284-eec9-412c-f39dcfb0d8c8": "sampled_utilization",
+    "GPU-548f29b7-2e6a-e89c-77e5-39045547f5b7": "sampled_utilization"
+  }
+}

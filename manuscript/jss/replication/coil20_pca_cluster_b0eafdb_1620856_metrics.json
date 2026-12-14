@@ -1,0 +1,109 @@
+{
+  "source": "COIL20 processed",
+  "rows": 1440,
+  "columns": 16384,
+  "input_precision": "float32",
+  "comparator_precision": "float64",
+  "cores": 4,
+  "pca_rank": 30,
+  "graph_k": 30,
+  "graph_seconds": 0.042,
+  "graph_vertices": 1440,
+  "graph_edges": 26683,
+  "cases": [
+    {
+      "family": "PCA",
+      "seed": 4,
+      "fast_seconds": 0.263,
+      "comparator_seconds": 0.7,
+      "comparator_conversion_seconds": 0.217,
+      "score_distance_correlation": 1,
+      "fast_backend": "cpu_rsvd"
+    },
+    {
+      "family": "PCA",
+      "seed": 17,
+      "fast_seconds": 0.21,
+      "comparator_seconds": 0.548,
+      "comparator_conversion_seconds": 0.217,
+      "score_distance_correlation": 1,
+      "fast_backend": "cpu_rsvd"
+    },
+    {
+      "family": "PCA",
+      "seed": 42,
+      "fast_seconds": 0.21,
+      "comparator_seconds": 0.547,
+      "comparator_conversion_seconds": 0.217,
+      "score_distance_correlation": 0.9999,
+      "fast_backend": "cpu_rsvd"
+    },
+    {
+      "family": "louvain",
+      "seed": 4,
+      "fast_seconds": 0.022,
+      "comparator_seconds": 0.019,
+      "fast_modularity_common_graph": 0.9028,
+      "comparator_modularity_common_graph": 0.9026,
+      "fast_communities": 15,
+      "comparator_communities": 16,
+      "fast_backend": "cpu"
+    },
+    {
+      "family": "louvain",
+      "seed": 17,
+      "fast_seconds": 0.024,
+      "comparator_seconds": 0.013,
+      "fast_modularity_common_graph": 0.903,
+      "comparator_modularity_common_graph": 0.9025,
+      "fast_communities": 17,
+      "comparator_communities": 16,
+      "fast_backend": "cpu"
+    },
+    {
+      "family": "louvain",
+      "seed": 42,
+      "fast_seconds": 0.023,
+      "comparator_seconds": 0.014,
+      "fast_modularity_common_graph": 0.9028,
+      "comparator_modularity_common_graph": 0.903,
+      "fast_communities": 15,
+      "comparator_communities": 16,
+      "fast_backend": "cpu"
+    },
+    {
+      "family": "leiden",
+      "seed": 4,
+      "fast_seconds": 0.063,
+      "comparator_seconds": 0.029,
+      "fast_modularity_common_graph": 0.9036,
+      "comparator_modularity_common_graph": 0.9037,
+      "fast_communities": 16,
+      "comparator_communities": 16,
+      "fast_backend": "cpu"
+    },
+    {
+      "family": "leiden",
+      "seed": 17,
+      "fast_seconds": 0.041,
+      "comparator_seconds": 0.027,
+      "fast_modularity_common_graph": 0.9036,
+      "comparator_modularity_common_graph": 0.903,
+      "fast_communities": 16,
+      "comparator_communities": 16,
+      "fast_backend": "cpu"
+    },
+    {
+      "family": "leiden",
+      "seed": 42,
+      "fast_seconds": 0.034,
+      "comparator_seconds": 0.027,
+      "fast_modularity_common_graph": 0.9037,
+      "comparator_modularity_common_graph": 0.9037,
+      "fast_communities": 16,
+      "comparator_communities": 16,
+      "fast_backend": "cpu"
+    }
+  ],
+  "package_version": "0.1"
+}

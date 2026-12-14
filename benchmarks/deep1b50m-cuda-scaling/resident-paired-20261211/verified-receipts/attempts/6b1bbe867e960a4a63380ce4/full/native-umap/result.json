@@ -1,0 +1,106 @@
+{
+  "status": "pass",
+  "method": "umap",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 8,
+  "gpu_uuids": [
+    "GPU-CCA4B38B-9D53-8496-F13B-C54FB9EF5ED3",
+    "GPU-587CD0DD-7034-DB17-DED5-9F270BC16C6D",
+    "GPU-66638503-788D-AF2A-4773-E1C76C02F48C",
+    "GPU-FFFDD405-4F51-E3E3-F55A-0E570D7B9828",
+    "GPU-E5C992D3-A9F8-A3B4-954B-C71079D27848",
+    "GPU-3FD8FD04-040C-FFE4-F119-34590A9B6399",
+    "GPU-86D9332A-3DA0-1146-AD58-0D616991C3E5",
+    "GPU-FC2718B5-A819-1CD8-CD9F-61BC2A201B71"
+  ],
+  "phases": {
+    "graph_validation": 31.38,
+    "neighbor_repair": 24.014,
+    "repair_digest": 0.00300000000000011,
+    "graph_materialization": 50.718,
+    "fuzzy_graph": 103.244,
+    "initialization_load": 3.36699999999999,
+    "optimizer": 34.305,
+    "coordinate_export": 5.74699999999999,
+    "coordinate_digest": 0.309000000000026
+  },
+  "actual_backend": "cuda_resident_umap_coordinated_nccl",
+  "fit_seconds": 247.028,
+  "timing_scope": "KNN import, neighbor repair, fuzzy graph, initializer load and coordinated optimizer",
+  "optimizer_seconds": 34.305,
+  "native_optimizer_seconds": 25.727963544,
+  "graph_nnz": 2598971120,
+  "graph_offset_dtype": "uint64",
+  "graph_cache": {
+    "graph_cache_mode": "resident_device_shards",
+    "graph_cache_bytes": 41583537920
+  },
+  "synchronization_seconds": 16.386207152,
+  "per_device_work": [
+    64886969800,
+    64795051200,
+    64773130200,
+    64761889400,
+    64798021000,
+    64767998600,
+    64799775800,
+    64756100400
+  ],
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "neighbor_repair": {
+    "method": "umap",
+    "slots": 1,
+    "changed_rows": 18702,
+    "status": "applied",
+    "metadata": {
+      "slots": 1,
+      "changed_rows": 18702,
+      "groups": 134,
+      "scanned_zero_rows": 18702,
+      "search_passes": 1,
+      "search_backend": "cpu_exact",
+      "source_graph": {
+        "paths": ["/tmp/deep1b-umap-pair/full/native-graph.indices.u32", "/tmp/deep1b-umap-pair/full/native-graph.distances.f32"],
+        "bytes": [6000000000, 6000000000],
+        "modified": [1796981168.39964, 1796981168.39964],
+        "status_changed": [1796981168.39964, 1796981168.39964]
+      }
+    }
+  },
+  "repair_sha256": "76a8635b810a9267b65f79622da0af29088ec82d949c7969bd5526b1132b528a",
+  "layout_sha256": "5557e7f971755cf58b76fe7e43825c80cf9b34d43fbfc02b8bb6acb1473c0b6a",
+  "output_audit": {
+    "rows": 50000000,
+    "dimensions": 2,
+    "bytes": 400000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-15.765869140625, -15.8279457092285],
+    "maximum": [15.7871017456055, 15.7325744628906],
+    "sha256": "5557e7f971755cf58b76fe7e43825c80cf9b34d43fbfc02b8bb6acb1473c0b6a"
+  },
+  "settings": {
+    "epochs": 200,
+    "seed": 42,
+    "n_neighbors": 30,
+    "n_components": 2,
+    "graph_mode": "fuzzy",
+    "init": "external",
+    "min_dist": 0.1,
+    "spread": 1,
+    "learning_rate": 1,
+    "negative_sample_rate": 5,
+    "repulsion_strength": 1
+  }
+}

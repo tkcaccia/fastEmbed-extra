@@ -1,0 +1,38 @@
+{
+  "image": "docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707",
+  "flavor": "rtx-pro-6000x2",
+  "timeout_minutes": 63,
+  "namespace": "tkcaccia",
+  "volumes": [
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-runner-20261113",
+      "mount_path": "/runner",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-deep1b-100m-20261110",
+      "mount_path": "/data",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+      "mount_path": "/results",
+      "read_only": false,
+      "type": "bucket"
+    }
+  ],
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; printf '%s\\n' '023411a76f5c619084438d4e40cd401827600d09ff09e45dab014b6a90834266  /runner/figure4-resident-paired-20261211/resident-native-v2.tar' | sha256sum --strict -c -; mkdir /tmp/fer-worker; tar -xf /runner/figure4-resident-paired-20261211/resident-native-v2.tar -C /tmp/fer-worker; printf '%s\\n' '2090ad4e8b06b2b9091deb9adf4f7b22550946e7a0ae291bfc7f8b5d136f27ab  /runner/figure4-resident-paired-20261211/runtime-recovery-ce5d08c24ba4/consumer/publish.py\nd178e841325c0996753414d54e8dbde9f9c7dc6c49d782ac51ac9effcadf37a9  /runner/figure4-resident-paired-20261211/runtime-recovery-ce5d08c24ba4/consumer/materialize.py' | sha256sum --strict -c -; PYTHONDONTWRITEBYTECODE=1 /opt/conda/bin/python /runner/figure4-resident-paired-20261211/runtime-recovery-ce5d08c24ba4/consumer/materialize.py /results/deep1b50m-cuda-scaling/build-blackwell-ce5d08c24ba4 /tmp/native-runtime-compatible 120; exec /bin/bash /tmp/fer-worker/launch.sh /tmp/fer-worker native /tmp/native-runtime-compatible /results/figure4-resident-paired-20261211/023411a76f5c/native-rtx-pro-6000-g2 3300 docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707 --gpu-count 2 --hardware rtx-pro-6000 --methods knn pca umap tsne"
+  ],
+  "labels": {
+    "name": "fer-figure4-resident-native-rtx-pro-6000-g2-023411a7",
+    "campaign": "figure4-resident-20261211",
+    "arm": "native",
+    "gpu-count": "2",
+    "hardware": "rtx-pro-6000"
+  }
+}

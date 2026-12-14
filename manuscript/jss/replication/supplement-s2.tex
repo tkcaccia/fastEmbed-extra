@@ -1,0 +1,56 @@
+{\bfseries A. PCA}\par\smallskip
+\begin{tabular}{lrrr}
+\toprule
+Data set & fastEmbedR & irlba & scikit-learn \\
+\midrule
+MetRef & 0.052 & 0.708 & 0.079 \\
+COIL-20 & 0.317 & 1.508 & 0.313 \\
+USPS & 0.117 & 0.593 & 0.087 \\
+Macosko retina & 0.178 & 1.380 & 0.185 \\
+Fashion-MNIST & 0.381 & 2.334 & 0.715 \\
+MNIST & 0.496 & 3.057 & 1.016 \\
+Tabula Muris & 0.174 & 1.882 & 0.360 \\
+mass41 & 0.251 & 55.562 & 0.893 \\
+flow18 & 0.245 & 2.527 & 0.689 \\
+ImageNet & 11.124 & 103.056 & 22.987 \\
+FlowRepository & 2.165 & 639.540 & 13.306 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+{\bfseries B. t-SNE}\par\smallskip
+\begin{tabular}{lrrrrr}
+\toprule
+Data set & fastEmbedR & FIt-SNE & Rtsne & scikit-learn & openTSNE \\
+\midrule
+MetRef & 5.916 & 5.701 & 1.528 & 2.351 & 28.772 \\
+COIL-20 & 5.078 & 14.538 & 11.308 & 3.157 & 53.807 \\
+USPS & 5.823 & 7.201 & 15.361 & 41.545 & 75.288 \\
+Macosko retina & Recall cutoff & 45.069 & 55.427 & 392.903 & 110.575 \\
+Fashion-MNIST & 34.558 & 120.453 & 428.536 & 497.196 & 145.710 \\
+MNIST & 51.230 & 108.252 & 1346.706 & 925.282 & 198.196 \\
+Tabula Muris & 28.075 & 55.852 & 99.861 & 682.769 & 238.851 \\
+mass41 & 193.471 & 677.016 & 3572.949 & Time limit & 697.410 \\
+flow18 & 260.875 & 800.244 & 2870.750 & Time limit & 1082.475 \\
+ImageNet & 636.154 & 3300.497 & Time limit & Time limit & 1539.425 \\
+FlowRepository & 1778.726 & 4437.643${}^{\dagger}$ & Time limit & Time limit & 5682.559${}^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\par\medskip
+{\bfseries C. UMAP}\par\smallskip
+\begin{tabular}{lrrrrrr}
+\toprule
+Data set & \shortstack{fastEmbedR\\fuzzy} & \shortstack{fastEmbedR\\binary} & uwot & \shortstack{uwot\\fast SGD} & umap (R) & umap-learn \\
+\midrule
+MetRef & 1.005 & 1.235 & 2.499 & 1.865 & 6.211 & 15.959 \\
+COIL-20 & 1.115 & 1.339 & 17.026 & 24.483 & 182.808 & 18.265 \\
+USPS & 2.943 & 8.542 & 7.812 & 5.492 & 137.215 & 21.633 \\
+Macosko retina & Recall cutoff & Recall cutoff & 31.362 & 13.991 & 513.716 & 48.426 \\
+Fashion-MNIST & 22.028 & 57.137 & 62.443 & 46.680 & 2906.197 & 67.000 \\
+MNIST & 28.287 & 59.783 & 78.279 & 56.159 & 2409.981 & 82.623 \\
+Tabula Muris & 17.922 & 61.634 & 71.386 & 43.975 & 1024.364 & 85.517 \\
+mass41 & 247.376 & 784.825 & 1334.748 & 359.315 & Time limit & 2111.189 \\
+flow18 & 332.379 & 718.272 & 1970.625 & 768.851 & Time limit & 1906.499 \\
+ImageNet & 761.365 & 1612.440 & 2900.989 & 1939.191 & Time limit & 5084.329${}^{\dagger}$ \\
+FlowRepository & 1687.379 & 6927.307${}^{\dagger}$ & Time limit & 6120.141${}^{\dagger}$ & Time limit & Time limit \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,6 @@
+"backend","case","status","expected","actual_backend","passed","error"
+"cpu","duplicated_and_zero_distances","success","finite_success","cpu",TRUE,NA
+"cpu","coincident_coordinates","success","finite_success","cpu",TRUE,NA
+"cpu","extreme_coordinates","success","finite_success","cpu",TRUE,NA
+"cpu","disconnected_knn","success","finite_success","cpu",TRUE,NA
+"cpu","nonfinite_coordinates","success","explicit_error",NA,TRUE,"`Y_init` must contain only finite values."

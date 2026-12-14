@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "method": "pca",
+  "storage": "resident",
+  "rows": 1000000,
+  "dimensions": 96,
+  "gpu_count": 2,
+  "gpu_uuids": [
+    "GPU-78AA0049-8991-54FC-199D-BB79C968DE2F",
+    "GPU-23459792-2403-FC8C-062D-7415C0AE576C"
+  ],
+  "phases": {
+    "input_load": 0.427,
+    "pca": 8.316
+  },
+  "actual_backend": "native_cuda_multigpu_covariance",
+  "fit_seconds": 8.316,
+  "timing_scope": "Resident float32 PCA fit and rank-two projection",
+  "per_device_work": [
+    500000,
+    500000
+  ],
+  "device_rows": {
+    "covariance": [500000, 500000],
+    "projection": [500000, 500000]
+  },
+  "score_relative_error": 2.28554965564509e-07,
+  "singular_values": [260.803998412199, 217.95606245092],
+  "output_audit": {
+    "rows": 1000000,
+    "dimensions": 2,
+    "bytes": 8000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-0.682204365730286, -0.632777273654938],
+    "maximum": [0.645222723484039, 0.615884304046631]
+  },
+  "layout_sha256": "e955eaf98ef60356456910d9769e5f6555c47ffa09ac05f55e4c7cbd0f14aefd"
+}

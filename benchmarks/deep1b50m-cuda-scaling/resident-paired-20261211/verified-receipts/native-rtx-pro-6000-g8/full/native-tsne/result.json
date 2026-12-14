@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "method": "tsne",
+  "storage": "resident",
+  "rows": 50000000,
+  "dimensions": 96,
+  "gpu_count": 8,
+  "gpu_uuids": [
+    "GPU-CCA4B38B-9D53-8496-F13B-C54FB9EF5ED3",
+    "GPU-587CD0DD-7034-DB17-DED5-9F270BC16C6D",
+    "GPU-66638503-788D-AF2A-4773-E1C76C02F48C",
+    "GPU-FFFDD405-4F51-E3E3-F55A-0E570D7B9828",
+    "GPU-E5C992D3-A9F8-A3B4-954B-C71079D27848",
+    "GPU-3FD8FD04-040C-FFE4-F119-34590A9B6399",
+    "GPU-86D9332A-3DA0-1146-AD58-0D616991C3E5",
+    "GPU-FC2718B5-A819-1CD8-CD9F-61BC2A201B71"
+  ],
+  "phases": {
+    "graph_validation": 31.396,
+    "neighbor_repair": 24.271,
+    "graph_materialization": 48.409,
+    "initialization_load": 3.89400000000001,
+    "optimizer": 100.912
+  },
+  "actual_backend": "cuda_resident_coordinated_nccl",
+  "fit_seconds": 208.882,
+  "timing_scope": "Resident t-SNE from supplied KNN with initialization",
+  "output_audit": {
+    "rows": 50000000,
+    "dimensions": 2,
+    "bytes": 400000000,
+    "dtype": "float32",
+    "finite": true,
+    "minimum": [-93.0316543579102, -95.2935409545898],
+    "maximum": [90.8839645385742, 87.5127868652344]
+  },
+  "layout_sha256": "7557161ce4148ca94acb05fc6bf38509b3c81c007f8abb2a65f2c79c46465dea",
+  "per_device_work": [
+    187500000,
+    187500000,
+    187500000,
+    187500000,
+    187500000,
+    187500000,
+    187500000,
+    187500000
+  ],
+  "native_stage_seconds": {
+    "context_create": 5.013382924,
+    "knn_shard_upload": 3.156976215,
+    "knn_shard_ready": 0.043793825,
+    "layout_upload": 0.453008355,
+    "iteration_begin": 0.051406848,
+    "iteration_attract": 0.020313478,
+    "iteration_finish": 75.002304043,
+    "layout_download": 0.024466934,
+    "output_convert": 0.517785172
+  },
+  "early_exaggeration_iter": 250,
+  "normal_iterations": 500,
+  "neighbor_repair": {
+    "method": "tsne",
+    "slots": 2,
+    "changed_rows": 18702,
+    "status": "applied",
+    "metadata": {
+      "slots": 2,
+      "changed_rows": 18702,
+      "groups": 134,
+      "scanned_zero_rows": 18702,
+      "search_passes": 1,
+      "search_backend": "cpu_exact",
+      "source_graph": {
+        "paths": ["/tmp/deep1b-umap-pair/full/native-graph.indices.u32", "/tmp/deep1b-umap-pair/full/native-graph.distances.f32"],
+        "bytes": [6000000000, 6000000000],
+        "modified": [1796981168.39964, 1796981168.39964],
+        "status_changed": [1796981168.39964, 1796981168.39964]
+      }
+    }
+  }
+}

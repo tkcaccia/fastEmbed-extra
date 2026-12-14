@@ -1,0 +1,34 @@
+# Benchmark entry points
+
+## Manuscript results
+
+The numbered displays are linked in the
+[benchmark index](publication-benchmarks.csv) links each display to its
+runbook, executable recipe and compact evidence. Run
+`python3 -B benchmarks/check-publication-benchmarks.py --links` from the
+repository root to check the links and print the individual entries.
+
+| Display | Reproduction guide |
+| --- | --- |
+| Article Table 1 | [Dataset acquisition and preparation](../DATASETS.md) |
+| Article Table 2 and Figure 1 | [Deep1B one-billion-row results and density plots](deep1b-1b-embeddings/repaired-ada-20261211/README.md) |
+| Article Figures 2 and 3 | [Linux and macOS Deep1B size scaling](workstation-deep1b-embedding-scaling-20261214/README.md) |
+| Article Table 3 and Supplementary Table S1 | [Software references and API contracts](api-and-software.md) |
+| Article Figures 4 and 5, Supplementary Figure S2 and Table S2 | [Ada CPU comparison including the Macosko retina recall audit](linux/ada-table-s2-same-fit-recall-20261214/README.md) |
+| Article Figure 6 | [Resident RTX PRO 6000 multi-GPU comparison](deep1b50m-cuda-scaling/resident-paired-20261211/RUN.md) |
+| Supplementary Table S3 | [L40S CUDA and cuML comparison](linux/hpc-l40s-table-s3-20261214/README.md) |
+| Supplementary Table S4 | [Comparator protocol](../manuscript/jss/replication/supplement-evidence/s4-comparator-contract.csv) |
+| Supplementary Table S5 | [Numerical evidence audit](numerical-validation.md) |
+| Supplementary Table S6 and Figure S1 | [USPS fuzzy and binary UMAP](../provenance/runs/20261127-usps-umap-graphs-a1/manifest.md) |
+| Supplementary Tables S7 and S8 | [Ada resident t-SNE and UMAP core-count scaling](linux/ada-embedding-core-scaling-20261214/README.md) |
+| Supplementary Table S9 | [COIL-20 matched-input PCA and clustering](../manuscript/jss/replication/supplement-provenance.md) |
+
+Replaying a figure or table reads compact recorded evidence. A full rerun
+starts the recorded methods with their pinned software, data and hardware.
+The [replay guide](../manuscript/jss/replication/replay-map.md) documents both
+the published timing boundaries and the checks on those clocks. The small
+CPU replay in the [replication guide](../manuscript/jss/replication/README.md)
+provides a regular-computer entry point.
+
+Use the [public KNN graph entry point](shared/run-embedding-from-knn.R)
+to run t-SNE or UMAP against a saved neighbor graph with a JSON case specification.

@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrp{0.44\linewidth}@{}}
+\toprule
+Dataset & Observations & Variables & Domain and representation \\
+\midrule
+COIL-20 & 1,440 & 16,384 & Object images, grayscale pixels \\
+USPS & 11,000 & 256 & Handwritten digits, grayscale pixels \\
+MNIST & 70,000 & 784 & Handwritten digits, grayscale pixels \\
+Fashion-MNIST & 70,000 & 784 & Clothing images, grayscale pixels \\
+MetRef & 873 & 375 & Urine metabolomics, NMR spectral bins \\
+mass41 & 965,282 & 14 & Mass cytometry, marker measurements \\
+flow18 & 1,000,021 & 11 & Flow cytometry, marker measurements \\
+ImageNet & 1,281,167 & 1,024 & Images represented by DINOv2 features \\
+FlowRepository & 5,220,347 & 32 & Mass cytometry, marker measurements \\
+Tabula Muris & 100,102 & 50 & Mouse single-cell RNA sequencing, PC scores \\
+Macosko retina & 44,808 & 50 & Mouse retinal single-cell RNA sequencing, PC scores \\
+\midrule
+Deep1B & 1,000,000,000 & 96 & Image descriptors. The full base is used for the billion-row demonstration. Smaller analyses use separately documented ordered subsets. \\
+\bottomrule
+\end{tabular}
+\caption{Dimensions of the prepared inputs. The software comparison
+uses the full matrices in the first eleven rows. The Deep1B demonstration
+uses all one billion rows. The sample-size series uses nested prefixes
+of 1, 2, 5, 10 and 20 million rows.}
+\label{tab:datasets}
+\end{table}

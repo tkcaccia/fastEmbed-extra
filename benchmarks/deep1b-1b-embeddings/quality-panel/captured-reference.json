@@ -1,0 +1,14 @@
+{
+  "schema": "fer-deep1b-captured-reference-receipt-v1",
+  "status": "verified_reference_capture",
+  "source_rows": 1000000000,
+  "source_dimensions": 96,
+  "source_fbin_bytes": 384000000008,
+  "sampled_rows": 2048,
+  "selection_seed": "fastEmbedR/Deep1B/final-quality-panel/v1/418/",
+  "feature_bytes": 786432,
+  "feature_sha256": "851e2b4f65df1d3a76e6a57b6db4e2c425171d1f4a474342064912fc891411f6",
+  "captured_panel_sha256": "b840c8f8f79f260c17edc8c42894bff66b7da0bc19a73adc58ac009cf4a7aeba",
+  "archived_source_ledger_sha256": "fbbeee7b7a7a393f54b17a95599d89712f6baed6a14c66a7a430e8ba31c811a7",
+  "direct_read_bytes_requested": 1832448
+}

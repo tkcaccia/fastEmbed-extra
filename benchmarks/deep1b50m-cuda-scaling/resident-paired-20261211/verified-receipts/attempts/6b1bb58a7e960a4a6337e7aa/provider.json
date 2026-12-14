@@ -1,0 +1,162 @@
+{
+  "case": "nvidia-rtx-pro-6000-g8",
+  "job_id": "6b1bb58a7e960a4a6337e7aa",
+  "url": "https://huggingface.co/jobs/tkcaccia/6b1bb58a7e960a4a6337e7aa",
+  "namespace": "tkcaccia",
+  "bucket": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+  "results_prefix": "figure4-resident-paired-20261211/1e60f79ebe4c/nvidia-rtx-pro-6000-g8",
+  "archive_sha256": "1e60f79ebe4c9826c0c68150c6fa940d0e07448b20d6c6fc18f2c85f8406b29a",
+  "methods": [
+    "knn",
+    "pca",
+    "umap"
+  ],
+  "provider_verified": true,
+  "provider_terminal": true,
+  "report_eligible": true,
+  "collection_state": "ready_recovered",
+  "artifact_state": "bound_recovered",
+  "provider_stage": "COMPLETED",
+  "provider_outcome": "completed",
+  "started_at": "2026-12-11T08:35:56.342000+00:00",
+  "finished_at": "2026-12-11T09:03:36.988000+00:00",
+  "message": "",
+  "scheduled_timeout_minutes": 56,
+  "running_seconds": 1660,
+  "receipts": {
+    "SHA256SUMS": {
+      "bytes": 977,
+      "xet_hash": "e753694d8f6f6ca61512d1a7a363b34669f98f9bc388c36c79150644161c9c45",
+      "sha256": "b1a06057929480468d8370cfdd3ef1bca444018a30c72f768f1a983fe76b2fce"
+    },
+    "cpu.txt": {
+      "bytes": 3287,
+      "xet_hash": "b5008787f07519cb414d4260719fb4674f23093824154244ef08355aac971425",
+      "sha256": "a65d15a96f64989eb1969bedb051a2b1d3f9ca363f23b6190e9c12c7ade969be"
+    },
+    "devices.csv": {
+      "bytes": 888,
+      "xet_hash": "68e5b24bb4ef3778541aa8462ea77b9a1a025f32f3662b7aca81b21602e5964b",
+      "sha256": "045319bc5f8890ecae85dfa9ce1af87da3067fdcda22bdf88dd2853633e92fb9"
+    },
+    "full/input.json": {
+      "bytes": 29871,
+      "xet_hash": "fd7e3df56e75c31bdb0e9ecafaf2d931e5969aefbfddf459f48dafabd3ff3735",
+      "sha256": "573c769eb07cbad452bb6d6df8cb3450c9c4130d9193ba7d13f5e347808e7363"
+    },
+    "full/nvidia-knn/attempt.json": {
+      "bytes": 2941,
+      "xet_hash": "eb55108e72d399e926b8ec6abfdde49536f635c4a17fde1232c649fb6911ff5e",
+      "sha256": "7368879d7111773d83ef0d4ba52a254524de975ea17226def5f2f5251abef46f"
+    },
+    "full/nvidia-knn/neighbors.csv": {
+      "bytes": 81679,
+      "xet_hash": "5ca3d85a173d302f520f4e79e8d17d9ee29c40e9a0c86d00cff54c1ed83cb63b",
+      "sha256": "252b2014fff93341402f69d0a00e1648312fe465d17bdf9d8feef0b6ca5f0f6c"
+    },
+    "full/nvidia-knn/recall.json": {
+      "bytes": 271,
+      "xet_hash": "c16e4ef5f0d7c04effca7527a29364cffe6e9e051ee592eab52a90f1b414a6a5",
+      "sha256": "e796591744893bb2a088e249fcaf42ad48a00a71230800ea51231b4984877f24"
+    },
+    "full/nvidia-knn/result.json": {
+      "bytes": 4375,
+      "xet_hash": "b290b634276c5aef6db16fda4e90f8691cd685b8f13dd193cc5e92ac634757fe",
+      "sha256": "adeddea7988a814239c18b921c51226aa86a023aad606a04aa56dce518ed7af6"
+    },
+    "full/nvidia-pca/attempt.json": {
+      "bytes": 2926,
+      "xet_hash": "ea561fc512bc918127e2b6c510fd3b0b03ab91054ec3a5deb20998bada5bc7c1",
+      "sha256": "209d8f3a0bc7727eaced3cbd2bac94eefaf9f2dfb0f0326ddf47faae3ef53293"
+    },
+    "full/nvidia-pca/result.json": {
+      "bytes": 5015,
+      "xet_hash": "cc8903736801cea9409ab4ae7c0590384f93c50a2ec7f5e559514c0bc95e63b1",
+      "sha256": "c7e21ba0a23454281890ef669f344f5817eb4c32428939d83836e7a84f317e71"
+    },
+    "full/nvidia-umap/attempt.json": {
+      "bytes": 2395,
+      "xet_hash": "b57153acc65ae43a0416684a2464c90d704a54047ae12c0cb90f4f1ffb5a9c28",
+      "sha256": "67f0aafe757dc16e286f6b4880fcac6c51b1405ff3d7d10c07a5e8f5313627b0"
+    },
+    "full/nvidia-umap/result.json": {
+      "bytes": 2488,
+      "xet_hash": "4956f6db2ddeb06c0d9f55b0c8b7ca8c33bb77cfa0238b7ee87006bd42e79ead",
+      "sha256": "ab30f56641c106aefb192e81e125607ba4b4c5e02a8db185ade3f3b06f72a7e5"
+    },
+    "gpu-topology.txt": {
+      "bytes": 1093,
+      "xet_hash": "089afdd79b35e4ffc3fc1b53e7ad5d870f93afe93dfdf94687c6981464dfd2d3",
+      "sha256": "d859c49e4c08d26199fb83f327a8ea85ca383b2d75bd995664351c166564381c"
+    },
+    "protocol.json": {
+      "bytes": 1349,
+      "xet_hash": "5b9cf2136f8667ee3865d11324fdecb64709f61e35de43aab0535a873866128c",
+      "sha256": "5b60350a150fdf67f8314125135544d77869149df8a703a12acdcf29c2b9b67e"
+    },
+    "qualification/input.json": {
+      "bytes": 25830,
+      "xet_hash": "d355cbcb83d7c165990f1421cc897391c05ce671fe5e59d96b2f3454611e22c4",
+      "sha256": "32ec63807bbb37f990747cb9268604d312df0acf63c1435842acb74409a90f05"
+    },
+    "qualification/nvidia-knn/attempt.json": {
+      "bytes": 2906,
+      "xet_hash": "4d977c5db14a963c5ff7c85967c2cc4756b9fe7d7257742c785578245086a1e1",
+      "sha256": "f3dacd2a2f9a1392fe2109c47fe55cbea739631f385a38d8824e1d07b97856d4"
+    },
+    "qualification/nvidia-knn/neighbors.csv": {
+      "bytes": 67122,
+      "xet_hash": "7751c47563ceaf3e40b171f3990265535107f4395c469ae2e4551750dab23c20",
+      "sha256": "8def4e148c13b513ac52105339c1eb5e5db48709b2f2f90d9f213ddcc34668cf"
+    },
+    "qualification/nvidia-knn/result.json": {
+      "bytes": 4366,
+      "xet_hash": "dd90f3d0568bb995a7d283114714a7217869471ca55702bf60158ed4e2cc9851",
+      "sha256": "277a21d0b1c77427435ed293f193a6c0996c07452d6fa8775528f574710c4e77"
+    },
+    "qualification/nvidia-pca/attempt.json": {
+      "bytes": 2413,
+      "xet_hash": "ff76a4ce7b7d3955520d54e14d96a0ee1e3970d53cbd183c1aadc7567f4df525",
+      "sha256": "0bd464de83a719199c7a61c41e317ae3d47eb5998887e6414b067329c8b31ad3"
+    },
+    "qualification/nvidia-pca/comparison-error.json": {
+      "bytes": 49,
+      "xet_hash": "9d970bea6e686e3d3e6cb891c26b4ef0791f6d939532aaa142b35437183e5bad",
+      "sha256": "ee0e05ade00c0bd4764ef5701b1834ddaa1477d8a8f1a492ed82b0de1a059bdb"
+    },
+    "qualification/nvidia-pca/result.json": {
+      "bytes": 5021,
+      "xet_hash": "768511e30aa2706c8c44adb27676dafed0d8e7b64eff5036ceeb7a3774439129",
+      "sha256": "c4a01a83fcd5be08cdc8579cd9c45961b426d1f83256a4e188b52298cb24ad61"
+    },
+    "qualification/nvidia-umap/attempt.json": {
+      "bytes": 2376,
+      "xet_hash": "e3112c9d030917f33725f4eb363e4af851fd27c95157931c1a703d7f21995398",
+      "sha256": "89ccbdd2f8c50efc17d77fbf5a9026f4662cae1885d6020c968b87736f8447a3"
+    },
+    "qualification/nvidia-umap/quality.json": {
+      "bytes": 467,
+      "xet_hash": "5c0ed3cfd8f20794e086fe58ce111528cfc46c9dd9b800d9d7153b2aa5458fa1",
+      "sha256": "51d8cc14db46abc6d7ef2328415c64322b07e2f8390aba11afcba964c8632011"
+    },
+    "qualification/nvidia-umap/result.json": {
+      "bytes": 2494,
+      "xet_hash": "89e336633aba2f22f61ff01ebb9042edd180667b4bec5b17e55313172da71e9a",
+      "sha256": "6197bca8dc1654c349b91a9d2d2d88fd545ec5ffdaeed5a62cdca59b40134ac9"
+    },
+    "source-input-receipt.json": {
+      "bytes": 19985,
+      "xet_hash": "f669dac5bca0b3b847e3e0f9d7e028fb0234471d44cf901a402567fad5a84db5",
+      "sha256": "506b0f59e0c7bf8779ef93c42addfc00dbb70dc8687e2a3ee62f1964e9a14bc7"
+    },
+    "source-lock.tsv": {
+      "bytes": 149,
+      "xet_hash": "c8431fb21c89f2cf49cff6c273ea567abc898a738bdd48a2416b46774b908f81",
+      "sha256": "d2b0aa97eefc5bfaed42960b843a9707d9e4cab23e8eae0106a09dbf7270aa12"
+    }
+  },
+  "artifact_binding_verified": true,
+  "worker_terminal": "pass",
+  "terminal_receipt": "recovered-terminal.json",
+  "terminal_evidence": "provider_exit_recovery"
+}

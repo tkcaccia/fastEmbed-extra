@@ -1,0 +1,10 @@
+{
+  "queries": 128,
+  "reference_rows": 50000000,
+  "k": 30,
+  "reference_sha256": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83",
+  "mean_recall": 0.99609375,
+  "min_recall": 0.8666666666666667,
+  "holdout_queries": 64,
+  "holdout_recall": 0.99375
+}

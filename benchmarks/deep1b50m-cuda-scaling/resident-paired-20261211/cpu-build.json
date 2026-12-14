@@ -1,0 +1,35 @@
+{
+  "image": "docker.io/rapidsai/base@sha256:dd61559021e5e843c421c787aefdeaca130c1e815d4a9b2267b61e3705e47707",
+  "flavor": "cpu-xl",
+  "timeout_minutes": 55,
+  "namespace": "tkcaccia",
+  "labels": {
+    "name": "figure4-resident-50m-source-build-f642d6c",
+    "campaign": "figure4-resident-20261211"
+  },
+  "command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail; printf '%s\\n' 'e0e01f1e1e6f7c92cc95203351c4abf381c2a18f11f25d69a05ffca1a5ac170b  /runner/figure4-resident-paired-20261211/build-figure4-f642d6c.tar' | sha256sum --strict -c -; mkdir /tmp/fer-build; tar -xf /runner/figure4-resident-paired-20261211/build-figure4-f642d6c.tar -C /tmp/fer-build; exec bash /tmp/fer-build/build.sh /tmp/fer-build build-blackwell-e0e01f1e1e6f 120"
+  ],
+  "volumes": [
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-runner-20261113",
+      "mount_path": "/runner",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-deep1b-100m-20261110",
+      "mount_path": "/data",
+      "read_only": true,
+      "type": "bucket"
+    },
+    {
+      "source": "tkcaccia/fastembedr-faissr-knn-results-20261113",
+      "mount_path": "/results",
+      "read_only": false,
+      "type": "bucket"
+    }
+  ]
+}

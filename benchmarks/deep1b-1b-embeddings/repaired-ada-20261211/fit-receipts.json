@@ -1,0 +1,56 @@
+{
+  "cohort": "deep1b-ada-repaired-20261211",
+  "rows": 1000000000,
+  "features": 96,
+  "k": 30,
+  "dimensions": 2,
+  "quality_panel": {
+    "rows": 2048,
+    "sha256": "d23e01817f8ca1ed0c748f9fe1ca51be04d0903dca2952559a03cf5e8409ca84",
+    "scope": "exact Euclidean ranks within the same fixed evaluation rows"
+  },
+  "cases": {
+    "tsne": {
+      "iterations": 750,
+      "status": "verified",
+      "fit_job": 1752663,
+      "fit_seconds": 42229.984,
+      "peak_fit_rss_bytes": 288151543808,
+      "layout_sha256": "074ead29596ab10381ed4c46d69c55cb9c8f0b26eacbf88308497abe6c9ba3ad",
+      "layout_bytes": 8000000000,
+      "input_graph_sha256": "13474b940b652c7c049f48816d6560bb606e72d9a4e9ea39f2bc2a79798c3f05",
+      "repair_sha256": "73f5b83605a75291aafed2ecf34c8578072ea379b75941cd4e4c3113e22c4a05",
+      "runtime_build_sha256": "215d5a7c7a63823fecc3724141315b37de5740a2e885a251affeb44dd0193acf",
+      "package_commits": {
+        "faissR": "57f5dccfcbb174be611ac115f4c2c463d661df8a",
+        "fastEmbedR": "7e5187ef0fad96ed72f13ae1ecd183ea925f21ce",
+        "gpuinfo": "a1122acf1cdf59c2fb2e19283353f3231d85bde3"
+      },
+      "source_receipt_sha256": "33282f0c610243fa09ae4e8cc4ca99c8797d4fb89f3f52ac7916ad51b23475be",
+      "trustworthiness_at_30": 0.8580863845323554,
+      "preservation_at_30": 0.2633138020833333
+    },
+    "umap": {
+      "epochs": 200,
+      "status": "verified",
+      "fit_job": 1753430,
+      "fit_seconds": 71850.818,
+      "peak_fit_rss_bytes": 297619898368,
+      "layout_sha256": "0af8197a2b47c6e965a5f6efeda90811dadd78a5945ea8da7434a05838173f09",
+      "layout_bytes": 8000000000,
+      "input_graph_sha256": "53644e5243b7628eebb6d39f23e3ccc30accc2545ee0365779ed4d9f7a40d300",
+      "repair_sha256": "4ebb91bc2144668c8bb5b42b345742b480e7cab3fc74ab3c3c58bcd092e38a62",
+      "runtime_build_sha256": "258cd9349aee40c2fbdf72f8e60c463a5d090a6ae32bff7707afd2e60fa50502",
+      "package_commits": {
+        "fastEmbedR": "f642d6c0058168ed99407828ad4cd9634967f27a",
+        "faissR": "57f5dccfcbb174be611ac115f4c2c463d661df8a",
+        "gpuinfo": "a1122acf1cdf59c2fb2e19283353f3231d85bde3"
+      },
+      "source_receipt_sha256": "6999fffe40219db2a9ca8e0a28372df943d71d2dea9eed839b6336d9d4d05cd8",
+      "trustworthiness_at_30": 0.8016758430217437,
+      "preservation_at_30": 0.212646484375,
+      "candidate_tree": "da6a06a6f3ccabf341e8440419d4b7b312e76634",
+      "spectral_initialization_seconds": 34269.601
+    }
+  }
+}
