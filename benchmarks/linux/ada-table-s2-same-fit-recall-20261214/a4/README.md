@@ -73,6 +73,11 @@ python3 -B manuscript/jss/replication/prepare-ada-table-s2.py \
 | Supplementary Figure S2 | PCA comparisons from the same report, `figures/comparative-cpu-pca.pdf` |
 | Supplementary Table S2 | All resident CPU comparator times and recorded limits from the same report, `replication/supplement-s2.tex` |
 
+The public command stages the audited figures, table fragment and evidence
+without requiring the manuscript sources. To also stage the companion prose
+changes, add `--manuscript-source-dir "$AUTHOR_JSS_SOURCE"` and supply the
+directory containing the current `results.tex` and `supplement-body.tex`.
+
 The figures order datasets by row count and break ties alphabetically. The
 published numbers retain their current cited evidence until this cohort has
 a verified terminal report.

@@ -232,8 +232,8 @@ def splice(text, before, after, replacement):
     return text[:first] + replacement + text[last:]
 
 
-def manuscript(staged, counts, statuses, retina, results, attempts):
-    text = (JSS / "results.tex").read_text()
+def manuscript(staged, source, counts, statuses, retina, results, attempts):
+    text = (source / "results.tex").read_text()
     overview = sentence(statuses, retina)
     text = splice(text, "Of 462 assignments", r"Supplementary" + "\n",
                   overview + " The plots distinguish public R calls and direct Python fits. ")
@@ -254,7 +254,7 @@ def manuscript(staged, counts, statuses, retina, results, attempts):
                       r"\label{" + FAMILIES[family][2] + "}", caption)
     (staged / "results.tex").write_text(text)
 
-    text = (JSS / "supplement-body.tex").read_text()
+    text = (source / "supplement-body.tex").read_text()
     text = splice(text, "and a 62.50 GiB memory limit.", r"\begin{table}[p]",
                   "and a 62.50 GiB memory limit. " + overview + "\n\n")
     text = splice(text, "fit retained under the one-hour rule. Each time-limit entry",
@@ -352,11 +352,21 @@ def archived_order(output):
                  "alphabetically. This command replays the retained measurements.")
 
 
-def prepare(campaign, current_lock, output):
+def manuscript_source(directory):
+    source = directory if directory is not None else JSS
+    files = [(source / name).is_file() for name in ("results.tex", "supplement-body.tex")]
+    if directory is None and not any(files):
+        return None
+    need(all(files), "The manuscript source directory needs results.tex and supplement-body.tex")
+    return source
+
+
+def prepare(campaign, current_lock, output, source_override=None):
     need(not output.exists() and not output.is_relative_to(COMPANION),
          "Use a new output directory outside the companion checkout")
     report, plan, lock, provenance = verify_campaign(campaign, current_lock)
     statuses, retina, attempts = verify_assignments(report, plan)
+    source = manuscript_source(source_override)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         bundle = Path(tmp) / "overlay"
         staged = bundle / "manuscript/jss"
@@ -371,7 +381,8 @@ def prepare(campaign, current_lock, output):
         provenance["files"] = {p.name: digest(p) for p in sorted(evidence.iterdir())}
         (evidence / "manifest.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
         counts, results = render(evidence, staged)
-        manuscript(staged, counts, statuses, retina, results, attempts)
+        if source is not None:
+            manuscript(staged, source, counts, statuses, retina, results, attempts)
         publication_index(replication, counts, statuses, retina)
         bundle.rename(output)
 
@@ -381,10 +392,14 @@ def main():
     parser.add_argument("--campaign", type=Path)
     parser.add_argument("--verified-source-lock", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--manuscript-source-dir", type=Path,
+                        help="Also update the author copy of results.tex and supplement-body.tex")
     parser.add_argument("--replay", action="store_true")
     parser.add_argument("--archived-order", action="store_true")
     args = parser.parse_args()
     try:
+        need(args.manuscript_source_dir is None or not (args.replay or args.archived_order),
+             "Use --manuscript-source-dir with a completed Ada campaign")
         if args.replay:
             evidence = HERE / EVIDENCE
             hashes = json.loads((evidence / "manifest.json").read_text())["files"]
@@ -404,7 +419,8 @@ def main():
             return
         need(args.campaign and args.verified_source_lock and args.output,
              "Require the completed Ada campaign, verified source lock and a new output directory")
-        prepare(args.campaign.resolve(), args.verified_source_lock.resolve(), args.output.resolve())
+        prepare(args.campaign.resolve(), args.verified_source_lock.resolve(),
+                args.output.resolve(), args.manuscript_source_dir)
     except (KeyError, OSError, StopIteration, TypeError, ValueError) as error:
         parser.exit(2, f"Ada handoff refused. {error}\n")
 
