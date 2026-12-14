@@ -27,6 +27,8 @@ matches the index against the labels and numbers emitted by LaTeX.
 
 The [Section 4 worked example](worked-example-flow18/README.md) downloads
 flow18 and generates the printed output and paired embedding panels.
+The [paired Retina HNSW confirmation](linux/ada-retina-hnsw-confirmation-20261214/README.md)
+replays the separate analysis discussed in Section 6.3.
 
 Replaying a figure or table reads compact recorded evidence. A full rerun
 starts the recorded methods with their pinned software, data and hardware.
