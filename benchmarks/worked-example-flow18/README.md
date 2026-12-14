@@ -1,12 +1,13 @@
 # Section 4 worked example with flow18
 
-This example downloads the processed flow18 marker table used by
-[Belkina et al.](https://doi.org/10.1038/s41467-019-13055-y) from their
-[opt-SNE dataset release](https://doi.org/10.6084/m9.figshare.9927986.v1).
-It fits t-SNE and fuzzy UMAP on 8,000 evenly spaced rows chosen from the
-1,000,021 published events. It uses all 11 transformed marker columns
-with single-precision storage. The figures color each point by its
-transformed CD4 intensity on the same scale in both panels.
+This example downloads the annotated flow18 file used by
+[Belkina et al.](https://doi.org/10.1038/s41467-019-13055-y) and the class
+dictionary from the [version 2 opt-SNE dataset release](https://doi.org/10.6084/m9.figshare.9927986.v2).
+It fits t-SNE and fuzzy UMAP on 8,000 evenly spaced rows from the
+1,000,021 published events. Both methods use the 11 transformed marker
+columns of the opt-SNE marker table in single precision. Both plots use the
+source authors' 16 named expert-gated classes. The labels are used only
+for display.
 
 ## Run the example
 
@@ -26,9 +27,17 @@ Run from the repository root with a new output directory.
 Rscript --vanilla benchmarks/worked-example-flow18/code.R /path/to/flow18-output
 ```
 
-The optional second path is a download cache. Without it, the CSV is
-downloaded to R's temporary directory. Allow about 100 MB for the input.
+The optional second path is a download cache. Without it, the files are
+downloaded to R's temporary directory. Allow about 105 MB for the inputs.
 The example uses one CPU worker and needs no account or token.
+
+[`read-flow18.R`](read-flow18.R) checks the source files and reads the
+marker values and class IDs from the same FCS records.
+
+| Source file | Size, bytes | Source MD5 |
+|---|---:|---|
+| [Annotated flow18 FCS](https://ndownloader.figshare.com/files/17865887) | 104,005,051 | `ce53f2d3759ced37595b21c9130396a5` |
+| [Class dictionary](https://ndownloader.figshare.com/files/22522529) | 336 | `4e4ae60b6bd89eb68c6eaef666c09c0e` |
 
 [`download-data.R`](download-data.R) exposes
 `download_optsne_data(dataset, directory)`. It accepts `"flow18"` and
@@ -49,12 +58,13 @@ repair. The t-SNE fit runs 750 iterations in two phases and fuzzy UMAP runs
 both coordinate matrices and writes the following files.
 
 - `flow18-embeddings.pdf` and `flow18-embeddings.png` show all 8,000
-  fitted events.
+  fitted events with the same class legend.
+- `class-key.csv` gives class IDs, names, counts, and plot colors.
 - `fit-summary.csv` and `example-output.txt` give dimensions, the actual
   backend and two neighborhood measures. Trustworthiness and preservation
   use exact ranks on the same 1,000-row evaluation panel, with seed 42 and
   *k* = 30. See the [reference run](reference/fit-summary.csv).
-- `session-info.txt` records the dataset checksum, resolved fit settings
+- `session-info.txt` records the input checksums, resolved fit settings
   and R session information. See the [reference run](reference/run.md) for
   the package schedule and workers used in the manuscript.
 

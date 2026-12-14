@@ -1,11 +1,8 @@
 source("benchmarks/worked-example-flow18/download-data.R")
-csv <- download_optsne_data("flow18", cache_dir)
-flow <- read.csv(csv, check.names = FALSE)
-stopifnot(identical(dim(flow), c(1000021L, 11L)))
-rows <- as.integer(seq.int(1L, nrow(flow), length.out = 8000L))
-x <- float::fl(as.matrix(flow[rows, ]))
-marker <- flow[rows, "Parameter_9__Alexa-700-CD4"]
-rm(flow)
+source("benchmarks/worked-example-flow18/read-flow18.R")
+flow <- read_flow18_example(cache_dir)
+x <- float::fl(flow$features)
+stopifnot(identical(dim(x), c(8000L, 11L)))
 
 set.seed(42L)
 nn <- fastEmbedR::precompute_knn(x, k = 30L, metric = "euclidean",

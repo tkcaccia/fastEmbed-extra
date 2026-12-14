@@ -47,39 +47,48 @@ example_output <- c(
 writeLines(example_output, file.path(out, "example-output.txt"))
 writeLines(example_output)
 
+# Match each plotted row to its original gate after the fits are complete.
+class_key <- flow$classes
+class_key$n <- tabulate(flow$label_id, nrow(class_key))
+class_key$color <- c("#69666D", "#DC267F", "#AA0DFE", "#3283FE",
+    "#FEAF16", "#B00068", "#067D76", "#416928", "#8FA300", "#F6222E",
+    "#276174", "#CE71A2", "#85660D", "#C4451C", "#1C8356", "#3C2C6A")
+utils::write.csv(class_key, file.path(out, "class-key.csv"), row.names = FALSE)
+
 draw_layouts <- function() {
-    palette <- grDevices::hcl.colors(96L, "Viridis")
-    bounds <- range(marker)
-    point_col <- palette[cut(marker, breaks = seq(bounds[1], bounds[2],
-        length.out = length(palette) + 1L), include.lowest = TRUE)]
-    graphics::layout(matrix(1:3, nrow = 1L), widths = c(1, 1, 0.32))
-    graphics::par(mar = c(2.8, 2.9, 2, 0.7), cex.main = 0.95, mgp = c(1.65, 0.5, 0))
+    # Draw the most common classes first so rare classes stay visible.
+    points <- order(-class_key$n[flow$label_id])
+    point_col <- class_key$color[flow$label_id[points]]
+    panels <- matrix(c(1L, 2L, 3L, 3L), nrow = 2L, byrow = TRUE)
+    graphics::layout(panels, heights = c(3.15, 1.4))
+    graphics::par(mar = c(2.7, 2.9, 1.9, 0.5), cex.main = 0.95,
+        mgp = c(1.6, 0.5, 0))
     for (name in names(layouts)) {
-        coords <- layouts[[name]]
+        coords <- layouts[[name]][points, , drop = FALSE]
         graphics::plot(coords[, 1L], coords[, 2L], asp = 1,
             xlab = "Coordinate 1", ylab = "Coordinate 2",
-            main = name, pch = 16, cex = 0.30, col = point_col)
+            main = name, pch = 16, cex = 0.36, col = point_col)
     }
-    graphics::par(mar = c(2.8, 0.3, 2, 3.5))
+    graphics::par(mar = rep(0, 4))
     graphics::plot.new()
-    graphics::plot.window(xlim = c(0, 1), ylim = bounds, yaxs = "i")
-    y <- seq(bounds[1], bounds[2], length.out = length(palette) + 1L)
-    graphics::rect(0.15, head(y, -1L), 0.85, tail(y, -1L), col = palette,
-        border = NA)
-    graphics::axis(4, pos = 0.85, las = 1, cex.axis = 0.8)
-    graphics::mtext("CD4 intensity", side = 4, line = 2.4, cex = 0.8)
+    graphics::legend("center", legend = class_key$label,
+        col = class_key$color, pch = 16, pt.cex = 1.15,
+        title = "Expert-gated class", ncol = 2L, bty = "n",
+        cex = 0.76, y.intersp = 0.94)
 }
-grDevices::pdf(file.path(out, "flow18-embeddings.pdf"), width = 6.6, height = 3.3,
-    useDingbats = FALSE, title = "flow18 t-SNE and fuzzy UMAP")
+grDevices::pdf(file.path(out, "flow18-embeddings.pdf"), width = 6.6, height = 4.55,
+    useDingbats = FALSE, title = "flow18 t-SNE and fuzzy UMAP by expert-gated class")
 draw_layouts()
 invisible(grDevices::dev.off())
 grDevices::png(file.path(out, "flow18-embeddings.png"),
-    width = 1584, height = 792, res = 240)
+    width = 1584, height = 1092, res = 240)
 draw_layouts()
 invisible(grDevices::dev.off())
 
 writeLines(c(
-    sprintf("Input CSV MD5 %s", unname(tools::md5sum(csv))),
+    "Input release: https://doi.org/10.6084/m9.figshare.9927986.v2",
+    "Annotated FCS MD5: ce53f2d3759ced37595b21c9130396a5",
+    "Class dictionary MD5: 4e4ae60b6bd89eb68c6eaef666c09c0e",
     "Selection: as.integer(seq.int(1L, 1000021L, length.out = 8000L))",
     capture.output(str(fit_config)), "",
     capture.output(sessionInfo())), file.path(out, "session-info.txt"))
