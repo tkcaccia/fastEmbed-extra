@@ -1,10 +1,12 @@
-# Figure 4, resident Deep1B 50M scaling
+# Figure 6, resident Deep1B 50M scaling
 
-The current manuscript uses this study for **Figure 6**. The publication map identifies the eligible timing and memory results. [Publication benchmark map](../../../manuscript/jss/replication/benchmark-map.md)
+The publication map identifies the eligible timing and memory results.
+Historical filenames retain the original figure number.
+[Publication benchmark map](../../../manuscript/jss/replication/benchmark-map.md)
 
 The [timing and scaling analysis](ANALYSIS.md) explains the measured clocks, the memory trade-offs and the RAPIDS comparison.
 
-The new campaign compares the current GitHub `main` package revisions with
+The recorded campaign compares the source-locked package revisions with
 RAPIDS cuVS and cuML 26.12.00. The locked revisions, runner archives and
 per-allocation launch receipts identify each attempted cell. The input is
 the first 50,000,000 rows of the fixed stride-ten Deep1B selection with 96

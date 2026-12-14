@@ -1,4 +1,4 @@
-# Verify, inspect, or rerun the RTX Figure 4 campaign
+# Verify, inspect, or rerun the RTX Figure 6 campaign
 
 The launch archives retain each historical job's exact source. [The source map](runner-source/ARCHIVE-MAP.tsv) maps each archive member to its readable copy. The [R worker](runner-source/resident-native-v3/native/fit.R), [RAPIDS worker](runner-source/shared/nvidia/worker.py), [controller](runner-source/resident-native-v3/pair.py), [launcher](runner-source/shared/launch.sh), [quality audit](runner-source/shared/score.py), [input receipt](runner-source/shared/input-receipt.json), and [source lock](source-lock.tsv) can be inspected individually.
 
@@ -19,7 +19,7 @@ The report reads [the frozen receipt snapshot](verified-receipts/collection.json
 
 ## Numerical workers and reviewed launches
 
-| Figure 4 result | Sealed worker archive | Reviewed launch specs |
+| Figure 6 result | Sealed worker archive | Reviewed launch specs |
 | --- | --- | --- |
 | fastEmbedR/faissR at two, four, and eight GPUs | `resident-native-v3.tar` | [Two GPUs](jobs-a08b2065398a/native-rtx-pro-6000-g2.json), [four GPUs](jobs-a08b2065398a/native-rtx-pro-6000-g4.json), [eight GPUs](jobs-a08b2065398a/native-rtx-pro-6000-g8.json) |
 | One-GPU fastEmbedR/faissR KNN and UMAP | `resident-native-v4.tar` | [One-GPU retry](jobs-d4bab36facd4/native-rtx-pro-6000-g1.json) |
