@@ -53,6 +53,24 @@ The table records the original deployment checksum, before that append.
 The dataset files and runtime image reside on Ada. Every scientific fit,
 large input or image hash, and terminal report uses a Slurm allocation.
 
+Set `TZ=UTC` when invoking the sealed Ada launcher. The overlay stamp in
+the recorded binding includes the time zone. On an Ada login node in SAST,
+the same file's timestamps otherwise render differently and the
+continuation refuses the binding. To continue the existing A4 cohort
+with a window of at most six groups, use the deployed paths:
+
+```sh
+root=/scratch/firenze/NN/benchmarks/ada-table-s2-dca5f58-aac6cbe-20261214
+runtime=/scratch/firenze/NN/benchmarks/ada-cpu-dca5f58-aac6cbe-20261214/runtime-results/build-1758656
+inputs=/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2/comparator-inputs
+TZ=UTC python3 "$root/runtime/submit-benchmark.py" --continue \
+  "$root" "$runtime" "$inputs" --window 6
+```
+
+The launcher checks free queue slots under the existing reserve and adds
+the dependency on the last submitted array. Job 1758830 admitted groups
+65–70 under this invocation.
+
 ## Manuscript outputs
 
 Use the [common comparator renderer](../../../../manuscript/jss/replication/prepare-ada-table-s2.py)
