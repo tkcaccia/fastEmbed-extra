@@ -32,7 +32,7 @@ directory.
 | FashionMNIST | No | Download from the Zalando Research release; retain source checksums. |
 | MNIST | No | Download the official IDX files or an equivalent documented public mirror; benchmark flattened 28 by 28 images. |
 | MetRef | No | Load from the KODAMA R package and apply the documented zero-column removal, normalization, scaling, and donor-label procedure. |
-| flow18 and mass41 | No | Obtain from the source accompanying the opt-SNE study/release and retain its labels and preprocessing metadata. |
+| flow18 and mass41 | No | Use the [opt-SNE marker table download helper](benchmarks/worked-example-flow18/README.md). Obtain labels and preprocessing metadata from the dataset release when needed for a benchmark. |
 | FlowRepository FR-FCM-ZYRM | No | Obtain from FlowRepository accession FR-FCM-ZYRM under its access terms; record channel selection and transformation. |
 | Tabula Muris | No | The bundled benchmark object uses the legacy Seurat droplet/FACS Figshare release (DOI 10.6084/m9.figshare.5821263.v1): 100,102 retained cells, PCA50, and 32 tissue labels. The 70,118-cell Bioconductor `TabulaMurisData` droplet resource is a different preparation. Record QC, normalization, feature selection, PCA, and labels. |
 | Macosko2015 retina | No | Obtain from the Macosko et al. retinal single-cell release/GEO source; record filtering, normalization, feature selection, and labels. |

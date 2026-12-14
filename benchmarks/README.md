@@ -2,8 +2,7 @@
 
 ## Manuscript results
 
-The numbered displays are linked in the
-[benchmark index](publication-benchmarks.csv) links each display to its
+The [benchmark index](publication-benchmarks.csv) links each numbered display to its
 runbook, executable recipe and compact evidence. Run
 `python3 -B benchmarks/check-publication-benchmarks.py --links` from the
 repository root to check the links and print the individual entries.
@@ -22,6 +21,9 @@ repository root to check the links and print the individual entries.
 | Supplementary Table S6 and Figure S1 | [USPS fuzzy and binary UMAP](../provenance/runs/20261127-usps-umap-graphs-a1/manifest.md) |
 | Supplementary Tables S7 and S8 | [Ada resident t-SNE and UMAP core-count scaling](linux/ada-embedding-core-scaling-20261214/README.md) |
 | Supplementary Table S9 | [COIL-20 matched-input PCA and clustering](../manuscript/jss/replication/supplement-provenance.md) |
+
+The [Section 4 worked example](worked-example-flow18/README.md) downloads
+flow18 and generates the printed output and paired embedding panels.
 
 Replaying a figure or table reads compact recorded evidence. A full rerun
 starts the recorded methods with their pinned software, data and hardware.

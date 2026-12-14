@@ -11,6 +11,8 @@ clickable paths to all 20 items.
 
 ## Reproduce results
 
+- [Run the Section 4 flow18 example](benchmarks/worked-example-flow18/README.md)
+  to download public input and reproduce the t-SNE and UMAP layouts.
 - [Replay the retained figures and tables](manuscript/jss/replication/replay-map.md)
   with compact inputs. The replay guide specifies the required software
   and the original timing scope.

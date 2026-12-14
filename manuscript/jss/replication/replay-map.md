@@ -89,9 +89,9 @@ two outputs. The comparator's fitted-KL exclusion remains in the ledger.
   [Ada receipt replay](evidence/ada-scaling-s7/README.md).
   Run `bash replication/evidence/ada-scaling-s7/replay.sh`
   with the bundled source page to verify those measurements.
-- The Tabula Muris worked example uses the separate public-call measurements
-  in the Table S2 ledger. The [Tabula Muris workflow](tabula-workflow.R) fits
-  new layouts through the public package API.
+- The [flow18 example](../../../benchmarks/worked-example-flow18/README.md)
+  downloads a verified public CSV and regenerates the output and unnumbered
+  plot in Section 4.
 - The historical synthetic layout-merging figure is a numerical example in the
   supplement.
   Its source is `companion/provenance/runs/20261125-jss-layout-merge-synthetic-a1/manifest.md`
