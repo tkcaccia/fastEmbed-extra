@@ -74,6 +74,11 @@ bash submit-ada-sweep.sh --continue "$controls" "$runtime" "$run"
 
 ## Summarizing verified results
 
+Use the [terminal publication renderer](publication/README.md) to regenerate
+the two manuscript tables from a complete audited sweep. The renderer
+checks all 648 scheduler tasks and generates the tables, dispositions, and
+worker audit in a new directory.
+
 Run `python3 ada_accounting.py "$run"` on the login node. It queries only
 the tracked array IDs and refreshes compact `<run>/<dataset>/slurm-raw.tsv`
 snapshots without reading input or fit payloads. The summary uses the

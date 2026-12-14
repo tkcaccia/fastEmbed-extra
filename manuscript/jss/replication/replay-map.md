@@ -83,6 +83,11 @@ into an owned replay directory. Use
 Provide the extracted receipt root to the reader and use new paths for the
 two outputs. The comparator's fitted-KL exclusion remains in the ledger.
 
+The [Ada CPU scaling renderer](../../../benchmarks/linux/ada-embedding-core-scaling-20261214/publication/README.md)
+builds the replacement tables for `tab:scale-tsne` and `tab:scale-umap`
+once all 648 tasks in the new sweep have terminal evidence. The bundled
+Ada receipt replay below reproduces the tables carried in this edition.
+
 ## Evidence outside the numbered displays
 
 - Section 6.4 quotes the resident CPU timings and RSS from the
