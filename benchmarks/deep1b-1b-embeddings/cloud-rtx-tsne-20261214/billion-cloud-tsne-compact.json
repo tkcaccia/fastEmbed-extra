@@ -1,0 +1,79 @@
+{
+  "schema": "fastembedr-jss-deep1b-1b-cloud-tsne-evidence-v1",
+  "job_id": "6b1fbd4f83f78225c4a5b975",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "source": {
+    "faissR": "2952e37af1003c66161347ef44d47ca186b30502",
+    "fastEmbedR": "4aaf17a2ffbc15caabd75970b015872bb337fc48",
+    "gpuinfo": "a1122acf1cdf59c2fb2e19283353f3231d85bde3"
+  },
+  "input": {
+    "graph": "pre-edited rank-30 IDs, raw uint32",
+    "graph_bytes": 120000000000,
+    "graph_sha256": "abf1f4a12b8571655390b2aa46d5cb11102f44149f7be9389de348ee01d7f9bb",
+    "initialization": "saved normalized float32 PCA scores",
+    "initialization_sha256": "cac338b44da189aedc57514b2bf8cc8f0cd14e8b408c6dd7a2caaee5600ad6b0",
+    "staging_elapsed_seconds": 941.1924477659632
+  },
+  "fit": {
+    "backend": "native_cuda_fft_compact_knn_ids",
+    "graph_access": "mmap",
+    "rank": 30,
+    "early_exaggeration_iterations": 250,
+    "ordinary_iterations": 500,
+    "resumed_iteration": 0,
+    "native_elapsed_seconds": 7699.36144454,
+    "monitored_elapsed_seconds": 7712.501816763077,
+    "attraction_timing_scope": "kernel_wait",
+    "timed_stages_seconds": {
+      "attraction_sync": 7585.42368023701,
+      "graph_visit": 0,
+      "output_write": 5.935871927,
+      "repulsion_enqueue": 0.09105308,
+      "update_sync": 39.358141114
+    },
+    "peak_host_rss_bytes": 120440971264,
+    "sampled_peak_device_bytes": 81557192704,
+    "sampled_peak_local_work_bytes": 144589459456,
+    "physical_reads_bytes": 128000000000,
+    "physical_writes_bytes": 7970603008,
+    "cached_graph_rows": 404537086
+  },
+  "scratch_read_probe_gib_s": [
+    9.380244969996822,
+    8.9936675293865,
+    8.671799742684371
+  ],
+  "output": {
+    "finite_rows": 1000000000,
+    "dimensions": 2,
+    "bytes": 8000000000,
+    "sha256": "ca2a4b73988b11cff66c24c3e6ede3db76b51eada00058dfde9f5ae014d60d49",
+    "minimum": [
+      -144.7850341796875,
+      -147.45782470703125
+    ],
+    "maximum": [
+      115.5230712890625,
+      138.04437255859375
+    ]
+  },
+  "receipt_sha256": {
+    "worker": "39bd57079efd21ed48118b6f3b691adfcbe0c3406008fa188fa44e59258e76b8",
+    "verified_retrieval": "a8d903b9ab18864767d115f850b92b6469acf1846fb7c41cb9554bb7602244da",
+    "full_coordinate_audit": "12092cecc752e1320b4861ef95f53d42afcf674ac2c524234cf674b7fa3b33ce",
+    "fixed_panel_quality": "6f52943c15e51d790c86dbb4038af155a4b9827bb0ff8e45ef48d1f077a73bd2"
+  },
+  "fixed_panel_quality": {
+    "sampled_rows": 2048,
+    "k": 30,
+    "metric_scope": "exact Euclidean ranks within the same fixed rows",
+    "selection_seed": "fastEmbedR/Deep1B/final-quality-panel/v1/418/",
+    "panel_sha256": "b840c8f8f79f260c17edc8c42894bff66b7da0bc19a73adc58ac009cf4a7aeba",
+    "feature_sha256": "851e2b4f65df1d3a76e6a57b6db4e2c425171d1f4a474342064912fc891411f6",
+    "frozen_scorer_sha256": "90ad2d0e624e3914bea3424da82af661ad3f8d9938dbb677eae2d30349fcd057",
+    "coordinate_sample_sha256": "b930ec66f227575bbb9b4abb14164925791619a52c9da41ed4aee9c803775ce7",
+    "trustworthiness_at_30": 0.8591253690048897,
+    "preservation_at_30": 0.2654296875
+  }
+}

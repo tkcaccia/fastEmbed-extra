@@ -15,9 +15,10 @@ Both processed 1,000,000,000 Deep1B base vectors with 96 input features on
 40 CPU cores using resident rank-30 neighbours. [Fit receipts](fit-receipts.json)
 bind the graph, runtime, complete coordinates, and common 2,048-row
 evaluation panel. The source locks include full package revisions. The
-[original-graph measurements](../original-graph-baselines/README.md)
-support article Table 1 and use different fit configurations. Supplementary
-Table S22 also describes the repaired runs.
+[original-graph measurements](../original-graph-baselines/README.md) and
+the new [file-backed CUDA t-SNE fit](../cloud-rtx-tsne-20261214/README.md)
+are indexed under article Table 2. Each fit used its recorded graph,
+software and hardware configuration.
 
 ## Replay the published panels
 
