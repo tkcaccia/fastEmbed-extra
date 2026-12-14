@@ -1,0 +1,490 @@
+--- /dev/null
++++ b/README-release.md
+@@ -0,0 +1,58 @@
++# Ada Table S2 full resident CPU rerun
++
++This release replays the published A3 benchmark controls with the new Ada CPU
++overlay from build 1758656. All 462 planned fits and 154 task groups use the
++same datasets, methods, parameter settings, timing boundary, four bound
++cores, 7,200-second fit limit, replication policy, independent Retina
++recall audit, and timing comparison rules. The A2 input verification job 1758197 remains
++the source of the data seals. The runtime package paths and library
++isolation keep the R package overlay separate from the base-image Python
++comparators. The full run uses resident fits on Ada CPU allocations.
++
++The published A3 replay matched its seal before binding this release.
++Only the fresh cohort path, exact runtime path, verified build/input job
++IDs, new package lock, and bounded scheduling differ from A3. The terminal
++report reads the job index from each submitted array. The data stay in their
++verified A2 location.
++
++## Stage and submit on Ada
++
++Copy only the contents of this sealed directory to a **new** campaign at the
++path below. Verify the small transfer seal from the login node. Do not
++reuse the prior A2 or A3 campaign paths. Wait for the verified build and input
++receipts to match the expected job IDs and exact package lock. The submit
++helper checks them again and uses Slurm for every timed fit and audit.
++
++```bash
++root=/scratch/firenze/NN/benchmarks/ada-table-s2-dca5f58-aac6cbe-20261214
++runtime=/scratch/firenze/NN/benchmarks/ada-cpu-dca5f58-aac6cbe-20261214/runtime-results/build-1758656
++a2=/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2
++inputs="$a2/comparator-inputs"
++
++(cd "$root" && sha256sum --check --strict TRANSFER.sha256)
++grep -Fxq $'1758656\tverified\t0' "$runtime/terminal.tsv"
++grep -Fxq $'1758197\tverified\t0' "$a2/input-verification/terminal.tsv"
++cmp "$root/benchmark/source-lock.tsv" "$runtime/source-lock.tsv"
++
++bash "$root/runtime/submit-benchmark.sh" --submit "$root" "$runtime" "$inputs"
++```
++
++The first invocation needs nine slots after preserving 12 slots for other
++Ada work. It submits the original eight qualification groups and their
++receipt gate. Once the gate passes, run the continuation command when Ada
++has room. Each call admits at most 16 remaining groups. Windows are chained
++so together they run at most eight fits concurrently.
++
++```bash
++bash "$root/runtime/submit-benchmark.sh" --continue "$root" "$runtime" "$inputs"
++```
++
++Continue through the remaining 146 groups and the final report submission.
++An exit code of 75 indicates queue pressure, an unfinished gate or previous
++array accounting, or a concurrent call. If a pending submission receipt
++remains, check the exact recorded command and Slurm before reconciling the
++receipt. This prevents duplicate jobs when submission outcomes are unclear.
++The campaign ledger keeps the original columns and records one row per
++window. The final report records coverage and paired slowdown results.
++Use passing measurements in the figures and tables after reconciling the
++complete cohort against its sealed plan.
+--- /dev/null
++++ b/TRANSFER.sha256
+@@ -0,0 +1,36 @@
++2c5c23e70cf66d5857a58c9651236cdbf34726a9a76f8604410a3fae3d536f94  ./README-release.md
++51ab0090221400c3c712e5d85e8039402c584b40a28b2831872f39170e032149  ./benchmark/check-ada-comparator-repetition.py
++5dde2eb8fc1b69b5559d3d51079d48df1df90057e76077bb5baa3053f0d69a5c  ./benchmark/check-result.py
++fc6f0a7049bb4d580db48cb51b3fac088d457de8281ae67502ddc4380457f2c6  ./benchmark/checksums.sha256
++8b2e81ad007834885b192f1eae90261fa93dad2e85f1e185518f74c659772151  ./benchmark/common/common.R
++75df246bcefd8ebd1a1584e6f4e624a941a6be28d2fffbc381dcca8991d4b229  ./benchmark/common/retina-independent-reference.rds
++6f1aa2c900e8bd3c0c08866580eace89647dd9969f8dd22b12e718c4755ff76c  ./benchmark/common/run-retina-hnsw-comparator.R
++98f8ef63ee9e71e2e216b8e00c7a30a4269ade4f9f80c658cdd27918312a9e6e  ./benchmark/common/run_measured.sh
++e8628456963590f59e8da0bace67f094306ccb40d48ed1c0479d217502122434  ./benchmark/common/run_python_comparator.py
++82edc9b12a3b6e32f703f3bea79ee85675e09eb052f615f4329f876c1433179b  ./benchmark/common/run_r_comparator.R
++e4f302b0b29e5aea0f96eca77bbdc42069452dd4000402254337635718260df8  ./benchmark/common/workflow_parameter_contract.csv
++a2b66cd7e8401896d03377e7ccfadf60e494b821c568c3a5f38df15b8b82cbd1  ./benchmark/group.sbatch
++ea6b40f1f8dd214f2804fdd1495aa75efdd3a0c1be7ff3c817ec2399a2277633  ./benchmark/groups.tsv
++9a8db890cefaa467129dc2e3125964903c230d2add4c660c1f448b4feab75264  ./benchmark/plan-ada-comparators.py
++24e3d495ee12954004bad36e69979b71a8261487a35b574eb614429c3b094c8c  ./benchmark/plan.tsv
++3c09166eaf9238596a32174687ac1a03f723838c299d16b77da29bb994630c5e  ./benchmark/report-ada-comparators.py
++82663f3c31541da0b33389d529090275434a7dc156e84e24e4b3d6882825d744  ./benchmark/run-pinned-r.sh
++8ac5b01eafc50d59380e26a209ed8ef5abaa4ed9e7da0928a59ec38f0203fa24  ./benchmark/runtime-env.sh
++1696a700aee7607c4eb2b9dfac908785ac24f13a50794e740f6d0c4432690ddd  ./benchmark/source-lock.tsv
++3d7adce7087993cd3c3ddd3cc4b47d303c2737160b3c94016c2bc7aff3cfb03f  ./benchmark/step.sh
++b4b2ab363c99991ab360b76aa25659f98a3582216ae9b489fc149ef0b00841b6  ./benchmark/time-ada-comparator-fit.py
++b538804931d33c00ae460a3d8e85b185162ed0f769ae6eec52ed3756e50503ed  ./benchmark/validate-comparator-layout.py
++1aa2d96796426dd85a1efe610fffe5d921b3f1579e053f7eec9208aa285dd874  ./input-recipe/baseline-cases.csv
++0afe344372269bc2c54f2f5157058d11a53586a0803fb6a0b0a9e35755e57a1f  ./input-recipe/controls.sha256
++5bf71bbb2110eb2b68f90d6ecfae0268ce8e30128639f8f02ab617367ea1cedb  ./input-recipe/original-inputs.csv
++dbed811872604da088008e862c05fe0ded847c49309835e8352ae01912621ed9  ./input-recipe/verify-inputs.py
++7e2fe3d8a967fdb7c08df7b3a6236332be027f63e17d050e4ea567f1075308d9  ./input-recipe/verify-inputs.sbatch
++952a252482ab5c86967e32ac0bfa6e15d5ce060387f6656ac5f9632d7f565a3d  ./qualification-recipe/qualify.sbatch
++8a81f7e940fc7fcd5e50a4655eae909d5756d8de647ddc350765b7ce3521f26c  ./report-recipe/collect-s2.py
++d1a9996948e70ca358fb653df679ce974eeca0ec38060e71e0f2b9e7a67bd149  ./report-recipe/compare-s2-timings.py
++dbdfd1ce3eb275980d323897c1dbc2f0b0fe4a10bcf578d93da00749eccc8460  ./report-recipe/controls.sha256
++47c4c7f49445320d190294e38691d1c1026e22180dc82c00d7f74da23180618c  ./report-recipe/prepare-comparison-baseline.py
++1d8d98280afe7a52d5bc1ffeaa6f87a50e3eec9459bce3b25a4524c38decd2ce  ./report-recipe/report.sbatch
++32124581f6812d4de9c265bc28febcca69adeb982eb498fc3bd51f630de16fed  ./report-recipe/s2_submission.py
++d8e05811c0eefb2b89f24933e321ec1f99685d381dcdf3d7d9905254aed3ad81  ./runtime/submit-benchmark.py
++5c55316c98fab6f4a8aee8506d585cd8631785220664c86c8daf2294420f0ddd  ./runtime/submit-benchmark.sh
+--- a/benchmark/checksums.sha256
++++ b/benchmark/checksums.sha256
+@@ -10 +10 @@
+-4352c6bde8eba48a551ed1adfef9a3edfdc521a52d67d1d66519c9e326d5db50  group.sbatch
++a2b66cd7e8401896d03377e7ccfadf60e494b821c568c3a5f38df15b8b82cbd1  group.sbatch
+@@ -17 +17 @@
+-7b206e918f68ad4effc4ee97acb419e15053ca6aad10af9c9663f8097c25033e  source-lock.tsv
++1696a700aee7607c4eb2b9dfac908785ac24f13a50794e740f6d0c4432690ddd  source-lock.tsv
+--- a/benchmark/group.sbatch
++++ b/benchmark/group.sbatch
+@@ -22,2 +22,2 @@
+-[[ "$root" == /scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a3 &&
+-   "$runtime" == "/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2/runtime-results/build-1758195" &&
++[[ "$root" == /scratch/firenze/NN/benchmarks/ada-table-s2-dca5f58-aac6cbe-20261214 &&
++   "$runtime" == "/scratch/firenze/NN/benchmarks/ada-cpu-dca5f58-aac6cbe-20261214/runtime-results/build-1758656" &&
+@@ -67 +67 @@
+-grep -Eq $'^[0-9]+\tverified\t0$' "$runtime/terminal.tsv"
++grep -Fxq $'1758656\tverified\t0' "$runtime/terminal.tsv"
+@@ -88 +88 @@
+-grep -Eq $'^[0-9]+\tverified\t0$' "$verification/terminal.tsv"
++grep -Fxq $'1758197\tverified\t0' "$verification/terminal.tsv"
+--- a/benchmark/source-lock.tsv
++++ b/benchmark/source-lock.tsv
+@@ -2,2 +2,2 @@
+-faissR	2952e37af1003c66161347ef44d47ca186b30502
+-fastEmbedR	d6489386a9123960caca9f3171040eae0b594762
++faissR	aac6cbeabaae71bd76305e07188645826a3b184d
++fastEmbedR	dca5f58acdc5a764294486f4152c59d3024073c0
+--- a/report-recipe/collect-s2.py
++++ b/report-recipe/collect-s2.py
+@@ -9,0 +10,2 @@
++
++from s2_submission import ALL, ledger
+@@ -76,6 +78,4 @@
+-    rows = report.rows(root / "submission.tsv", "\t")
+-    phases = {row["phase"]: row["job_id"] for row in rows}
+-    return {
+-        group: f"{phases['qualification_cases' if index in {0, 2, 5, 6, 10, 142, 145, 146} else 'remaining_cases']}_{index}"
+-        for group, index in groups.items()
+-    }, phases["qualification_review"], phases["qualification_cases"]
++    assigned, pilot, gate, _ = ledger(root / "submission.tsv")
++    if assigned.keys() != ALL or not gate:
++        raise ValueError("The terminal report needs all 154 scheduled groups.")
++    return {group: f"{assigned[index]}_{index}" for group, index in groups.items()}, gate, pilot
+--- a/report-recipe/controls.sha256
++++ b/report-recipe/controls.sha256
+@@ -1 +1 @@
+-2e75efdcc0cb2c687f426df3bd6d5345b29906cfc2c47eafb5a4685b460f8144  collect-s2.py
++8a81f7e940fc7fcd5e50a4655eae909d5756d8de647ddc350765b7ce3521f26c  collect-s2.py
+@@ -4,0 +5 @@
++32124581f6812d4de9c265bc28febcca69adeb982eb498fc3bd51f630de16fed  s2_submission.py
+--- /dev/null
++++ b/report-recipe/s2_submission.py
+@@ -0,0 +1,64 @@
++"""Read the Table S2 submission ledger and validate array coverage."""
++
++import csv
++import re
++
++FIELDS = ("phase", "job_id", "indices", "dependency")
++PILOT = (0, 2, 5, 6, 10, 142, 145, 146)
++ALL = frozenset(range(154))
++
++
++def indices(spec):
++    text, mark, throttle = spec.partition("%")
++    if mark and not re.fullmatch(r"[1-9]\d*", throttle):
++        raise ValueError(f"Invalid array throttle {spec}")
++    output = []
++    for item in text.split(","):
++        if not re.fullmatch(r"\d+(?:-\d+)?", item):
++            raise ValueError(f"Invalid array indices {spec}")
++        first, _, last = item.partition("-")
++        start, stop = int(first), int(last or first)
++        if not 0 <= start <= stop < 154:
++            raise ValueError(f"Array indices outside the sealed plan {spec}")
++        output.extend(range(start, stop + 1))
++    if len(output) != len(set(output)):
++        raise ValueError(f"Repeated indices within array {spec}")
++    return tuple(output)
++
++
++def ledger(path):
++    with path.open(newline="") as stream:
++        reader = csv.reader(stream, delimiter="\t")
++        if tuple(next(reader, ())) != FIELDS:
++            raise ValueError("Unexpected Table S2 submission ledger header")
++        rows = list(reader)
++    ids = set()
++    assigned = {}
++    pilot = gate = ""
++    tails = []
++    for row in rows:
++        if len(row) != len(FIELDS):
++            raise ValueError("Incomplete Table S2 submission ledger row")
++        phase, job, spec, dependency = row
++        if not re.fullmatch(r"[1-9]\d*", job) or job in ids:
++            raise ValueError("Invalid or repeated Table S2 job ID")
++        ids.add(job)
++        if phase == "qualification_review":
++            if not pilot or gate or spec != "-" or dependency not in {
++                f"afterok:{pilot}", f"verified terminal {pilot}"
++            }:
++                raise ValueError("Unexpected Table S2 qualification gate")
++            gate = job
++            continue
++        tasks = indices(spec)
++        if phase == "qualification_cases" and not pilot and not gate and tasks == PILOT:
++            pilot = job
++        elif phase == "remaining_cases" and gate and not set(tasks) & set(PILOT):
++            tails.append((job, tasks))
++        else:
++            raise ValueError("Unexpected Table S2 array phase or indices")
++        for task in tasks:
++            if task in assigned:
++                raise ValueError(f"Table S2 group {task} already has an array")
++            assigned[task] = job
++    return assigned, pilot, gate, tails
+--- /dev/null
++++ b/runtime/submit-benchmark.py
+@@ -0,0 +1,213 @@
++"""Admit the frozen Table S2 campaign to Ada in bounded queue windows."""
++
++import argparse
++import fcntl
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++
++CAMPAIGN = "/scratch/firenze/NN/benchmarks/ada-table-s2-dca5f58-aac6cbe-20261214"
++RUNTIME = ("/scratch/firenze/NN/benchmarks/ada-cpu-dca5f58-aac6cbe-20261214"
++           "/runtime-results/build-1758656")
++A2 = "/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2"
++ACCOUNT = "immunology"
++PARTITION = "ada"
++RESERVE = 12
++TERMINAL = set("BOOT_FAIL CANCELLED COMPLETED DEADLINE FAILED NODE_FAIL "
++               "OUT_OF_MEMORY PREEMPTED REVOKED TIMEOUT".split())
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "report-recipe"))
++from s2_submission import ALL, FIELDS, PILOT, ledger
++
++
++class Wait(RuntimeError):
++    pass
++
++
++def command(*args, cwd=None):
++    env = {k: v for k, v in os.environ.items() if not k.startswith("SBATCH_")}
++    return subprocess.run([str(a) for a in args], cwd=cwd, env=env, check=True,
++                          text=True, stdout=subprocess.PIPE).stdout.strip()
++
++
++def stamp(path):
++    return command("stat", "-Lc", "%d:%i:%s:%y:%z", path)
++
++
++def record(path, line, mode="a"):
++    with path.open(mode) as out:
++        out.write(line + "\n")
++        out.flush()
++        os.fsync(out.fileno())
++
++
++def verify(root, runtime, inputs):
++    paths = (str(root), str(runtime), str(inputs))
++    if paths != (CAMPAIGN, RUNTIME, f"{A2}/comparator-inputs"):
++        raise ValueError("Release deployment paths differ from the sealed binding.")
++    if (runtime / "terminal.tsv").read_text().strip() != "1758656\tverified\t0":
++        raise ValueError("CPU overlay build 1758656 must first pass verification.")
++    if (runtime / "faiss-library-verified.txt").read_text().strip() != "Bundled native Faiss checked.":
++        raise ValueError("Bundled Faiss evidence is missing.")
++    if re.search(r"libfaiss[_.-]|libmkl[^\s]*\.so", (runtime / "faissR.ldd").read_text()):
++        raise ValueError("FaissR is linked to unexpected external Faiss or MKL.")
++    if (Path(A2) / "input-verification/terminal.tsv").read_text().strip() != "1758197\tverified\t0":
++        raise ValueError("Original Table S2 input verification did not match job 1758197.")
++    bench = root / "benchmark"
++    command("cmp", bench / "source-lock.tsv", runtime / "source-lock.tsv")
++    command("sha256sum", "--check", "--strict", "--quiet", "checksums.sha256", cwd=bench)
++    command("sha256sum", "--check", "--strict", "--quiet", "controls.sha256",
++            cwd=root / "report-recipe")
++    overlay = runtime / "runtime-overlay.img"
++    hashes = [line.split()[0] for line in (runtime / "runtime.sha256").read_text().splitlines()
++              if len(line.split()) == 2 and line.split()[1] == "runtime-overlay.img"]
++    if len(hashes) != 1 or not re.fullmatch(r"[a-f0-9]{64}", hashes[0]):
++        raise ValueError("Invalid overlay digest in the verified runtime.")
++    if not overlay.is_file() or not overlay.stat().st_size or overlay.stat().st_mode & 0o777 != 0o444:
++        raise ValueError("Expected a read-only, nonempty CPU overlay.")
++    return f"{hashes[0]}\t{stamp(overlay)}", bench
++
++
++def capacity():
++    user = os.environ["USER"]
++    max_jobs = command("sacctmgr", "--noheader", "--parsable2", "show", "assoc",
++                       "where", f"user={user}", f"account={ACCOUNT}",
++                       f"partition={PARTITION}", "format=MaxSubmitJobs")
++    if not re.fullmatch(r"[1-9]\d*", max_jobs):
++        raise ValueError(f"Cannot verify Ada MaxSubmitJobs from {max_jobs!r}.")
++    pending = command("squeue", "--array", "--noheader", "--user", user,
++                      "--account", ACCOUNT, "--format=%i").splitlines()
++    used = len(pending)
++    return max(0, int(max_jobs) - used - RESERVE), {
++        item.strip().split("_", 1)[0] for item in pending
++    }
++
++
++def predecessor(job, tasks, active, *, success=False):
++    if job in active:
++        return f"{'afterok' if success else 'afterany'}:{job}"
++    state = {}
++    for row in command("sacct", "--allocations", "--noheader", "--parsable2",
++                       "--jobs", job, "--format=JobID,State").splitlines():
++        fields = row.split("|")
++        if len(fields) >= 2 and fields[0].startswith(job + "_"):
++            state[fields[0]] = fields[1].split(" ", 1)[0].rstrip("+")
++    allowed = {"COMPLETED"} if success else TERMINAL
++    if any(state.get(f"{job}_{task}") not in allowed for task in tasks):
++        raise Wait(f"Waiting for terminal accounting for prior Ada array {job}.")
++    return f"verified terminal {job}"
++
++
++def main(mode, root, runtime, inputs, window):
++    ledger_path = root / "submission.tsv"
++    pending = root / "submission.pending.json"
++    report = root / "report-submission.tsv"
++    with (root / "submission.lock").open("a") as mutex:
++        fcntl.flock(mutex, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        binding, bench = verify(root, runtime, inputs)
++        if pending.exists():
++            raise ValueError("A prior sbatch receipt is unresolved. Inspect submission.pending.json and Slurm.")
++        if (mode == "--submit") == ledger_path.exists():
++            raise ValueError("Use --submit for a new campaign and --continue for an existing one.")
++        if report.exists():
++            print(report.read_text(), end="")
++            return
++        available, active = capacity()
++
++        def submit(phase, spec, dependency, *argv):
++            flags = [f"--dependency={dependency}"] if dependency.startswith("after") else []
++            # Record intent before contacting Slurm. An ambiguous reply must never
++            # trigger a duplicate array on the next invocation.
++            record(pending, json.dumps({"phase": phase, "indices": spec,
++                    "dependency": dependency, "argv": list(map(str, argv))}), "x")
++            reply = command("sbatch", "--parsable", f"--account={ACCOUNT}",
++                            f"--partition={PARTITION}", *flags, *argv)
++            job = reply.split(";", 1)[0]
++            if not re.fullmatch(r"[1-9]\d*", job):
++                raise ValueError(f"Unrecognized Slurm job receipt {reply!r}.")
++            row = "\t".join((phase, job, spec, dependency))
++            if phase == "report":
++                record(report, "\t".join(FIELDS) + "\n" + row, "x")
++            else:
++                record(ledger_path, row)
++            pending.unlink()
++            print(row)
++            return job
++
++        binding_path = bench / "runtime-binding.tsv"
++        if not ledger_path.exists():
++            if available < len(PILOT) + 1:
++                raise Wait("Ada queue headroom is below the nine qualification slots.")
++            record(binding_path, binding, "x")
++            record(bench / "checksums.sha256",
++                   command("sha256sum", "runtime-binding.tsv", cwd=bench))
++            (bench / "cases").mkdir()
++            (bench / "group-results").mkdir()
++            record(ledger_path, "\t".join(FIELDS), "x")
++            spec = ",".join(map(str, PILOT)) + "%4"
++            pilot = submit("qualification_cases", spec, "verified runtime and inputs",
++                           f"--array={spec}", f"--output={bench}/slurm-%A_%a.log",
++                           bench / "group.sbatch", root, runtime, inputs)
++            submit("qualification_review", "-", f"afterok:{pilot}",
++                   "--kill-on-invalid-dep=yes", f"--output={root}/qualification-%j.log",
++                   root / "qualification-recipe/qualify.sbatch", root)
++            return
++
++        if binding_path.read_text().strip().split("\t", 1)[0] != binding.split("\t", 1)[0]:
++            raise ValueError("CPU overlay hash changed after qualification submission.")
++        current = binding.split("\t", 1)[1].split(":", 1)[1]
++        prior = binding_path.read_text().strip().split("\t", 1)[1].split(":", 1)[1]
++        if prior != current:
++            raise ValueError("CPU overlay identity changed after submission.")
++        assigned, pilot, gate, tails = ledger(ledger_path)
++        if not pilot:
++            raise ValueError("No qualification array in the ledger. Inspect deployment and Slurm.")
++        if not available:
++            raise Wait("No Ada submission headroom.")
++        if not gate:
++            dependency = predecessor(pilot, PILOT, active, success=True)
++            submit("qualification_review", "-", dependency,
++                   "--kill-on-invalid-dep=yes", f"--output={root}/qualification-%j.log",
++                   root / "qualification-recipe/qualify.sbatch", root)
++            return
++        qualified = root / "qualification/terminal.tsv"
++        if not qualified.exists():
++            raise Wait(f"Waiting for Ada qualification job {gate}.")
++        if qualified.read_text().strip() != f"{gate}\tverified\t0":
++            raise ValueError(f"Ada qualification job {gate} did not pass.")
++
++        remaining = sorted(ALL - assigned.keys())
++        dependency = predecessor(*tails[-1], active) if tails else "-"
++        if remaining:
++            chosen = remaining[:min(window, available)]
++            spec = ",".join(map(str, chosen)) + "%8"
++            submit("remaining_cases", spec, dependency, f"--array={spec}",
++                   f"--output={bench}/slurm-%A_%a.log", bench / "group.sbatch",
++                   root, runtime, inputs)
++        else:
++            submit("report", "-", dependency, f"--output={root}/report-%j.log",
++                   root / "report-recipe/report.sbatch", root)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    modes = parser.add_mutually_exclusive_group(required=True)
++    modes.add_argument("--submit", dest="mode", action="store_const", const="--submit")
++    modes.add_argument("--continue", dest="mode", action="store_const", const="--continue")
++    parser.add_argument("campaign", type=Path)
++    parser.add_argument("runtime", type=Path)
++    parser.add_argument("inputs", type=Path)
++    parser.add_argument("--window", type=int, choices=range(1, 17), default=16)
++    args = parser.parse_args()
++    try:
++        main(args.mode, *(p.resolve(strict=True) for p in
++             (args.campaign, args.runtime, args.inputs)), args.window)
++    except (Wait, BlockingIOError) as error:
++        print(error, file=sys.stderr)
++        sys.exit(75)
++    except (OSError, ValueError, subprocess.CalledProcessError) as error:
++        print(error, file=sys.stderr)
++        sys.exit(1)
+--- a/runtime/submit-benchmark.sh
++++ b/runtime/submit-benchmark.sh
+@@ -2 +1,0 @@
+-# Run after the bundled runtime and source inputs have passed Ada qualification.
+@@ -6,50 +5 @@
+-campaign=$(realpath -e -- "$1")
+-runtime=$(realpath -e -- "$2")
+-inputs=$(realpath -e -- "$3")
+-[[ "$campaign" == /scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a3 &&
+-   "$runtime" == "/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2/runtime-results/build-1758195" &&
+-   "$inputs" == "/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2/comparator-inputs" ]]
+-bench="$campaign/benchmark"
+-cd "$bench"
+-[[ ! -e "$campaign/submission.tsv" ]]
+-grep -Eq $'^[0-9]+\tverified\t0$' "$runtime/terminal.tsv"
+-grep -Fxq 'Bundled native Faiss checked.' "$runtime/faiss-library-verified.txt"
+-if grep -Eq 'libfaiss([_.-]|\.so)|libmkl[^[:space:]]*\.so' "$runtime/faissR.ldd"; then
+-    printf 'Unexpected external Faiss or MKL in the CPU benchmark runtime.\n' >&2
+-    exit 1
+-fi
+-grep -Eq $'^[0-9]+\tverified\t0$' "/scratch/firenze/NN/benchmarks/ada-table-s2-bundled-20261214-a2/input-verification/terminal.tsv"
+-cmp -- source-lock.tsv "$runtime/source-lock.tsv"
+-sha256sum --check --strict --quiet checksums.sha256
+-sha=$(awk '$2 == "runtime-overlay.img" {print $1}' "$runtime/runtime.sha256")
+-stamp=$(stat -Lc '%d:%i:%s:%y:%z' "$runtime/runtime-overlay.img")
+-[[ "$sha" =~ ^[0-9a-f]{64}$ ]]
+-printf '%s\t%s\n' "$sha" "$stamp" > runtime-binding.tsv
+-sha256sum runtime-binding.tsv >> checksums.sha256
+-mkdir cases group-results
+-
+-printf 'phase\tjob_id\tindices\tdependency\n' | tee "$campaign/submission.tsv"
+-pilot=$(sbatch --parsable --array=0,2,5,6,10,142,145,146%4 --output="$bench/slurm-%A_%a.log" \
+-    "$bench/group.sbatch" "$campaign" "$runtime" "$inputs")
+-[[ "$pilot" =~ ^[0-9]+$ ]]
+-printf 'qualification_cases\t%s\t0,2,5,6,10,142,145,146%%4\tverified runtime and inputs\n' "$pilot" \
+-    | tee -a "$campaign/submission.tsv"
+-
+-gate=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency="afterok:$pilot" \
+-    --output="$campaign/qualification-%j.log" "$campaign/qualification-recipe/qualify.sbatch" "$campaign")
+-[[ "$gate" =~ ^[0-9]+$ ]]
+-printf 'qualification_review\t%s\t-\tafterok:%s\n' "$gate" "$pilot" \
+-    | tee -a "$campaign/submission.tsv"
+-
+-full=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency="afterok:$gate" \
+-    --array=1,3-4,7-9,11-141,143-144,147-153%8 --output="$bench/slurm-%A_%a.log" \
+-    "$bench/group.sbatch" "$campaign" "$runtime" "$inputs")
+-[[ "$full" =~ ^[0-9]+$ ]]
+-printf 'remaining_cases\t%s\t1,3-4,7-9,11-141,143-144,147-153%%8\tafterok:%s\n' "$full" "$gate" \
+-    | tee -a "$campaign/submission.tsv"
+-
+-report=$(sbatch --parsable --dependency="afterany:$pilot:$gate:$full" \
+-    --output="$campaign/report-%j.log" "$campaign/report-recipe/report.sbatch" "$campaign")
+-[[ "$report" =~ ^[0-9]+$ ]]
+-printf 'report\t%s\t-\tafterany:%s:%s:%s\n' "$report" "$pilot" "$gate" "$full" \
+-    | tee "$campaign/report-submission.tsv"
++exec python3 -B "$(dirname -- "$0")/submit-benchmark.py" "$@"

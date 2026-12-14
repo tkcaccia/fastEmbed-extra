@@ -16,7 +16,7 @@ matches the index against the labels and numbers emitted by LaTeX.
 | Article Table 2 and Figure 1 | [Deep1B one-billion-row results and density plots](deep1b-1b-embeddings/repaired-ada-20261211/README.md) |
 | Article Figures 2 and 3 | [Linux and macOS Deep1B size scaling](workstation-deep1b-embedding-scaling-20261214/README.md) |
 | Article Table 3 and Supplementary Table S1 | [Software references and API contracts](api-and-software.md) |
-| Article Figures 4 and 5, Supplementary Figure S2 and Table S2 | [Ada CPU comparison including the Macosko retina recall audit](linux/ada-table-s2-same-fit-recall-20261214/README.md) |
+| Article Figures 4 and 5, Supplementary Figure S2 and Table S2 | [Ada CPU comparison including the Macosko retina recall audit](linux/ada-table-s2-same-fit-recall-20261214/README.md) · [Bounded A4 replay](linux/ada-table-s2-same-fit-recall-20261214/a4/README.md) |
 | Article Figure 6 | [Resident RTX PRO 6000 multi-GPU comparison](deep1b50m-cuda-scaling/resident-paired-20261211/RUN.md) |
 | Supplementary Table S3 | [L40S CUDA and cuML comparison](linux/hpc-l40s-table-s3-20261214/README.md) |
 | Supplementary Table S4 | [Comparator protocol](../manuscript/jss/replication/supplement-evidence/s4-comparator-contract.csv) |

@@ -94,6 +94,12 @@ receipts. This option produces local files for reproduction and review.
 The historical launch scripts contain their original scratch paths.
 Use the fresh-cohort recipe above to prepare a new benchmark output.
 
+## Reproduce the bounded A4 rerun
+
+The [A4 release recipe](a4/README.md) reproduces the exact current Ada CPU
+deployment from these A3 controls. It binds the new package overlay and
+admits the same complete benchmark in bounded Slurm windows.
+
 ## R library selection
 
 `prepare.py` stages the R library setup used in the qualified rerun. The
