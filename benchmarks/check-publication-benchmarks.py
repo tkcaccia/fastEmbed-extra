@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 import csv
 from pathlib import Path
+import re
 import sys
 from urllib.parse import quote
 
@@ -15,7 +16,15 @@ INDEX = ROOT / "manuscript/jss/replication/publication-index.csv"
 IDENTITY = ("document", "kind", "number", "label")
 LOCATORS = ("runbook", "runner", "evidence")
 DOCUMENTARY = {"input_provenance", "source_reference", "protocol_reference"}
-DISPLAY_COUNT = 20
+COMPILED_AUX = {
+    "article": "fastEmbedR_JSS.aux",
+    "supplement": "fastEmbedR_JSS_supplement.aux",
+}
+LABEL = re.compile(r"^\\newlabel\{((fig|tab):[^}]+)\}\{\{(S?\d+)\}\{")
+CONTENTS = re.compile(
+    r"^\\@writefile\{lo[ft]\}\{\\contentsline\s*\{(figure|table)\}"
+    r"\{\\numberline\s*\{(S?\d+)\}"
+)
 
 
 def read_rows(path, fields, *, exact=False):
@@ -56,16 +65,39 @@ def literal_path(locator):
     return locator
 
 
-def check():
+def compiled_displays(build_dir):
+    """Read numbered floats and their independent labels from the JSS build."""
+    displays = Counter()
+    for document, name in COMPILED_AUX.items():
+        captions, labels = Counter(), Counter()
+        with (build_dir / name).open(encoding="utf-8") as handle:
+            for line in handle:
+                if match := CONTENTS.match(line):
+                    captions[match.groups()] += 1
+                if match := LABEL.match(line):
+                    label, prefix, number = match.groups()
+                    kind = "figure" if prefix == "fig" else "table"
+                    labels[kind, number] += 1
+                    displays[document, kind, number, label] += 1
+        if not captions or labels != captions or any(count != 1 for count in captions.values()):
+            raise ValueError(f"{name}: numbered captions and unique fig:/tab: labels differ")
+    return displays
+
+
+def check(build_dir=None):
     publication = read_rows(INDEX, (*IDENTITY, "evidence_status"))
     mapping = read_rows(MAPPING, (*IDENTITY, *LOCATORS), exact=True)
     expected = Counter(map(display_key, publication))
     observed = Counter(map(display_key, mapping))
     errors = []
-    if len(publication) != DISPLAY_COUNT or len(expected) != DISPLAY_COUNT:
-        errors.append(f"publication index must identify {DISPLAY_COUNT} distinct displays")
-    if len(mapping) != DISPLAY_COUNT:
-        errors.append(f"benchmark map must contain {DISPLAY_COUNT} rows")
+    if not publication or any(count != 1 for count in expected.values()):
+        errors.append("publication index must identify distinct displays")
+    if build_dir is not None:
+        computed = compiled_displays(build_dir)
+        for key in computed.keys() - expected.keys():
+            errors.append(f"compiled display missing from index: {display_name(key)}")
+        for key in expected.keys() - computed.keys():
+            errors.append(f"indexed display missing from the compiled PDFs: {display_name(key)}")
     for key in expected.keys() - observed.keys():
         errors.append(f"missing display mapping: {display_name(key)}")
     for key in observed.keys() - expected.keys():
@@ -116,14 +148,18 @@ def show_links(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--links", action="store_true", help="Print repository-relative Markdown links.")
+    parser.add_argument("--build-dir", type=Path,
+                        help="Verify the index against both compiled JSS auxiliary files.")
     args = parser.parse_args()
     try:
-        rows = check()
+        rows = check(args.build_dir)
     except (OSError, ValueError) as error:
         print(f"Publication benchmark link check failed.\n{error}", file=sys.stderr)
         return 1
 
-    print(f"Verified local paths for all {len(rows)} publication displays. Consult case receipts for execution status.")
+    source = " in the compiled JSS files" if args.build_dir else ""
+    print(f"Verified local paths for {len(rows)} publication displays{source}. "
+          "Consult case receipts for execution status.")
     if args.links:
         print()
         show_links(rows)

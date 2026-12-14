@@ -6,6 +6,9 @@ The [benchmark index](publication-benchmarks.csv) links each numbered display to
 runbook, executable recipe and compact evidence. Run
 `python3 -B benchmarks/check-publication-benchmarks.py --links` from the
 repository root to check the links and print the individual entries.
+For a publication build, add `--build-dir` with the directory containing
+`fastEmbedR_JSS.aux` and `fastEmbedR_JSS_supplement.aux`. The check also
+matches the index against the labels and numbers emitted by LaTeX.
 
 | Display | Reproduction guide |
 | --- | --- |

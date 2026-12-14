@@ -10,7 +10,8 @@ import tempfile
 import unittest
 
 from figure_receipts import (aggregate, audited_resources, collect_campaign, effective_workers,
-                             expected_cap, matches_backend, uncollected, verify_limit)
+                             expected_cap, matches_backend, native_ram_refusal,
+                             uncollected, verify_limit, NATIVE_RAM_ERRORS)
 
 
 SMOKE_ROOT = os.environ.get("FER_FIG23_SMOKE_ROOT")
@@ -67,6 +68,42 @@ class AggregationTests(unittest.TestCase):
         self.assertNotIn("time_s", result)
         self.assertEqual(result["seed_status"], "pass/ram_cap/pending")
         self.assertEqual(result["pending_count"], 1)
+
+    def test_native_admission_retains_the_failed_worker(self):
+        rows = example()
+        row = rows[0]
+        row.update(method="tsne", backend="cpu", storage="resident",
+                   workers=8, memory_policy=None, input_payload_sha256="1" * 64,
+                   package_source={"fastEmbedR": "d6489386a9123960caca9f3171040eae0b594762"})
+        dataset = {"fit_controls": {"dimensions": 2}, "quality_rows": [1]}
+        plan = {name: row[name] for name in ("backend", "method", "seed", "rows",
+                                            "workers", "input_payload_sha256", "memory_policy")}
+        plan.update(route="resident", controls=dataset["fit_controls"], quality_rows=[1])
+        terminal = {"status": "worker_failed", "exit": 1, "worker_started": True,
+                    "cleanup_verified": True}
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp)
+            (case / "fit-plan.json").write_text(json.dumps(plan))
+            (case / "fit-terminal.json").write_text(json.dumps(terminal))
+            log = case / "fit.log"
+            log.write_text(NATIVE_RAM_ERRORS["tsne"] + "\nExecution halted\n")
+            proof = native_ram_refusal(case, terminal, dataset, row)
+            self.assertEqual(proof["status_group"], "native_ram_limit")
+            self.assertIsNone(native_ram_refusal(
+                case, terminal, dataset, row | {"storage": "file_backed"}))
+            self.assertIsNone(native_ram_refusal(case, terminal, dataset, row | {
+                "package_source": {"fastEmbedR": "2" * 40}}))
+            with self.assertRaisesRegex(ValueError, "completed worker"):
+                native_ram_refusal(case, terminal | {"cleanup_verified": False}, dataset, row)
+            log.write_text("Error: CUDA kernel launch failed\nExecution halted\n")
+            self.assertIsNone(native_ram_refusal(case, terminal, dataset, row))
+        for attempt in rows:
+            attempt.update(method=row["method"], backend=row["backend"], storage=row["storage"],
+                           status="worker_failed", status_group=proof["status_group"])
+        result, = aggregate(rows)
+        self.assertEqual(result["status"], "native_ram_limit")
+        self.assertEqual(result["seed_status"], "worker_failed/worker_failed/worker_failed")
+        self.assertNotIn("time_s", result)
 
     def test_unified_memory_limit_has_distinct_evidence(self):
         row = {"site": "mac", "backend": "metal", "memory_policy": {"ram": 28 * 2**30}}

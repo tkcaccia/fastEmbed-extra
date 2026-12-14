@@ -7,7 +7,7 @@ Start with the [benchmark guide](benchmarks/README.md) or the
 [figure and table index](benchmarks/publication-benchmarks.csv). Each entry
 points to its runbook, code, and recorded evidence. Run
 `python3 -B benchmarks/check-publication-benchmarks.py --links` for
-clickable paths to all 20 items.
+clickable paths to the indexed items.
 
 ## Reproduce results
 

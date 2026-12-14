@@ -12,7 +12,7 @@ BENCHMARK = Path("benchmarks/workstation-deep1b-embedding-scaling-20261214/repor
 EVIDENCE = "workstation-figures-2-3-final"
 PLOTS = ("deep1b-tsne-scale.pdf", "deep1b-umap-scale.pdf")
 MEASURED = {"measured", "single_long"}
-CENSORED = {"memory_limit", "ssd_limit", "resource_limit", "timeout"}
+CENSORED = {"memory_limit", "ssd_limit", "resource_limit", "native_ram_limit", "timeout"}
 
 
 def digest(path):

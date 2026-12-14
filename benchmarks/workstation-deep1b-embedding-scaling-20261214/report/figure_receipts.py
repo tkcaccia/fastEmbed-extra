@@ -23,6 +23,13 @@ METRICS = ("time_s", "host_gib", "cuda_gib", "mac_footprint_gib", "ssd_gib",
            "trustworthiness", "preserve_at_30")
 REQUIRED_PACKAGES = {"gpuinfo", "faissR", "fastEmbedR"}
 DATA_ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError)
+NATIVE_RAM_RELEASES = {"d6489386a9123960caca9f3171040eae0b594762"}
+NATIVE_RAM_ERRORS = {
+    "tsne": ("Error: Resident t-SNE affinities exceed the RAM budget; "
+             "use a bounded file-backed fit or increase memory_limit when RAM permits."),
+    "umap": ("Error: Resident UMAP graph construction exceeds the RAM budget; "
+             "increase options(memory_limit=...) only when RAM permits, or use a file-backed graph."),
+}
 STATUS_GROUP = {"pending": "pending", "not_started": "pending", "active": "pending",
                 "awaiting_terminal": "pending", "cleanup_pending": "pending",
                 "hardware_limited": "resource_limit", "ram_cap": "memory_limit",
@@ -232,8 +239,20 @@ def audited_resources(resources, row):
             "ssd_gib": gib(resources.get("timed_ssd_bytes")), "cap_samples": cap_samples}
 
 
+def verified_fit_plan(case, dataset, row):
+    path = case / "fit-plan.json"
+    plan = read(path)
+    need(all(plan[k] == row[k] for k in ("backend", "method", "seed", "rows", "workers"))
+         and plan["route"] == row["storage"] and plan["controls"] == dataset["fit_controls"]
+         and plan["input_payload_sha256"] == row["input_payload_sha256"]
+         and plan["memory_policy"] == row["memory_policy"]
+         and plan["quality_rows"] == dataset["quality_rows"],
+         "Fit plan differs from campaign row, input, settings, or quality scope")
+    return path
+
+
 def pass_metrics(case, terminal, dataset, row, graph_result, receipts_only):
-    plan = read(case / "fit-plan.json")
+    verified_fit_plan(case, dataset, row)
     fit = sealed(case / "fit.json", terminal["fit_sha256"])
     audit = sealed(case / "quality.json", terminal["audit_sha256"])
     worker = read(case / "fit-terminal.json")
@@ -246,12 +265,6 @@ def pass_metrics(case, terminal, dataset, row, graph_result, receipts_only):
     controls = dataset["fit_controls"]
     need(passed_worker(worker) and passed_worker(auditor),
          "Fit or audit worker did not finish with verified cleanup")
-    need(all(plan[k] == row[k] for k in ("backend", "method", "seed", "rows", "workers"))
-         and plan["route"] == row["storage"] and plan["controls"] == controls
-         and plan["input_payload_sha256"] == row["input_payload_sha256"]
-         and plan["memory_policy"] == row["memory_policy"]
-         and plan["quality_rows"] == dataset["quality_rows"],
-         "Fit plan differs from campaign row, input, settings, or quality scope")
     need(all(fit[k] == row[k] for k in ("method", "seed", "storage"))
          and fit["requested_workers"] == row["workers"] and fit["requested_backend"] == row["backend"]
          and matches_backend(fit["actual_backend"], row["backend"]) and fit["knn_seconds"] == 0
@@ -321,6 +334,32 @@ def verify_limit(status, terminal, case, row):
     return "memory_limit"
 
 
+def native_ram_refusal(case, terminal, dataset, row):
+    """Recognize only the pinned release's resident graph RAM preflight refusals."""
+    if (row["storage"] != "resident" or row["memory_policy"] is not None
+            or row["package_source"]["fastEmbedR"] not in NATIVE_RAM_RELEASES):
+        return None
+    log = case / "fit.log"
+    if not log.is_file() or log.stat().st_size > 65536:
+        return None
+    body = log.read_bytes()
+    lines = body.decode("utf-8", errors="replace").splitlines()
+    expected = NATIVE_RAM_ERRORS[row["method"]]
+    errors = [line for line in lines if line.startswith("Error")]
+    if errors != [expected] or lines[-1] != "Execution halted":
+        return None
+    worker = case / "fit-terminal.json"
+    need(read(worker) == terminal and terminal["exit"] == 1
+         and terminal["worker_started"] is True and terminal["cleanup_verified"] is True
+         and not any((case / name).exists() for name in
+                     ("fit.json", "audit-terminal.json", "layout.f32", "private-scratch")),
+         "Native RAM refusal lacks a consistent completed worker record")
+    plan = verified_fit_plan(case, dataset, row)
+    return {"status_group": "native_ram_limit", "fit_terminal_sha256": hash_file(worker),
+            "native_refusal_log_sha256": hashlib.sha256(body).hexdigest(),
+            "native_refusal_plan_sha256": hash_file(plan), "native_refusal": expected}
+
+
 def seed_result(case, dataset, row, graph_directory, graph_cache, receipts_only):
     receipt_path = case / "terminal.json"
     row["receipt"] = str(receipt_path) if receipt_path.is_file() else None
@@ -338,6 +377,12 @@ def seed_result(case, dataset, row, graph_directory, graph_cache, receipts_only)
         if status != "pass":
             if status in {"hardware_limited", "ram_cap", "vram_cap", "unified_memory_cap"}:
                 row["status_group"] = verify_limit(status, terminal, case, row)
+            if status == "worker_failed":
+                refusal = native_ram_refusal(case, terminal, dataset, row)
+                if refusal:
+                    if not graph_cache:
+                        graph_cache.append(graph_receipt(graph_directory, dataset))
+                    row.update(refusal, **graph_cache[0])
             return {**row, "status": status}
         if (case / "private-scratch").exists():
             return {**row, "status": "cleanup_pending"}
@@ -400,6 +445,7 @@ def aggregate(attempts):
             row["status"] = "invalid_evidence"
         else:
             severity = ("invalid_evidence", "failed", "timeout", "memory_limit", "ssd_limit",
+                        "native_ram_limit",
                         "resource_limit", "blocked", "pending")
             categories = {e.get("status_group", STATUS_GROUP[e["status"]]) for e in ordered}
             row["status"] = next(state for state in severity if state in categories)

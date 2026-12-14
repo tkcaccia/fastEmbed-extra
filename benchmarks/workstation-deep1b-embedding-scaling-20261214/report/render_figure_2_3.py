@@ -15,6 +15,7 @@ from figure_receipts import (METHODS, ROUTES, ROWS, SIZES, SYSTEMS, aggregate,
 
 LABEL = {"measured": "3/3 audited", "single_long": "1 audited, >1 h",
          "memory_limit": "Memory limit", "ssd_limit": "SSD limit", "resource_limit": "Resource limit",
+         "native_ram_limit": "Native RAM admission",
          "blocked": "Blocked", "timeout": "Timeout", "failed": "Failed",
          "invalid_evidence": "Audit invalid", "pending": "Pending"}
 
@@ -50,6 +51,8 @@ def human_table(cells, partial, figures):
               "inside the timed fit. The Mac physical footprint is from the complete worker process and "
               "reports use of unified memory. These scopes are reported separately. Scratch use in the "
               "CSV covers allocated blocks in the fit output directory and excludes the shared input graph.", "",
+              "Native RAM admission identifies an explicit refusal to allocate the resident graph "
+              "under the available-memory policy. These cases have no fit time or measured RAM limit.", "",
               "Quality values in the CSV use exact neighborhoods within the fixed audit sample. "
               "† marks a valid input graph whose measured recall fell below the selected target.", ""]
     if partial:

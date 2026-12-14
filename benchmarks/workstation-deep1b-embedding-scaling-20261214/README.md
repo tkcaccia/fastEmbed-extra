@@ -62,7 +62,9 @@ with an explicit recall flag.
 ## Audit and render
 
 Copy only compact receipt records for the same matched campaigns. Keep
-the subdirectory structure and original plan bytes.
+the subdirectory structure and original plan bytes. Retain `fit.log` and
+`fit-plan.json` for failed resident workers. The report separately marks
+confirmed native RAM admission refusals and measured hardware limits.
 
 ```sh
 python3 report/render_figure_2_3.py \
@@ -90,13 +92,17 @@ directory for its output.
 ```sh
 python3 -B report/prepare_jss_figures.py \
     --companion "$COMPANION" \
+    --manuscript-source "$JSS_SOURCE" \
     --linux "$LINUX_PLAN" "$LINUX_RESULTS" \
     --mac "$MAC_PLAN" "$MAC_RESULTS" \
     --output "$NEW_HANDOFF_DIR" --receipts-only
 ```
 
+`JSS_SOURCE` is the authoritative directory containing `results.tex`
+and `replication/`. The public companion supplies the benchmark tools.
+Omit this option when the full JSS source is in the companion checkout.
 The handoff checks the two six-size cohorts and requires an eligible
-measurement or verified resource or time limit for every configuration.
+measurement or a verified resource, admission or time limit for every configuration.
 It stages the two figures, the LaTeX section, the compact receipts and
 the required replication updates. Use `base-source-sha256.json` to verify
 the files this overlay replaces before applying it to a clean copy.

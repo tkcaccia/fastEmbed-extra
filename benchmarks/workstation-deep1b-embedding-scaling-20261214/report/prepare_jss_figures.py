@@ -36,6 +36,7 @@ ATTEMPT_COLUMNS = (
     "graph_recall_target_met", "graph_knn_method", "graph_knn_builder",
     "layout_sha256", "layout_verification", "fit_sha256", "audit_sha256",
     "fit_terminal_sha256", "audit_terminal_sha256", "timeout_worker_elapsed_s",
+    "native_refusal_log_sha256", "native_refusal_plan_sha256", "native_refusal",
 )
 
 
@@ -78,8 +79,14 @@ def eligibility(attempts, cells):
                       or row["status"] not in MEASURED | CENSORED)
     need(not reasons, f"Final handoff refused. Pending or ineligible cells {dict(reasons)}")
     for row in attempts:
-        need(not row["is_smoke"] and row["status"] in {"pass", "skipped_one_hour_rule",
-             "timeout", "hardware_limited", "ram_cap", "vram_cap", "unified_memory_cap"},
+        diagnosed_native = (row["status"] == "worker_failed"
+                            and row.get("status_group") == "native_ram_limit"
+                            and row.get("native_refusal_log_sha256")
+                            and row.get("native_refusal_plan_sha256")
+                            and row.get("native_refusal"))
+        terminal = {"pass", "skipped_one_hour_rule", "timeout", "hardware_limited",
+                    "ram_cap", "vram_cap", "unified_memory_cap"}
+        need(not row["is_smoke"] and (row["status"] in terminal or diagnosed_native),
              "An unsupported or incomplete attempt cannot enter the final report")
         verify_terminal_limit(row)
     for site, method in product(PEERS, METHODS):
@@ -150,6 +157,7 @@ def summary_scope(counts):
     return (f"48 planned cells. {counts['measured']} three-seed summaries, "
             f"{counts['single_long']} verified single-fit cells over one hour, "
             f"{counts['memory_limit']} memory-limited, {counts['ssd_limit']} SSD-limited, "
+            f"{counts['native_ram_limit']} declined by native RAM admission, "
             f"{counts['resource_limit']} other capacity limits, and {counts['timeout']} timeouts. "
             "Embedding timings exclude KNN.")
 
@@ -188,8 +196,9 @@ workstations. File-backed limits were 16~GiB of host RAM and, for CUDA,
             " Embedding timings exclude KNN.")
     section += f"t-SNE yielded {outcomes('tsne')}\nFuzzy UMAP yielded {outcomes('umap')}\n"
     section += r"""
-Capacity losses and verified time limits are identified in the replication
-coverage report. If shown, a dagger identifies a descriptive observation
+The replication coverage report identifies measured capacity limits,
+native RAM admission refusals and verified time limits separately.
+If shown, a dagger identifies a descriptive observation
 whose audited input graph fell below the selected recall target. The figures
 report timed process RSS and CUDA VRAM separately from the complete Apple
 worker's physical footprint, which uses unified memory.
@@ -259,10 +268,13 @@ have the same definitions as in Figure~\ref{fig:tsne-size}.}
     (replication / "main-results.md").write_text(text[:start] + heading + new + text[finish:])
 
 
-def handoff(companion, inputs, output, receipts_only):
+def handoff(companion, inputs, output, receipts_only, manuscript_source=None):
     need(not output.exists(), "Use a new output directory")
     need(not output.is_relative_to(companion), "Stage the handoff outside the manuscript checkout")
-    jss = companion / "manuscript/jss"
+    jss = manuscript_source or companion / "manuscript/jss"
+    need((jss / "results.tex").is_file() and (jss / "replication").is_dir(),
+         "Supply --manuscript-source with the authoritative JSS source and replication directory")
+    need(not output.is_relative_to(jss), "Stage the handoff outside the JSS source directory")
     report_dir = companion / replay.BENCHMARK
     tool = replay.renderer(report_dir)
     normalized = [(site, (inputs[site][0], inputs[site][1])) for site in PEERS]
@@ -303,9 +315,9 @@ def handoff(companion, inputs, output, receipts_only):
                 "attempts": len(attempts), "cells": len(cells)}
         (evidence / "manifest.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
         stage_text(jss, staged, cells)
-        old = {str(p.relative_to(bundle)): digest(companion / p.relative_to(bundle))
-               for p in bundle.rglob("*") if p.is_file()
-               and (companion / p.relative_to(bundle)).is_file()}
+        old = {str(p.relative_to(bundle)): digest(jss / p.relative_to(staged))
+               for p in staged.rglob("*") if p.is_file()
+               and (jss / p.relative_to(staged)).is_file()}
         (bundle / "base-source-sha256.json").write_text(json.dumps(old, indent=2, sort_keys=True) + "\n")
         bundle.rename(output)
 
@@ -313,6 +325,8 @@ def handoff(companion, inputs, output, receipts_only):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--companion", type=Path, required=True)
+    parser.add_argument("--manuscript-source", type=Path,
+                        help="Authoritative JSS TeX and replication directory if kept separately")
     parser.add_argument("--linux", type=Path, nargs=2, required=True, metavar=("PLAN", "RESULTS"))
     parser.add_argument("--mac", type=Path, nargs=2, required=True, metavar=("PLAN", "RESULTS"))
     parser.add_argument("--output", type=Path, required=True)
@@ -320,6 +334,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     inputs = {"linux": args.linux, "mac": args.mac}
     try:
-        handoff(args.companion.resolve(), inputs, args.output.resolve(), args.receipts_only)
+        manuscript = args.manuscript_source.resolve() if args.manuscript_source else None
+        handoff(args.companion.resolve(), inputs, args.output.resolve(), args.receipts_only,
+                manuscript)
     except (ValueError, OSError, KeyError) as error:
         parser.exit(2, f"Handoff refused. {error}\n")
