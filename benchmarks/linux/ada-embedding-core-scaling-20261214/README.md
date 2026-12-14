@@ -1,6 +1,6 @@
 # Ada resident t-SNE and UMAP core-count replay
 
-This planned replay covers the 12 inputs in the published CPU scaling tables
+The replay covers the 12 inputs in the published CPU scaling tables
 and uses the nine physical-core bindings of 1, 2, 4, 8, 12, 16, 24, 32 and 40.
 `cases.tsv` enumerates 108 allocation groups and the requested memory and wall
 time. Each group has two methods and up to three seeds. Deep1B 10M reserves
@@ -55,19 +55,21 @@ separately from the embedding audit.
   be copied byte-for-byte to this run's root. Paths for the
   run, controls, inputs, and verified runtime belong under
   `/scratch/firenze/NN/`.
-- Run the scheduler launcher with `--preview` first to inspect its commands.
-  Run it with `--submit` only on the Ada login node, after staging the
-  verified runtime binding and the sealed controls. Pass the absolute
-  controls, verified runtime and run directories. It reads the 108
-  allocations from `cases.tsv`, schedules array slots 0 and 3 first and
-  makes slots 1, 2, 4 and 5 depend on their termination. It serializes arrays
-  and records their job IDs and dependencies in `<run>/submission.tsv`.
-  The command refuses an existing ledger so a partial run can be reviewed
-  without creating duplicate jobs.
+- Preview before submitting. The launcher queues one independent chain for
+  Deep1B 10M and another for the remaining datasets. Each chain runs at
+  most one task at a time. It starts with the one-core and 40-core
+  bindings. Seed-42 slots 0 and 3 finish before the repeats are eligible.
+  The default window holds up to 30 allocation groups and checks the
+  current Ada job limit before selecting the window.
+- Continue the same run as submission slots open. The ledger records the
+  submitted groups, their preceding arrays and actual Slurm dependencies.
+  An incomplete ledger or ambiguous previous job state stops submission
+  for review.
 
 ```sh
 bash submit-ada-sweep.sh --preview "$controls" "$runtime" "$run"
 bash submit-ada-sweep.sh --submit "$controls" "$runtime" "$run"
+bash submit-ada-sweep.sh --continue "$controls" "$runtime" "$run"
 ```
 
 ## Summarizing verified results

@@ -20,7 +20,8 @@ def read_submissions(path):
         rows = list(csv.DictReader(stream, delimiter="\t"))
     submissions = {}
     phases = set()
-    previous = "-"
+    previous = {}
+    started = set()
     for row in rows:
         job = row["array_job_id"]
         phase = row["phase"]
@@ -30,15 +31,25 @@ def read_submissions(path):
         slots = tuple(int(slot) for slot in row["array_slots"].split("%", 1)[0].split(","))
         expected_slots = layout.get(phase)
         case = (dataset, cores, phase)
+        lane = row.get("lane", "legacy")
+        if lane != "legacy" and lane != ("deep1b" if dataset == "deep1b10m" else "other"):
+            raise ValueError(f"Unexpected scheduler lane for job {job}")
+        dependency = row["dependency"]
+        actual = row.get("scheduler_dependency", dependency)
         if (not re.fullmatch(r"[1-9][0-9]*", job) or job in submissions
                 or not re.fullmatch(r"[A-Za-z0-9_-]+", dataset)
                 or cores not in (1, 2, 4, 8, 12, 16, 24, 32, 40)
                 or expected_slots is None or slots != expected_slots
-                or case in phases or row["dependency"] != previous):
+                or case in phases or dependency != previous.get(lane, "-")
+                or actual not in ("-", dependency)
+                or (phase == "repeats" and actual != dependency)
+                or (phase == "repeats" and (dataset, cores) not in started)):
             raise ValueError(f"Unexpected scheduler ledger entry for job {job}")
         submissions[job] = (dataset, cores, slots)
         phases.add(case)
-        previous = job
+        previous[lane] = job
+        if phase == "first":
+            started.add((dataset, cores))
     if not submissions:
         raise ValueError("The scheduler ledger contains no submitted arrays")
     return submissions
