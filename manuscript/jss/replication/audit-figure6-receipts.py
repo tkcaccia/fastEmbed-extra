@@ -24,6 +24,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("receipts", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--sanitized", action="store_true",
+                        help="Omit provider job identifiers from the portable summary")
     args = parser.parse_args()
 
     rows_path = ROOT / "figure4-resident-rtx.csv"
@@ -57,13 +59,18 @@ def main():
         ratios[name] = {"device_counts": [2, 8], "elapsed_s": [start, end],
                         "elapsed_ratio": start / end}
     partial = [r for r in rows if r["terminal_evidence"] == "worker_audited_partial_allocation"]
-    print(json.dumps({"all_rows_replayed_exactly": len(rows),
-                      "published_fits": dict(Counter(r["implementation"] for r in eligible)),
-                      "ratios": ratios,
-                      "worker_only_exclusions": [{"operation": r["operation"], "time_s": r["time_s"],
-                                                  "job_id": r["job_id"]} for r in partial],
-                      "cuML_tsne_one_gpu": selected.get(("nvidia", "tsne", 1)) or "cuda_capacity",
-                      "frozen_csv_sha256": EXPECTED_CSV}, sort_keys=True, indent=2))
+    summary = {"all_rows_replayed_exactly": len(rows),
+               "published_fits": dict(Counter(r["implementation"] for r in eligible)),
+               "ratios": ratios,
+               "worker_only_exclusions": [{"operation": r["operation"], "time_s": r["time_s"],
+                                           "job_id": r["job_id"]} for r in partial],
+               "cuML_tsne_one_gpu": selected.get(("nvidia", "tsne", 1)) or "cuda_capacity",
+               "frozen_csv_sha256": EXPECTED_CSV}
+    if args.sanitized:
+        for item in summary["worker_only_exclusions"]:
+            del item["job_id"]
+        summary.update(collection_sha256=EXPECTED_COLLECTION, report_sha256=EXPECTED_REPORT)
+    print(json.dumps(summary, sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":
