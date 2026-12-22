@@ -30,3 +30,9 @@ The final article and supplement will be linked after the publication
 benchmarks are verified.
 
 [fastEmbedR reference manual](https://tkcaccia.github.io/fastEmbedR/reference/)
+
+## Earlier package examples
+
+The [historical archive](archive/fastEmbedR-0.99.21/README.md) preserves
+the former package examples, exploratory MNIST plots and development notes.
+Use the benchmark index above to reproduce the manuscript results.
