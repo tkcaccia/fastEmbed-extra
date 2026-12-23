@@ -2,6 +2,81 @@
 # validator once before benchmarking. Load x before entering the measured call.
 .knn_current_call <- function(...) fastEmbedR::precompute_knn(...)
 
+# The earlier sharded runner searched both reference halves for each row.
+# Newer builds can rerank local candidates and search just the other half.
+# Both routes still return one candidate list per query on every device.
+.knn_owner_budget <- function(fit, n) {
+    plan <- fit[["distribution_plan"]]
+    selection <- fit[["knn_selection"]]
+    admission <- selection[["cuda_cagra_admission"]]
+    memory <- fit[["device_bytes_estimate"]]
+    free <- fit[["device_free_bytes_at_build"]]
+    scalar <- function(value)
+        is.numeric(value) && length(value) == 1L && is.finite(value) && value > 0
+    pair <- function(value)
+        is.numeric(value) && length(value) == 2L && all(is.finite(value) & value > 0)
+    stopifnot(n >= 4 * 4096, identical(selection[["provider"]], "faissR"),
+        identical(selection[["backend"]], "cuda"), identical(selection[["method"]], "cagra_width4"),
+        isTRUE(selection[["target_recall"]] == 0.99), isTRUE(admission[["fits"]]),
+        isTRUE(admission[["device_count"]] == 2), isTRUE(admission[["batch_rows"]] == 4096),
+        isTRUE(admission[["largest_reference_shard_rows"]] == ceiling(n / 2)),
+        scalar(plan[["host_workspace_bytes"]]), scalar(fit[["host_workspace_required_bytes"]]),
+        plan[["host_workspace_bytes"]] == fit[["host_workspace_required_bytes"]],
+        scalar(plan[["max_device_bytes_estimate"]]), scalar(plan[["min_device_budget_bytes"]]),
+        plan[["max_device_bytes_estimate"]] <= plan[["min_device_budget_bytes"]],
+        pair(memory), pair(free), max(memory) <= plan[["max_device_bytes_estimate"]],
+        plan[["max_device_bytes_estimate"]] <= 0.9 * min(free))
+}
+
+.knn_owner_evidence <- function(fit, n, devices) {
+    plan <- fit[["distribution_plan"]]
+    search <- fit[["search_timing"]]
+    build <- fit[["build_timing"]]
+    marked <- "owner_reuse" %in% names(plan)
+    stopifnot(marked == ("target_recall" %in% names(plan)))
+    if (marked) {
+        stopifnot(is.logical(plan[["owner_reuse"]]), length(plan[["owner_reuse"]]) == 1L,
+            !is.na(plan[["owner_reuse"]]), is.numeric(plan[["target_recall"]]),
+            isTRUE(plan[["target_recall"]] == 0.99))
+    }
+    if (!isTRUE(plan[["owner_reuse"]])) {
+        stopifnot(!any(grepl("^device_(owner|cagra_search)", names(search))))
+        if (length(devices) == 2L && identical(fit[["distribution"]], "sharded")) {
+            stopifnot(is.numeric(plan[["query_and_result_bytes_upper_bound"]]),
+                isTRUE(plan[["query_and_result_bytes_upper_bound"]] ==
+                    2 * n * (4 * 96 + 12 * 31)))
+        }
+        return(invisible(NULL))
+    }
+    .knn_owner_budget(fit, n)
+    local <- c(ceiling(n / 2), floor(n / 2))
+    remote <- rev(local)
+    pair <- function(value) is.numeric(value) && is.null(dim(value)) &&
+        length(value) == 2L && all(is.finite(value) & value > 0)
+    exact <- function(value, expected) pair(value) && all(value == expected)
+    teams <- build[["device_cpu_team_limit"]]
+    gpu <- search[["device_cagra_search_seconds"]]
+    rerank <- search[["device_owner_rerank_seconds"]]
+    seconds <- search[["device_query_seconds"]]
+    stopifnot(identical(devices, 0:1), identical(fit[["distribution"]], "sharded"),
+        identical(plan[["requested"]], "auto"), identical(plan[["selected"]], "sharded"),
+        exact(fit[["shard_rows"]], local), isTRUE(fit[["query_merge_overlap_enabled"]]),
+        isTRUE(build[["cpu_worker_limit"]] == 8), isTRUE(build[["build_waves"]] == 1),
+        pair(teams), all(teams == floor(teams)), sum(teams) <= 8,
+        pair(build[["device_build_seconds"]]), pair(gpu), pair(rerank), pair(seconds),
+        all(abs(seconds - gpu - rerank) <= 1e-8 * pmax(1, seconds)),
+        exact(search[["device_query_rows"]], n),
+        exact(search[["device_owner_rerank_rows"]], local),
+        exact(search[["device_cagra_search_rows"]], remote),
+        exact(search[["device_query_upload_bytes"]], 4 * 96 * remote),
+        exact(search[["device_owner_id_upload_bytes"]], 4 * 64 * local),
+        exact(search[["device_candidate_download_bytes"]], 12 * 31 * n),
+        is.numeric(plan[["query_and_result_bytes_upper_bound"]]),
+        isTRUE(plan[["query_and_result_bytes_upper_bound"]] ==
+            n * (4 * 96 + 4 * 64 + 2 * 12 * 31)))
+    invisible(NULL)
+}
+
 .knn_current_config <- function(fit, n, devices) {
     count <- length(devices)
     one <- count == 1L
@@ -19,6 +94,7 @@
         isTRUE(s$graph_degree == 32L), isTRUE(s$intermediate_degree == 64L),
         isTRUE(s$batch_rows == (if (one) 512L else 4096L)),
         isTRUE(fit$nn_descent_niter == 20L))
+    .knn_owner_evidence(fit, n, devices)
     if (one) {
         stopifnot(is.null(fit$devices) || identical(as.integer(fit$devices), devices))
         distribution <- "single"

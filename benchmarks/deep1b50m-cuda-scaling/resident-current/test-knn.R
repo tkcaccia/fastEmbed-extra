@@ -85,5 +85,52 @@ test_runners <- function() {
     reject(audit_knn_current(fit$graph, exact, holdout = rep(1L, 64L)))
     reject(benchmark_knn_current(fixture$x, 1L))
 }
+# Metadata-only fixture. The odd size catches a swapped query and owner side
+# without allocating a large graph or executing the CUDA backend.
+test_owner_evidence <- function() {
+    n <- 16385L
+    own <- c(8193, 8192)
+    remote <- rev(own)
+    plan <- list(requested = "auto", selected = "sharded", target_recall = 0.99,
+        owner_reuse = TRUE, query_and_result_bytes_upper_bound = 1384 * n,
+        host_workspace_bytes = 800, max_device_bytes_estimate = 300,
+        min_device_budget_bytes = 305)
+    search <- list(device_query_rows = rep(n, 2L), device_cagra_search_rows = remote,
+        device_owner_rerank_rows = own, device_query_seconds = c(3, 5),
+        device_owner_rerank_seconds = c(1, 2), device_cagra_search_seconds = c(2, 3),
+        device_query_upload_bytes = 384 * remote,
+        device_owner_id_upload_bytes = 256 * own,
+        device_candidate_download_bytes = rep(372 * n, 2L))
+    fit <- list(distribution_plan = plan, search_timing = search, shard_rows = own,
+        distribution = "sharded", query_merge_overlap_enabled = TRUE,
+        device_free_bytes_at_build = c(400, 400), device_bytes_estimate = c(270, 280),
+        host_workspace_required_bytes = 800,
+        knn_selection = list(provider = "faissR", backend = "cuda",
+            method = "cagra_width4", target_recall = 0.99,
+            cuda_cagra_admission = list(fits = TRUE, device_count = 2, batch_rows = 4096,
+                largest_reference_shard_rows = own[1])),
+        build_timing = list(cpu_worker_limit = 8, build_waves = 1,
+            device_cpu_team_limit = c(4, 4), device_build_seconds = c(3, 4)))
+    verify <- function(x) .knn_owner_evidence(x, n, 0:1)
+    verify(fit)
+    reject(.knn_owner_evidence(fit, n, 0:3))
+    for (field in names(search)) {
+        bad <- fit
+        bad$search_timing[[paste0(field, "_other")]] <- search[[field]]
+        bad$search_timing[[field]] <- NULL
+        reject(verify(bad))
+    }
+    reject(verify(within(fit, search_timing$device_owner_rerank_rows <- remote)))
+    reject(verify(within(fit, search_timing$device_query_seconds <- c(5, 3))))
+    reject(verify(within(fit, search_timing$device_cagra_search_seconds <- c(Inf, 3))))
+    reject(verify(within(fit, distribution_plan$owner_reuse <- FALSE)))
+    reject(verify(within(fit, distribution_plan$owner_reuse <- 1)))
+    reject(verify(within(fit, distribution_plan$query_and_result_bytes_upper_bound <- 1)))
+    reject(verify(within(fit, build_timing$device_cpu_team_limit <- c(5, 4))))
+    reject(verify(within(fit, device_free_bytes_at_build <- c(400, 330))))
+    reject(verify(within(fit, distribution_plan <- NULL)))
+}
+
 test_runners()
+test_owner_evidence()
 cat("PASS: CPU-only Figure 6 KNN contracts, exact holdouts and rejection checks\n")

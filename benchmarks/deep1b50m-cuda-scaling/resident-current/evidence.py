@@ -26,6 +26,10 @@ def compact(directory, arm):
     if arm == "native":
         out.update(sources=native.load(rec/"sources.json"), cpu_workers=execution["cpu_workers"],
                    cards=len(native.vector(execution["devices"])))
+        if (fit/"embedding-graph.json").is_file():
+            out["embedding_graph"] = native.load(fit/"embedding-graph.json")
+            if out["embedding_graph"]["mode"] == "frozen":
+                out["embedding_graph_recall"] = native.load(rec/"frozen-recall.json")
     else:
         out.update(versions=execution["versions"], cards=1,
                    cpu_workers=len(execution["cpu_affinity"]))
@@ -45,6 +49,8 @@ def compact(directory, arm):
         if "config" in r:
             config = r["config"]
             fields = ("backend","actual_backend","knn_provider","distribution",
+                      "knn_selection","device_bytes_estimate","device_free_bytes_at_build",
+                      "host_workspace_required_bytes","target_recall",
                       "device_reference_rows","per_device_work","index_build_count",
                       "replication_bytes","index_build_seconds","search_seconds",
                       "build_seconds","search_timing","build_timing","distribution_plan",

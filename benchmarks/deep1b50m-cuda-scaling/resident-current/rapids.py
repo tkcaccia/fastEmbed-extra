@@ -151,7 +151,7 @@ def audit_graph(work, records, ref, graph, n):
     return result
 
 
-def audit_layout(method, model, layout, x, rows, work, records):
+def audit_layout(method, model, layout, x, rows, work, records, reference):
     n = len(x)
     require(isinstance(layout, np.ndarray) and layout.shape == (n, 2)
             and layout.dtype == np.float32, "Expected float32 host coordinates")
@@ -169,7 +169,7 @@ def audit_layout(method, model, layout, x, rows, work, records):
     with path.open("xb") as out:
         for first in range(0, n, audit.BLOCK):
             np.ascontiguousarray(layout[first:first+audit.BLOCK], dtype="<f4").tofile(out)
-    panel, result = audit.coordinates(path, n, rows)
+    panel, result = audit.scored_coordinates(path, n, rows, reference)
     features = x[np.asarray(rows)-1]
     metrics = audit.quality(features, panel)
     result.update(method=method, initialization="package-native", evaluated_rows=len(rows),
@@ -236,7 +236,7 @@ def run(api, x, work, records, rows, reference):
                          host_graph_bytes=sum(a.nbytes for a in graph),
                          physical_transfer_bytes=None)
                 model, y = timed(method, lambda: public_embedding(api, method, x, graph, params), r)
-                detail = audit_layout(method, model, y, x, rows, work, records)
+                detail = audit_layout(method, model, y, x, rows, work, records, reference)
                 r.update(status="pass", seconds=r["attempt_seconds"], host_output_bytes=y.nbytes, **detail)
             except Exception as exc:
                 failed(r, exc)

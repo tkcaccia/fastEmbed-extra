@@ -109,6 +109,8 @@ class TestRapids(unittest.TestCase):
                                                        "<f4").reshape(-1, 2), self.x[:, :2])
             quality = json.loads((self.records/(method+"-quality.json")).read_text())
             self.assertEqual(quality["finite_rows"], len(self.x))
+            self.assertEqual(quality["full_layout"]["queries"], sorted(self.ref))
+            self.assertEqual(quality["full_layout"]["total_slots"], 120)
             self.assertEqual(set(quality["metrics"]), {"10", "30", "100"})
         with self.assertRaises(ValueError):
             self.check()

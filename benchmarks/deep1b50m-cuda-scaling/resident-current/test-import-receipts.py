@@ -88,12 +88,20 @@ def fixture(root, count):
         if op == "knn":
             cfg = dict(knn_provider="faissR", target_recall=.99, input_bytes=N*96*4,
                        output_bytes=N*K*8, nn_descent_niter=20, gpu_devices=ids,
-                       cagra_settings=dict(builder="nn_descent"),
+                       cagra_settings=dict(builder="nn_descent", width=4, queue=384,
+                           graph_degree=32, intermediate_degree=64,
+                           batch_rows=512 if count == 1 else 4096),
                        actual_backend="cuda_cuvs_cagra" if count == 1 else "cuda_cuvs_multi_cagra",
                        distribution="sharded" if count > 1 else "single",
                        per_device_work=[N]*count if count > 1 else N,
                        device_reference_rows=[N//count]*count if count > 1 else N,
                        timing_scope="Resident precompute_knn with host output, excluding input loading and audit")
+            if count > 1:
+                cfg.update(index_build_count=count, replication_bytes=0,
+                           distribution_plan=dict(requested="auto", selected="sharded",
+                                                  reference_shards=count, query_groups=1,
+                                                  query_and_result_bytes_upper_bound=count*N*(4*96+12*31)),
+                           search_timing=dict(device_query_rows=[N]*count))
             stages = {"knn":29}
         else:
             cfg = dict(n=N, backend="cuda", nn_engine="supplied",
@@ -142,6 +150,58 @@ class Receipts(unittest.TestCase):
         self.root = Path(tmp.name)
         self.run, self.source = fixture(self.root,4)
 
+    def test_knn_owner_receipt(self):
+        run, _ = fixture(self.root, 2)
+        fit = reader.load(run/"records/fit/knn.json")
+        cfg = fit["config"]
+        cfg["query_merge_overlap_enabled"] = True
+        cfg.update(device_free_bytes_at_build=[400,400], device_bytes_estimate=[270,280],
+                   host_workspace_required_bytes=800)
+        cfg["knn_selection"] = dict(provider="faissR", backend="cuda", method="cagra_width4",
+            target_recall=.99, cuda_cagra_admission=dict(fits=True, device_count=2,
+                batch_rows=4096, largest_reference_shard_rows=N//2))
+        plan = cfg["distribution_plan"]
+        plan.update(owner_reuse=True, target_recall=.99, host_workspace_bytes=800,
+                    max_device_bytes_estimate=300, min_device_budget_bytes=305,
+                    query_and_result_bytes_upper_bound=1384*N)
+        build = cfg["build_timing"] = dict(cpu_worker_limit=8, device_cpu_team_limit=[4,4],
+                                          build_waves=1, device_build_seconds=[10,10])
+        search = cfg["search_timing"]
+        search.update(device_query_seconds=[9,10], device_cagra_search_seconds=[8,8],
+                      device_owner_rerank_seconds=[1,2], device_owner_rerank_rows=[N//2]*2,
+                      device_cagra_search_rows=[N//2]*2, device_query_upload_bytes=[192*N]*2,
+                      device_owner_id_upload_bytes=[128*N]*2,
+                      device_candidate_download_bytes=[372*N]*2)
+        self.assertEqual(reader.verify_fit("knn", fit, 2, 30), 29)
+        for node, key, value in [
+            (plan, "requested", "sharded"), (plan, "owner_reuse", 1),
+            (plan, "owner_reuse", False), (plan, "owner_reuse", None),
+            (plan, "target_recall", .95), (plan, "query_and_result_bytes_upper_bound", 1512*N),
+            (plan, "min_device_budget_bytes", 299), (build, "device_cpu_team_limit", [5,4]),
+            (cfg, "gpu_devices", [False,True]), (cfg, "query_merge_overlap_enabled", False),
+            (cfg, "device_free_bytes_at_build", [400,330]), (cfg, "device_bytes_estimate", [301,280]),
+            (cfg["knn_selection"]["cuda_cagra_admission"], "fits", False),
+            (search, "device_cagra_search_rows", [N//2+1,N//2-1]),
+            (search, "device_owner_rerank_rows", [N,0]),
+            (search, "device_candidate_download_bytes", [372*N,372*N+1]),
+            (search, "device_owner_id_upload_bytes", [0,0]),
+            (search, "device_query_upload_bytes", [384*N]*2),
+            (search, "device_query_seconds", [9,9]),
+            (search, "device_owner_rerank_seconds", [0,1]),
+            (search, "device_cagra_search_seconds", [float("nan"), 8])]:
+            with self.subTest(key=key, value=value):
+                saved = node[key]
+                node[key] = value
+                with self.assertRaises(ValueError):
+                    reader.verify_fit("knn", fit, 2, 30)
+                node[key] = saved
+        del search["device_owner_rerank_rows"]
+        with self.assertRaises(ValueError):
+            reader.verify_fit("knn", fit, 2, 30)
+        del plan["owner_reuse"], plan["target_recall"]
+        with self.assertRaises(ValueError):
+            reader.verify_fit("knn", fit, 2, 30)
+
     def test_cli(self):
         paths = [self.run]+[fixture(self.root,count)[0] for count in (1,8,2)]
         dest = self.root/"native.csv"
@@ -170,6 +230,63 @@ class Receipts(unittest.TestCase):
         log.write_text(log.read_text().replace("a"*64,"1"*64))
         with self.assertRaisesRegex(ValueError,"Mixed builds"):
             reader.collect([self.run,other],self.source,DATE)
+
+    def test_frozen_graph(self):
+        records = self.run/"records"
+        entry = reader.load(records/"input.json")
+        q = entry["audit_queries"]
+        self.assertEqual(reader.embedding_graph(records, q), ("historical",))
+        write(records/"input.json", dict(entry, layout_audit=audit.FULL_AUDIT))
+        with self.assertRaisesRegex(ValueError, "Missing graph"):
+            reader.embedding_graph(records, q)
+        path = records/"fit/embedding-graph.json"
+        write(path, {"mode":"per-allocation"})
+        self.assertEqual(reader.embedding_graph(records, q), ("per-allocation",))
+        observed = reader.load(records/"recall.json")
+        write(records/"frozen-recall.json", observed)
+        with self.assertRaisesRegex(ValueError, "Unexpected frozen"):
+            reader.embedding_graph(records, q)
+        check = reader.load(records/"fit/knn-audit.json")
+        dist = dict(queries=2128, distances=63840, max_abs_error=1.e-7)
+        write(path, dict(mode="frozen",sha256="a"*64,audit=check,distance_check=dist))
+        self.assertEqual(reader.embedding_graph(records, q), ("frozen","a"*64,"d"*64))
+        write(path, dict(mode="frozen",sha256="a"*64,audit=check,
+                         distance_check=dict(dist, max_abs_error=.01)))
+        with self.assertRaisesRegex(ValueError, "distances"):
+            reader.embedding_graph(records, q)
+        write(path, dict(mode="frozen",sha256="a"*64,distance_check=dist,
+                         audit=dict(check, per_query_recall=[0]*128)))
+        with self.assertRaisesRegex(ValueError, "KNN audits disagree"):
+            reader.embedding_graph(records, q)
+        write(path, dict(mode="frozen",sha256="untrusted",audit=check))
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            reader.embedding_graph(records, q)
+
+    def test_full_layout_receipt(self):
+        records = self.run/"records"
+        meta, ref = audit.historical(audit.asset("input-receipt.json"), audit.asset("exact-50m.csv"))
+        ip = records/"input.json"
+        write(ip, dict(reader.load(ip), layout_audit=audit.FULL_AUDIT))
+        qp = records/"tsne-quality.json"
+        with self.assertRaisesRegex(ValueError, "Missing or unknown"):
+            reader.quality(records, "tsne", meta)
+        original = reader.load(qp)
+        original.update(trustworthiness=.91, continuity=.9, preserve_at_30=.1)
+        ids = [sorted(ref[q]) for q in sorted(ref)]
+        good = audit.overlap_summary(ids, ref, N, 30, original["sha256"])
+        good["cutoff_ties"] = [False]*len(ids)
+        write(qp, dict(original, full_layout=good))
+        reader.quality(records, "tsne", meta)
+        for key in ("trustworthiness","continuity","preserve_at_30"):
+            write(qp, dict(original, full_layout=good, **{key: -12.34}))
+            with self.assertRaisesRegex(ValueError, "Contradictory"):
+                reader.quality(records, "tsne", meta)
+        for field, invalid in (("total_hits", 0), ("holdout_hits", 0), ("queries", []),
+                               ("cutoff_ties",[1]*128), ("layout_sha256", "bad"),
+                               ("neighbors", [[1]*30]+ids[1:])):
+            write(qp, dict(original, full_layout=dict(good, **{field:invalid})))
+            with self.assertRaises(ValueError):
+                reader.quality(records, "tsne", meta)
 
     def test_archive(self):
         archive = self.run/"observations.tar.gz"

@@ -138,6 +138,9 @@ class InputTest(unittest.TestCase):
             self.assertEqual(scores["initialization"], "package-native")
             self.assertEqual(scores["evaluated_rows"],220)
             self.assertEqual(scores["finite_rows"],n)
+            self.assertEqual(scores["full_layout"]["queries"], sorted(ref))
+            self.assertEqual(scores["full_layout"]["total_slots"], 120)
+            self.assertEqual(scores["full_layout"]["layout_sha256"], sha(layout.read_bytes()))
             self.assertEqual(set(scores["metrics"]),{"10","30","100"})
             with self.assertRaises(ValueError):
                 invoke("prepare",source,work,records)
@@ -149,6 +152,34 @@ class InputTest(unittest.TestCase):
             (work/"input.f32").chmod(0o600)
             with self.assertRaisesRegex(ValueError,"staged file changed"):
                 invoke("score",work,records,"umap",layout)
+
+    def test_full_layout_ties_and_blocks(self):
+        path = self.work/"test.f32"
+        rng = np.random.default_rng(73)
+        for points in (rng.normal(size=(127,2)), rng.integers(-2,3,size=(127,2)),
+                       np.zeros((127,2)), 1.e30*rng.normal(size=(127,2))):
+            points.astype("<f4").tofile(path)
+            x = np.fromfile(path, "<f4").reshape(-1, 2).astype(float)
+            digest = sha(path.read_bytes())
+            ref, ties = {}, []
+            for q in (1, 2, 9, 21, 22, 126, 127):
+                diff = x - x[q-1]
+                dist = diff[:,0]**2 + diff[:,1]**2
+                dist[q-1] = np.inf
+                ix = np.argsort(dist, kind="stable")
+                ref[q] = set(ix[:5]+1)
+                ties.append(bool(dist[ix[4]] == dist[ix[5]]))
+            for block in (1, 3, 21, 126, 127, 135):
+                got = audit.full_overlap(path, len(x), ref, digest, k=5, block=block)
+                self.assertEqual(got["total_hits"], 35)
+                self.assertEqual(got["holdout_hits"], 15)
+                self.assertEqual(got["cutoff_ties"], ties)
+                self.assertEqual(got["queries_with_hits"], 7)
+                for q, ids in zip(got["queries"], got["neighbors"]):
+                    self.assertNotIn(q, ids)
+                    self.assertEqual(set(ids), ref[q])
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                audit.full_overlap(path, len(x), ref, "0"*64, k=5)
 
     def test_layout_checks_outside_the_sample(self):
         y = np.array([[1,1],[2,2],[1,0],[-19,-8],[2,3],[1,1],[4,2]],"<f4")

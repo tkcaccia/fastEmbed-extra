@@ -28,6 +28,25 @@ UMAP fit returned at least one nonfinite coordinate, reported as
 checks do not distinguish a failure in initialization from one in
 optimization. Neither attempt duration represents a successful fit.
 
+## Interpreting the quality checks
+
+The 2,000-row panel measures trustworthiness, continuity and neighbor
+preservation at 10, 30 and 100 neighbors **within the panel**. The full-layout
+check uses 128 different queries. For each query it searches all 50 million
+embedded points and counts how many of the 30 closest points also belong to
+the exact input-space top 30. This gives 3,840 possible matches. The 64
+even positions in the sorted query list also have a separate subtotal.
+These queries were used previously, so they do not provide an independent
+test of changes chosen after examining their scores.
+
+Both workers exclude the query itself and resolve equal distances by
+ascending input row number. The post-fit audit uses bounded blocks and
+verifies the layout checksum on a second pass. The quality record stores
+the 30 selected IDs, overlap and cutoff tie status per query. Compare paired
+counts on the same rows. This measures preservation in the embedding.
+KNN recall measures the accuracy of the input graph separately. Older
+records without this audit retain only their original quality measures.
+
 ## CPU placement
 
 The first one- and two-card fits used the first eight distinct physical
@@ -42,11 +61,19 @@ speed benefit is guaranteed.
 
 The R worker calls `fastEmbedR::precompute_knn()` once. This uses the native
 faissR CUDA interface. It calls `fastEmbedR::tsne(x, nn = graph, ...)` and
-`fastEmbedR::umap(x, nn = graph, ...)` on that graph. The t-SNE fit uses
+`fastEmbedR::umap(x, nn = graph, ...)` on a common graph. The t-SNE fit uses
 30 neighbors, perplexity 30, 250 exaggerated and 500 ordinary iterations.
 Its native PCA initializer may use a single card even in a multi-GPU fit.
 UMAP computes a fresh spectral start. The fit receipts record the actual
 initializers, schedules, graph preparation and device assignments.
+
+On eligible two-card builds, faissR can rerank the NN-descent candidates
+on the card that owns each query and search the other half with CAGRA.
+Each card still accounts for all rows. The checks distinguish local reranks
+from remote searches and record both transfer volumes and memory estimates.
+Comparing the two search strategies on a pair of cards measures the effect
+of the algorithm. Measuring the effect of adding a card requires a separate
+one-card control on the same build.
 
 The RAPIDS worker builds 31 columns with cuVS all-neighbors, places the
 self entry first and checks the other 30 neighbors. It passes that graph
@@ -62,6 +89,33 @@ With precomputed neighbors the two cuML fits run on one GPU. Show each
 at that allocation only. The integrated cuVS plus cuML workflow is a separate
 end-to-end comparison in [rapids-integrated-8gpu](../rapids-integrated-8gpu/).
 Do not subtract a separately measured neighbor time from it.
+
+## Matched graph for scaling tests
+
+For a controlled scaling series, save a trusted, audited rank-30
+`fastEmbedR_knn` result once with `saveRDS(graph, path, compress = FALSE)`.
+Use the same input prefix and row order described below. Record its
+SHA-256 at generation and set both variables in each native allocation
+before calling the worker.
+
+```sh
+export FER_FIGURE6_GRAPH_RDS=/private/graph.rds
+export FER_FIGURE6_GRAPH_SHA256="$pinned_graph_digest"
+```
+
+KNN remains a separate timed operation. The worker audits that result,
+releases it, verifies the saved file against the pinned digest, then checks
+the supplied graph and its recall before either embedding timer starts.
+It recomputes 63,840 Euclidean distances on the 128 audit queries and
+2,000 evaluation rows. The maximum absolute error must be below 0.0001.
+No supplied initialization is used. The importer rejects different frozen
+files, different query results and mixed graph policies in one series.
+Keep the graph private. Only the evidence belongs in this repository.
+
+Leave both variables unset to repeat the original workflow, in which each
+allocation embeds its own newly computed graph. Such runs can differ in
+neighbor identities even at the same recall. The separate RAPIDS worker
+continues to use its own cuVS graph.
 
 ## Reproduction
 

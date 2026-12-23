@@ -14,6 +14,24 @@ test_measure <- function() {
     stopifnot(identical(x@Data, f$x@Data), !isTRUE(attr(x,
         "faissR_row_major_float32", exact = TRUE)))
     check <- load_validator(commandArgs(TRUE)[1])
+    g <- structure(c(f$graph, list(index_base = 1L, metric = "euclidean",
+        exclude_self = TRUE)), class = "fastEmbedR_knn")
+    saved <- file.path(folder, "frozen graph.rds")
+    saveRDS(g, saved, compress = FALSE)
+    checksum <- function() substr(system2("sha256sum", shQuote(saved), stdout = TRUE), 1, 64)
+    digest <- checksum()
+    distance <- check_graph_distances(x, g, seq_len(n))
+    stopifnot(distance$queries == n, distance$distances == n * 30L)
+    bad <- g
+    bad$distances <- float::fl(float::dbl(g$distances) + 0.1)
+    stopifnot(inherits(try(check_graph_distances(x, bad, seq_len(n)),
+        silent = TRUE), "try-error"))
+    stopifnot(identical(read_matched_graph(saved, digest, n), g),
+        inherits(try(read_matched_graph(saved, digest, n+1L), silent = TRUE), "try-error"))
+    g$exclude_self <- FALSE
+    saveRDS(g, saved, compress = FALSE)
+    stopifnot(inherits(try(read_matched_graph(saved, digest, n), silent = TRUE), "try-error"),
+        inherits(try(read_matched_graph(saved, checksum(), n), silent = TRUE), "try-error"))
     stopifnot(check(f$graph$indices, f$graph$distances, n, 30L, 2L))
     for (y in list(f$init, float::fl(f$init))) {
         dest <- tempfile(tmpdir = folder)

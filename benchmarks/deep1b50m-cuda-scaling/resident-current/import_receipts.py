@@ -220,10 +220,38 @@ def check_recall(check, recall):
 
 def input_check(records, meta, queries):
     check, recall = input_metadata(records, meta, queries)
+    compare_graph_audits(check, recall, queries)
+
+
+def compare_graph_audits(check, recall, queries):
     expect(check, query_rows=queries, held_out=[i%2 == 1 for i in range(128)])
     values = check_recall(check, recall)
     require(len(check["per_query_recall"]) == 128 and all(abs(x-y) < 1e-10
             for x,y in zip(values,check["per_query_recall"])), "KNN audits disagree")
+
+
+def embedding_graph(records, queries):
+    """Never combine a frozen-graph series with fits on different KNN inputs."""
+    shared = records/"fit/embedding-graph.json"
+    repeats = records/"frozen-recall.json"
+    version = load(records/"input.json").get("layout_audit")
+    if version is None:
+        require(not shared.exists() and not repeats.exists(), "Unversioned embedding graph")
+        return ("historical",)
+    require(version == audit.FULL_AUDIT and shared.is_file(), "Missing graph evidence")
+    record = load(shared)
+    if record == {"mode": "per-allocation"}:
+        require(not repeats.exists(), "Unexpected frozen graph audit")
+        return ("per-allocation",)
+    expect(record, mode="frozen")
+    require(sha(record["sha256"]), "Invalid frozen graph checksum")
+    check = record["distance_check"]
+    expect(check, queries=2128, distances=63840)
+    require(number(check["max_abs_error"]) and 0 <= check["max_abs_error"] < 1e-4,
+            "Frozen graph distances do not match the input")
+    observed = load(repeats)
+    compare_graph_audits(record["audit"], observed, queries)
+    return ("frozen", record["sha256"], observed["candidate_sha256"])
 
 
 def quality(records, op, meta):
@@ -235,6 +263,17 @@ def quality(records, op, meta):
            scope="exact_within_common_evaluation_rows")
     require(sha(receipt["sha256"]) and sha(receipt["evaluation_layout_sha256"]),
             "Missing layout checksum")
+    protocol = load(records/"input.json").get("layout_audit")
+    if protocol is not None or "full_layout" in receipt:
+        require(protocol == audit.FULL_AUDIT and isinstance(receipt.get("full_layout"), dict),
+                "Missing or unknown full-layout audit")
+        _, ref = audit.historical(audit.asset("input-receipt.json"), audit.asset("exact-50m.csv"))
+        evidence = receipt["full_layout"]
+        expected = audit.overlap_summary(evidence["neighbors"], ref, N, K, receipt["sha256"])
+        expect(evidence, **expected)
+        ties = evidence["cutoff_ties"]
+        require(len(ties) == len(ref) and all(type(tie) is bool for tie in ties),
+                "Invalid cutoff tie flags")
     low, high = receipt["coordinate_min"], receipt["coordinate_max"]
     require(len(low) == len(high) == 2 and all(number(x) and number(y) and x < y
             for x, y in zip(low, high)), "Invalid coordinate extent")
@@ -242,6 +281,11 @@ def quality(records, op, meta):
         for metric in ("continuity", "preservation", "trustworthiness"):
             value = receipt["metrics"][k][metric]
             require(number(value) and 0 <= value <= 1, "Missing or invalid quality metric")
+    for key, label in (("trustworthiness","trustworthiness"), ("continuity","continuity"),
+                       ("preserve_at_30","preservation")):
+        if protocol is not None or key in receipt:
+            require(number(receipt.get(key)) and receipt[key] == receipt["metrics"]["30"][label],
+                    "Contradictory summary metric")
     return low, high
 
 
@@ -271,18 +315,85 @@ def verify_fit(op, fit, count, wall):
             for v in stages.values()) and sum(stages.values()) <= seconds+.1,
             f"Invalid {op} timing")
     if op == "knn":
-        expect(cfg, knn_provider="faissR", target_recall=.99, input_bytes=N*D*4,
+        def confirm(record, **values):
+            require(isinstance(record, dict) and values.keys() <= record.keys(),
+                    "Missing KNN evidence")
+            expect(record, **values)
+
+        confirm(cfg, knn_provider="faissR", target_recall=.99, input_bytes=N*D*4,
                output_bytes=N*K*8, nn_descent_niter=20,
                actual_backend="cuda_cuvs_cagra" if count == 1 else "cuda_cuvs_multi_cagra",
                timing_scope="Resident precompute_knn with host output, excluding input loading and audit")
-        expect(cfg["cagra_settings"], builder="nn_descent")
-        require(stages == {"knn": seconds} and vector(cfg["gpu_devices"]) == devices,
+        confirm(cfg["cagra_settings"], builder="nn_descent", width=4, queue=384,
+               graph_degree=32, intermediate_degree=64,
+               batch_rows=512 if count == 1 else 4096)
+        require(stages == {"knn": seconds} and vector(cfg["gpu_devices"]) == devices
+                and all(type(d) is int for d in vector(cfg["gpu_devices"])),
                 "KNN clock or device mismatch")
-        groups = {"single": 1, "sharded": 1, "hybrid": 2, "replicated": count}[cfg["distribution"]]
-        require((cfg["distribution"] == "single") == (count == 1) and count % groups == 0,
-                "Invalid distribution")
-        work(cfg["per_device_work"], count, N*(count//groups))
+        mode = cfg["distribution"]
+        groups = {"single": 1, "sharded": 1, "hybrid": 2, "replicated": count}.get(mode)
+        require(groups and (mode == "single") == (count == 1) and count % groups == 0
+                and (mode != "hybrid" or count >= 4), "Invalid distribution")
+        shards = count // groups
+        work(cfg["per_device_work"], count, N*shards)
         work(cfg["device_reference_rows"], count, N*groups)
+        plan = cfg.get("distribution_plan", {})
+        search = cfg.get("search_timing", {})
+        require(isinstance(plan, dict) and isinstance(search, dict), "Invalid KNN plan")
+        if count > 1:
+            confirm(plan, requested="auto", selected=mode, reference_shards=shards,
+                   query_groups=groups)
+            confirm(cfg, index_build_count=shards, replication_bytes=N*4*(D+32)*(groups-1))
+            confirm(search, device_query_rows=cfg["per_device_work"])
+        # Old runs predate owner reuse. Reject partial claims in either direction.
+        marked = "owner_reuse" in plan
+        require(marked == ("target_recall" in plan) and
+                (not marked or (type(plan["owner_reuse"]) is bool and
+                                plan["target_recall"] == .99)), "Invalid owner policy")
+        if plan.get("owner_reuse"):
+            require(count == 2 and mode == "sharded", "Invalid owner placement")
+            local = [(N+1)//2, N//2]
+            remote = local[::-1]
+            confirm(cfg, query_merge_overlap_enabled=True,
+                   device_reference_rows=local, per_device_work=[N, N])
+            confirm(plan, query_and_result_bytes_upper_bound=N*(4*D+4*64+2*12*(K+1)))
+            confirm(search, device_owner_rerank_rows=local, device_cagra_search_rows=remote,
+                   device_owner_id_upload_bytes=[4*64*r for r in local],
+                   device_query_upload_bytes=[4*D*r for r in remote],
+                   device_candidate_download_bytes=[12*(K+1)*N]*2)
+            selection = cfg.get("knn_selection")
+            confirm(selection, provider="faissR", backend="cuda", method="cagra_width4",
+                    target_recall=.99)
+            confirm(selection.get("cuda_cagra_admission"), fits=True, device_count=2,
+                    batch_rows=4096, largest_reference_shard_rows=local[0])
+            estimated = cfg.get("device_bytes_estimate")
+            free = cfg.get("device_free_bytes_at_build")
+            bound = plan.get("max_device_bytes_estimate")
+            limit = plan.get("min_device_budget_bytes")
+            require(positive(plan.get("host_workspace_bytes")) and
+                    plan["host_workspace_bytes"] == cfg.get("host_workspace_required_bytes")
+                    and positive(bound) and positive(limit) and bound <= limit,
+                    "Invalid KNN memory plan")
+            build = cfg.get("build_timing", {})
+            confirm(build, cpu_worker_limit=8, build_waves=1)
+            teams = build.get("device_cpu_team_limit")
+            work(teams, 2)
+            require(sum(teams) <= 8, "KNN CPU worker limit exceeded")
+            total = search.get("device_query_seconds")
+            rerank = search.get("device_owner_rerank_seconds")
+            external = search.get("device_cagra_search_seconds")
+            for values in (build.get("device_build_seconds"), total, rerank, external,
+                           estimated, free):
+                require(isinstance(values, list) and len(values) == 2 and
+                        all(positive(t) for t in values), "Missing per-device KNN evidence")
+            require(max(estimated) <= bound <= .9 * min(free), "KNN VRAM limit exceeded")
+            require(all(math.isclose(t, a+b, rel_tol=1e-8, abs_tol=1e-8)
+                        for t,a,b in zip(total, rerank, external)), "KNN timing mismatch")
+        else:
+            require(not any(k.startswith(("device_owner", "device_cagra_search"))
+                            for k in search), "Unexpected owner work")
+            if count == 2 and mode == "sharded":
+                confirm(plan, query_and_result_bytes_upper_bound=2*N*(4*D+12*(K+1)))
         return seconds
     expect(cfg, n=N, backend="cuda", nn_engine="supplied",
            timing_scope=f"Resident {op} from supplied KNN including native initialization and optimization")
@@ -352,9 +463,11 @@ def allocation(directory, source, meta, queries):
 def collect(directories, source, run_date):
     meta, reference = audit.historical(audit.asset("input-receipt.json"), audit.asset("exact-50m.csv"))
     jobs, builds, dates, allocations, rows = set(), set(), [], set(), []
+    graphs = set()
     for directory in directories:
         try:
             new, build, date, job = allocation(directory, source, meta, sorted(reference))
+            graphs.add(embedding_graph(directory/"records", sorted(reference)))
         except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError,
                 tarfile.TarError, OverflowError) as exc:
             raise ValueError(f"{directory}: {exc}") from exc
@@ -365,6 +478,7 @@ def collect(directories, source, run_date):
         jobs.add(job)
         dates.append(date)
         rows.extend(new)
+    require(len(graphs) <= 1, "Inconsistent embedding graphs across allocations")
     require(len(builds) == 1 and min(dates) == run_date > "2026-12-11",
             "Mixed builds or invalid study date")
     for row in rows:

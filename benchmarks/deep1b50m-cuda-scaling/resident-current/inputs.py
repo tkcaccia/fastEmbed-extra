@@ -19,6 +19,7 @@ from tempfile import TemporaryDirectory
 import time
 
 import numpy as np
+from scipy.spatial import cKDTree
 from scipy.spatial.distance import cdist
 
 N, D, K, SOURCE_N, SEED = 50_000_000, 96, 30, 100_000_000, 42
@@ -31,6 +32,7 @@ EXACT = "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83"
 EVAL_IDS = "dc9ddc8b563d8fd52caa5cf83929fd7898464677562060ac8843c2d94a499aa7"
 QUERY_IDS = "0f625b703dc0f7bac6f020ddb7c63317921d68a8468b4cf18e4bcfc231a01acd"
 INITIALIZATION = "package-native"
+FULL_AUDIT = "full-layout-directed-overlap-v1"
 STAGED_FILES = ("input.f32", "audit-rows.csv", "evaluation-rows.csv")
 
 
@@ -149,7 +151,7 @@ def prepare(source, work, records, meta, reference):
         evaluation_rows=meta["evaluation_rows"], evaluation_sha256=meta["evaluation_sha256"],
         audit_queries=sorted(reference), holdout_queries=sorted(reference)[1::2],
         evaluation_ids_sha256=EVAL_IDS, audit_ids_sha256=QUERY_IDS, index_base=1,
-        exact_sha256=EXACT, receipt_sha256=RECEIPT, numpy=np.__version__,
+        exact_sha256=EXACT, receipt_sha256=RECEIPT, numpy=np.__version__, layout_audit=FULL_AUDIT,
         files={name: identity(work/name) for name in STAGED_FILES})
     save(records/"input.json", info)
     print(f"Prepared {N} rows and two one-based panels for package-native initialization", flush=True)
@@ -158,6 +160,7 @@ def prepare(source, work, records, meta, reference):
 def verify(work, records, meta, ref):
     receipt = json.loads((records/"input.json").read_text())
     require(receipt["input_sha256"] == PREFIX and
+            receipt.get("layout_audit") == FULL_AUDIT and
             receipt.get("initialization") == INITIALIZATION and
             set(receipt["files"]) == set(STAGED_FILES) and
             receipt["exact_sha256"] == EXACT and receipt["receipt_sha256"] == RECEIPT and
@@ -250,6 +253,77 @@ def coordinates(path, n, rows, block=BLOCK):
         maximum_radius_from_origin=radius**.5, maximum_radius_row=farthest, row_index_base=1)
 
 
+def overlap_summary(neighbors, reference, n, k, digest):
+    """Recompute all per-query evidence from ordered one-based 2D IDs."""
+    queries = sorted(reference)
+    require(len(neighbors) == len(queries) and len(queries) >= 2, "missing layout queries")
+    hits = []
+    for q, ids in zip(queries, neighbors):
+        require(len(ids) == k and all(type(j) is int and 1 <= j <= n for j in ids)
+                and len(set(ids)) == k and q not in ids, "invalid layout neighbor IDs")
+        hits.append(len(reference[q].intersection(ids)))
+    return dict(protocol=FULL_AUDIT, k=k, reference_rows=n, queries=queries,
+                layout_sha256=digest, reference_sha256=EXACT, query_ids_sha256=hash_ids(queries),
+                neighbors=neighbors, hits=hits, total_hits=sum(hits), total_slots=k*len(hits),
+                queries_with_hits=sum(h > 0 for h in hits), holdout_hits=sum(hits[1::2]),
+                holdout_slots=k*len(hits[1::2]), ties="ascending one-based input ID")
+
+
+def full_overlap(path, n, reference, digest, k=K, block=BLOCK):
+    """Search the full 2D layout in blocks. Keep k+1 after self exclusion to flag ties."""
+    queries = sorted(reference)
+    require(n >= k+2 and k > 0 and block > 0 and len(queries) >= 2 and
+            1 <= queries[0] <= queries[-1] <= n and path.stat().st_size == n*8,
+            "invalid full-layout audit dimensions")
+    query_ids = np.asarray(queries, dtype=np.int64)
+    with path.open("rb") as stream:
+        starts = np.empty((len(queries), 2), dtype=np.float64)
+        for i, q in enumerate(queries):
+            stream.seek((q-1)*8)
+            starts[i] = np.frombuffer(stream.read(8), "<f4")
+        stream.seek(0)
+        observed = hashlib.sha256()
+        best = [(np.empty(0), np.empty(0, dtype=np.int64)) for _ in queries]
+        for first in range(0, n, block):
+            count = min(n-first, block)
+            raw = stream.read(count*8)
+            observed.update(raw)
+            points = np.frombuffer(raw, "<f4").reshape(count, 2).astype(np.float64)
+            width = min(count, k+3)
+            _, local = cKDTree(points, leafsize=128).query(starts, k=width, eps=0)
+            for i, idx in enumerate(local.reshape(len(queries), width)):
+                def candidates(ix):
+                    ids = ix + first + 1
+                    offsets = points[ix] - starts[i]
+                    d2 = offsets[:, 0]**2 + offsets[:, 1]**2
+                    d2[ids == query_ids[i]] = np.inf
+                    return d2, ids
+                d2, ids = candidates(idx)
+                # The tree can select arbitrary tied rows. A boundary tie
+                # requires scanning that block to enforce global ID order.
+                if width < count and (ids[-1] == query_ids[i] or d2[-1] <= np.partition(d2, k)[k]):
+                    d2, ids = candidates(np.arange(count, dtype=np.int64))
+                    keep = d2 <= np.partition(d2, k)[k]
+                    d2, ids = d2[keep], ids[keep]
+                old_d2, old_ids = best[i]
+                d2, ids = np.concatenate((old_d2, d2)), np.concatenate((old_ids, ids))
+                take = np.lexsort((ids, d2))[:k+1]
+                best[i] = d2[take], ids[take]
+            del points
+    require(observed.hexdigest() == digest, "full-layout checksum mismatch")
+    result = overlap_summary([ids[:k].tolist() for _, ids in best], reference, n, k, digest)
+    result["cutoff_ties"] = [bool(d[k-1] == d[k]) for d, _ in best]
+    return result
+
+
+def scored_coordinates(path, n, rows, reference):
+    before = identity(path)
+    panel, report = coordinates(path, n, rows)
+    report["full_layout"] = full_overlap(path, n, reference, report["sha256"])
+    require(identity(path) == before, "layout changed during quality audit")
+    return panel, report
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="action", required=True)
@@ -279,7 +353,7 @@ def main():
         out = a.output or a.records/"recall.json"
     else:
         features = evaluation_features(a.work/"input.f32", meta)
-        y, report = coordinates(a.result,N,meta["evaluation_rows"])
+        y, report = scored_coordinates(a.result, N, meta["evaluation_rows"], ref)
         metrics = quality(features,y)
         report.update(method=a.method, evaluated_rows=len(y), metrics=metrics,
             k=K, trustworthiness=metrics["30"]["trustworthiness"],
