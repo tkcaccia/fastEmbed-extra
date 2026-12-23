@@ -98,19 +98,30 @@ class Search:
                                        self.d[i],rtol=1e-11,atol=1e-13)
 
 class Router:
-    def __init__(self, g, work):
+    def __init__(self, g, work, two=None):
         self.g = g
         self.c = np.fromfile(work/f'{g}-centers.bin','<f8').reshape(g,P)
+        if two:
+            from two import CENTERS, POLICIES
+            policy = np.fromfile(work/two/'2-policy.bin','<f8')
+            verify(g == 2 and digest(self.c) == CENTERS and
+                   digest(policy) == POLICIES[two], 'two-way policy changed')
+            self.b = policy[:2]
+            self.cut = policy[2:,None]
+        else:
+            self.original_policy(work, g)
+        self.owner = np.empty(N50,dtype=np.uint8)
+        self.mask = np.empty(N50,dtype=np.uint8)
+        self.loads = np.zeros(g,np.int64)
+        self.sizes = np.zeros(g,np.int64)
+
+    def original_policy(self, work, g):
         policy = np.fromfile(work/f'{g}-policy.bin','<f8')
         pilot = json.loads((HERE/'routes.json').read_text())['shards'][str(g)]
         verify(digest(self.c)==pilot['centers_sha256'] and digest(policy)==POLICY[g],
                '1M policy changed')
         self.b,self.cut = policy[:-1],policy[-1]
         verify(self.cut==pilot['arms']['balanced-copy0-target0.999']['margin'],'margin changed')
-        self.owner = np.empty(N50,dtype=np.uint8)
-        self.mask = np.empty(N50,dtype=np.uint8)
-        self.loads = np.zeros(g,np.int64)
-        self.sizes = np.zeros(g,np.int64)
     def update(self,x,norm,first):
         z = distances(x,self.c,norm)
         z += self.b[:,None]
@@ -143,19 +154,24 @@ def main():
     ap.add_argument('input',type=Path)
     ap.add_argument('work',type=Path)
     ap.add_argument('output',type=Path)
+    ap.add_argument('--two',choices=('shared','balanced'))
     a=ap.parse_args()
+    policies = POLICY
+    if a.two:
+        from two import POLICIES
+        policies = {2:POLICIES[a.two]}
     verify(not a.output.exists(),'use a new output path')
     verify(a.input.stat().st_size==8+4*P*N50,'wrong fbin length')
     q10,q50,qold,old=panels(a.work)
     start=time.perf_counter()
     result=dict(scope='CPU routing coverage only, no per-partition ANN or GPU',
-                seed=SEED,policy_sha256=POLICY,reference_sha256=OLD,panels={})
+                seed=SEED,policy_sha256=policies,reference_sha256=OLD,panels={})
     guids = {N10:q10,N50:q50}
     with open(a.input,'rb') as f:
         verify(tuple(np.fromfile(f,'<i4',2))==(N50,P),'shape')
         ten = Search(q10,f)
         fifty = Search(np.concatenate([q50,qold[:8]]),f)
-        routes = [Router(g,a.work) for g in POLICY]
+        routes = [Router(g,a.work,a.two) for g in policies]
         f.seek(8)
         h=hashlib.sha256()
         first=0

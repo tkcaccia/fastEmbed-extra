@@ -8,6 +8,10 @@ packed candidates, and uses the existing self-excluding global merge. This
 avoids duplicate reference indexes. One query mask byte per row supports
 two to eight logical cards.
 
+The [two-partition comparison](TWO.md) evaluates a shared cutoff and
+separate cutoffs on the same disjoint panel. It includes the 1M CUDA
+search test and frozen 10M and 50M CPU coverage checks.
+
 ## Deep1B measurements
 
 The first million stride-10 vectors (phase 9) have 96 features. We fitted

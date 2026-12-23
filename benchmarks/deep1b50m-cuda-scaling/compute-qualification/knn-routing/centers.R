@@ -1,6 +1,7 @@
 # Production faissR coarse solver on a disjoint random training panel.
 args <- commandArgs(TRUE)
-stopifnot(length(args) == 3L)
+stopifnot(length(args) == 3L || (length(args) == 4L && args[4L] == "--two"))
+groups <- if (length(args) == 4L) 2L else c(4L, 8L)
 root <- args[3L]
 library(faissR)
 con <- file(args[1L], "rb")
@@ -15,7 +16,7 @@ stopifnot(length(ids) == 65536L, !anyDuplicated(ids), all(ids >= 0L),
 fit <- x[ids + 1L, , drop = FALSE]
 rm(x)
 invisible(gc())
-for (g in c(4L, 8L)) {
+for (g in groups) {
     start <- proc.time()[3L]
     y <- fast_kmeans(fit, centers = g, backend = "cpu",
         max_iter = 20L, n_init = 1L, n_threads = 3L, seed = 42L,

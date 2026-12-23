@@ -1,5 +1,8 @@
 args <- commandArgs(TRUE)
-stopifnot(length(args)==4L, !file.exists(args[4L]))
+stopifnot(length(args)==4L || (length(args)==5L && args[5L]=="--two"),
+    !file.exists(args[4L]))
+groups <- if (length(args)==5L) 2L else 4L
+degree <- if (groups==2L) 32L else 64L
 root <- args[1L]
 scratch <- args[2L]
 streams <- args[3L]
@@ -26,10 +29,10 @@ shard <- function(j) {
     ids <- readBin(file.path(scratch,paste0(j,".map")),integer(),ref$nrow)+1L
     keep <- which(bitwAnd(masks,bitwShiftL(1L,j))!=0L)
     object <- faissR:::file_cagra_build_cpp(ref,30L,4096L,8*1024^3,
-        4L,384L,TRUE,64L,128L)
+        4L,384L,TRUE,degree,2L*degree)
     on.exit(faissR:::file_cagra_release_cpp(object$pointer))
     stopifnot(object$backend_used=="cuda_cuvs_cagra_file",
-        object$graph_degree==64L,object$intermediate_graph_degree==128L,
+        object$graph_degree==degree,object$intermediate_graph_degree==2L*degree,
         object$nn_descent_niter==20L, object$query_batch_rows==4096L)
     search <- function(adaptive) {
         filename <- if (adaptive) paste0(j,".queries") else "all.queries"
@@ -112,7 +115,7 @@ score <- function(shards, arm) {
     print(list(arm=arm,recall=split))
     list(recall=split,hits=hits,ids=found,passed=all(split>0.99))
 }
-shards <- lapply(0:3,shard)
+shards <- lapply(seq_len(groups)-1L,shard)
 result <- list(all_shards=score(shards,"allrows"),adaptive=score(shards,"adaptive"),
     masked_replay=score(shards,"masked"),receipts=lapply(shards,"[[","receipt"),
     version=as.character(packageVersion("faissR")),queries=q)
