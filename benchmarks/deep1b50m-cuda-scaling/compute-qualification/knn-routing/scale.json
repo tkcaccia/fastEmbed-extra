@@ -1,0 +1,208 @@
+{
+  "scope": "CPU routing coverage only, no per-partition ANN or GPU",
+  "seed": 1947302,
+  "policy_sha256": {
+    "4": "a8ad5fad88020c64437ac8990df03030f9a33a14a1cd34653f0577a819f3a46e",
+    "8": "6aac1bdbab57ff3dac8b276b0ea1743e2edaf5dafa3830cc63f2a82141fd8c9f"
+  },
+  "reference_sha256": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83",
+  "panels": {
+    "10000000": {
+      "sha256": "0cff70a2670d2b14108d9f3195a21e75f7964128d2e2cdba5127ba568e6c7334",
+      "query_sha256": "b5ab55a7e026167716548a8678d88cabd8829dba02ae17acfc5e7674429169d0",
+      "exact_ids_sha256": "86ddec36cccb8c9dff9a5ce9b0a42c49ddd3fc58a2592a6fc034fcd97f87f603",
+      "shards": {
+        "4": {
+          "queries": 512,
+          "hits": 15353,
+          "possible": 15360,
+          "coverage": 0.9995442708333333,
+          "queries_with_all30": 505,
+          "query_se": 0.00017123519919110862,
+          "oracle_two_coverage": 0.9861979166666667,
+          "visits_per_query": 2.4512942,
+          "visit_reduction": 0.38717645,
+          "largest_reference_ratio": 1.0086796,
+          "largest_query_fraction": 0.6636034,
+          "reference_rows": [
+            2521699,
+            2517901,
+            2476856,
+            2483544
+          ],
+          "query_rows": [
+            5129810,
+            6636034,
+            6164628,
+            6582470
+          ]
+        },
+        "8": {
+          "queries": 512,
+          "hits": 15360,
+          "possible": 15360,
+          "coverage": 1.0,
+          "queries_with_all30": 512,
+          "query_se": 0.0,
+          "oracle_two_coverage": 0.9587890625,
+          "visits_per_query": 4.2437312,
+          "visit_reduction": 0.4695336,
+          "largest_reference_ratio": 1.0185232,
+          "largest_query_fraction": 0.59049,
+          "reference_rows": [
+            1253016,
+            1242884,
+            1249109,
+            1265172,
+            1229381,
+            1243694,
+            1243590,
+            1273154
+          ],
+          "query_rows": [
+            5144606,
+            5522326,
+            5855090,
+            5806869,
+            4721928,
+            4473609,
+            5007984,
+            5904900
+          ]
+        }
+      }
+    },
+    "50000000": {
+      "sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+      "query_sha256": "6a72f8e35d2062b8c6dace60542f49e4d2d01bace7747ab8b9b54ba8304cee2d",
+      "exact_ids_sha256": "dfb3ce8016978b42b83eee7d9b4b5b349f837d8667fcec988a927b3e7b2e225d",
+      "shards": {
+        "4": {
+          "queries": 256,
+          "hits": 7677,
+          "possible": 7680,
+          "coverage": 0.999609375,
+          "queries_with_all30": 254,
+          "query_se": 0.0002906976125701345,
+          "oracle_two_coverage": 0.992578125,
+          "visits_per_query": 2.45161348,
+          "visit_reduction": 0.38709663000000005,
+          "largest_reference_ratio": 1.00825288,
+          "largest_query_fraction": 0.66382852,
+          "reference_rows": [
+            12603161,
+            12601892,
+            12375456,
+            12419491
+          ],
+          "query_rows": [
+            25648093,
+            33191426,
+            30825284,
+            32915871
+          ]
+        },
+        "8": {
+          "queries": 256,
+          "hits": 7679,
+          "possible": 7680,
+          "coverage": 0.9998697916666667,
+          "queries_with_all30": 255,
+          "query_se": 0.00013020833333333336,
+          "oracle_two_coverage": 0.964453125,
+          "visits_per_query": 4.2445311,
+          "visit_reduction": 0.46943361250000004,
+          "largest_reference_ratio": 1.0170232,
+          "largest_query_fraction": 0.59043452,
+          "reference_rows": [
+            6264967,
+            6221356,
+            6235251,
+            6324314,
+            6152800,
+            6216388,
+            6228529,
+            6356395
+          ],
+          "query_rows": [
+            25721960,
+            27620900,
+            29272331,
+            29045003,
+            23622333,
+            22374217,
+            25048085,
+            29521726
+          ]
+        }
+      }
+    }
+  },
+  "historical_50m": {
+    "rechecked_queries": 8,
+    "exact_hits": 240,
+    "shards": {
+      "4": {
+        "queries": 128,
+        "hits": 3839,
+        "possible": 3840,
+        "coverage": 0.9997395833333333,
+        "queries_with_all30": 127,
+        "query_se": 0.0002604166666666666,
+        "oracle_two_coverage": 0.9940104166666667,
+        "visits_per_query": 2.45161348,
+        "visit_reduction": 0.38709663000000005,
+        "largest_reference_ratio": 1.00825288,
+        "largest_query_fraction": 0.66382852,
+        "reference_rows": [
+          12603161,
+          12601892,
+          12375456,
+          12419491
+        ],
+        "query_rows": [
+          25648093,
+          33191426,
+          30825284,
+          32915871
+        ]
+      },
+      "8": {
+        "queries": 128,
+        "hits": 3838,
+        "possible": 3840,
+        "coverage": 0.9994791666666667,
+        "queries_with_all30": 126,
+        "query_se": 0.00036683197627646594,
+        "oracle_two_coverage": 0.9666666666666667,
+        "visits_per_query": 4.2445311,
+        "visit_reduction": 0.46943361250000004,
+        "largest_reference_ratio": 1.0170232,
+        "largest_query_fraction": 0.59043452,
+        "reference_rows": [
+          6264967,
+          6221356,
+          6235251,
+          6324314,
+          6152800,
+          6216388,
+          6228529,
+          6356395
+        ],
+        "query_rows": [
+          25721960,
+          27620900,
+          29272331,
+          29045003,
+          23622333,
+          22374217,
+          25048085,
+          29521726
+        ]
+      }
+    }
+  },
+  "seconds": 151.645,
+  "peak_rss_kib": 384012,
+  "threads": 3
+}

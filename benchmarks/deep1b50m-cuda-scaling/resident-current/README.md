@@ -1,0 +1,170 @@
+# Figure 6. Resident Deep1B 50M with initialization included
+
+Compare three operations on 50 million 96-dimensional float32 vectors.
+The current pair uses one and two RTX PRO 6000 Blackwell GPUs and eight physical CPU
+cores. Use the ordered input from the original comparison, seed 42, and one
+fit per configuration. This is a resident study. No saved initial coordinates
+are supplied. PCA has no separate column.
+
+| Column | Timed operation | Input already in RAM |
+|---|---|---|
+| KNN | Index construction, query routing, search, merging and host result assembly | Feature matrix |
+| t-SNE | Public fit including PCA initialization, affinity preparation and all 750 iterations | Feature matrix and KNN |
+| Fuzzy UMAP | Public fit including fuzzy graph construction, spectral initialization and all 200 epochs | Feature matrix and KNN |
+
+The timer covers the public function through the return of host coordinates.
+Graph checks and repair performed inside that call count toward its time.
+Input staging, the independent recall audit, coordinate export, quality
+assessment and plotting take place outside the timers. Peak worker RSS,
+the largest simultaneous sum of GPU memory and the highest peak on any
+card are sampled separately for each operation. The resident matrix and
+any objects still held in memory contribute to those peaks.
+
+Use the [published measurements](results/figure6.csv) with `render.R`.
+The figure omits failed fits and explains their outcomes. The one-card
+cuML t-SNE fit could not allocate another 12.4 GB of GPU memory. The
+UMAP fit returned at least one nonfinite coordinate, reported as
+[NVIDIA/cuML issue 9042](https://github.com/NVIDIA/cuml/issues/9042). The saved output
+checks do not distinguish a failure in initialization from one in
+optimization. Neither attempt duration represents a successful fit.
+
+## CPU placement
+
+The first one- and two-card fits used the first eight distinct physical
+cores allowed by the host. Both selected 0 through 7, outside the GPUs'
+reported affinity. The revised launcher prefers cores local to the
+allocated cards, within the host CPU mask. It records the effective
+selection in `cpu-binding.json`. Repeat the one-card control alongside
+any two-card retest. Neither the availability of local CPU cores nor a
+speed benefit is guaranteed.
+
+## Estimators
+
+The R worker calls `fastEmbedR::precompute_knn()` once. This uses the native
+faissR CUDA interface. It calls `fastEmbedR::tsne(x, nn = graph, ...)` and
+`fastEmbedR::umap(x, nn = graph, ...)` on that graph. The t-SNE fit uses
+30 neighbors, perplexity 30, 250 exaggerated and 500 ordinary iterations.
+Its native PCA initializer may use a single card even in a multi-GPU fit.
+UMAP computes a fresh spectral start. The fit receipts record the actual
+initializers, schedules, graph preparation and device assignments.
+
+The RAPIDS worker builds 31 columns with cuVS all-neighbors, places the
+self entry first and checks the other 30 neighbors. It passes that graph
+to each public cuML estimator. It explicitly requests
+[cuML t-SNE with PCA](https://docs.nvidia.com/cuml/latest/api/generated/cuml.manifold.TSNE/)
+because cuML otherwise initializes randomly. It requests
+[cuML UMAP with spectral initialization](https://docs.nvidia.com/cuml/latest/api/generated/cuml.manifold.UMAP/).
+Other package-specific settings, including the UMAP minimum distance, can
+differ. This comparison measures workflows with native initialization.
+It does not isolate optimizer differences under identical starting coordinates.
+
+With precomputed neighbors the two cuML fits run on one GPU. Show each
+at that allocation only. The integrated cuVS plus cuML workflow is a separate
+end-to-end comparison in [rapids-integrated-8gpu](../rapids-integrated-8gpu/).
+Do not subtract a separately measured neighbor time from it.
+
+## Reproduction
+
+The release used [faissR at d3b3a0d](https://github.com/tkcaccia/faissR/commit/d3b3a0dd4d4251682eaf79233c7a89254ed7a1ed)
+and [fastEmbedR at 5530cf3](https://github.com/tkcaccia/fastEmbedR/commit/5530cf3c8fe2b6910221d55b1d7eebf2333ca5eb).
+The package source manifest has SHA-256
+`e3d365c755c3b5e7a2b93a3de8fdde01412734304fd5fe470457e41faa2aa475`.
+The pinned R image includes cuVS 26.06. The standalone RAPIDS estimators
+use cuVS and cuML 26.12.00. The comparison is between complete workflows.
+
+Use [compute-qualification/runtime](../compute-qualification/runtime/) with
+`--resident-worker` to build the two R packages from clean, recorded commits
+and compile the validator. The RAPIDS arm uses the separate 26.12.00 image
+in the original [one-card specification](../resident-paired-20261211/jobs-1e60f79ebe4c/nvidia-rtx-pro-6000-g1.json).
+Neither R package needs Python. The companion study uses Python
+for the RAPIDS Python API, data preparation, monitoring and scoring.
+
+In each fresh allocation stage the worker, `prepare-worker.sh`, `cpu_binding.py`, `inputs.py`,
+the two files `input-receipt.json` and `exact-50m.csv` from the archived
+[shared inputs](../resident-paired-20261211/runner-source/shared/), and the
+common `monitor.py` and `publish_worker.py` from compute-qualification.
+For the R fit also stage `runtime/restore.sh` and the R files `measure.R`,
+`resident-common.R`, `load-validator.R`, `knn.R` and `embeddings.R`.
+For RAPIDS stage `rapids.py`. The source fbin is the 100M mod-10 sample.
+Only the first 50M vectors are used. To generate that matrix from the
+[original Yandex DEEP file](https://big-ann-benchmarks.com/neurips21.html#benchmark-datasets),
+take zero-based rows 9, 19, 29 and so on through 499,999,999. The input to
+the worker has the 100M-row header, with the same stride through 999,999,999.
+The selected 19.2 GB payload excludes the eight-byte header. Its SHA-256 is
+`31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890`. Verify their exact SHA-256 and panel
+identities before fitting. Use private directories and a bounded allocation.
+Each command below runs in its own fresh directory.
+
+```sh
+python3 -Bu publish_worker.py "$output" --require fit/complete.json \
+  --require monitor/resource-audit.json -- bash worker.sh "$source_fbin" \
+  "$runtime" "$receipt_sha" "$source_sha" "$cards" "$fit_limit_seconds"
+
+python3 -Bu publish_worker.py "$output" --require fit/complete.json \
+  --require monitor/resource-audit.json -- bash rapids-worker.sh \
+  "$source_fbin" "$fit_limit_seconds"
+```
+
+Audit KNN recall on 128 fixed queries against all 50M rows, including
+64 held-out queries. Both mean recalls must exceed 0.99. Check complete,
+finite coordinates and evaluate ranks within the same separate 2,000 rows.
+Keep failed attempts and audit evidence. Never convert a failed fit into
+an elapsed time or express an allocation count as the number of GPUs used
+by every stage.
+
+For each R allocation, collect `records/` and provider `job-status.json`
+with id, status, flavor, started and finished. Import using the independently
+verified SHA-256 of the builder's sources.json and the first UTC start date.
+
+```sh
+python3 -B import_receipts.py --source-sha256 "$source_sha" \
+  --run-date "$run_date" --output native.csv "$one" "$two"
+python3 -B import_rapids.py --pair --native native.csv --rapids "$rapids_one" \
+  --output verified-comparison.csv
+Rscript --vanilla render.R verified-comparison.csv figure6.pdf pair
+```
+
+To prepare the complete release from the two verified R runs and the recorded one-card RAPIDS attempt,
+use an empty destination path. The exporter runs both importers and
+records the settings, stage timings, memory measurements, recall and
+layout scores alongside the plotting data. It excludes coordinate files.
+
+```sh
+python3 -B evidence.py --pair --source-sha256 "$source_sha" --run-date "$run_date" \
+  --output "$release" --rapids "$rapids_one" "$one" "$two"
+(cd "$release" && sha256sum -c SHA256SUMS)
+Rscript --vanilla render.R "$release/figure6.csv" figure6.pdf pair
+```
+
+The cuVS KNN curve reuses the one- and two-card 11 December KNN timings.
+For those two points only, the memory window covers the entire KNN
+worker group. The new one-card cuVS graph is checked independently for
+the two cuML fits. Every row preserves its source job, measurement date
+and memory scope. No old embedding time enters this comparison.
+
+The published comparison requires exactly the one- and two-GPU allocations.
+Without the pair option, the full-study importer and renderer require all four
+allocations. Both protocols require a complete ledger including explicit
+unsupported configurations, memory failures and rejected layouts. The older supplied-start study can only
+be rendered in historical mode. Its separate PCA timer cannot be added to
+its old t-SNE fits. Its UMAP times also exclude spectral initialization.
+
+## Offline checks
+
+```sh
+d=$(mktemp -d)
+bash build-validator.sh "$d/validator.so"
+Rscript --vanilla test-measure.R "$d/validator.so"
+Rscript --vanilla test-knn.R
+Rscript --vanilla test-embeddings.R
+Rscript --vanilla test-render.R
+python3 -B test-cpu-binding.py
+python3 -B test-inputs.py
+python3 -B test-rapids.py
+python3 -B test-import-receipts.py
+python3 -B test-import-rapids.py
+python3 -B test-evidence.py
+```
+
+The fixture tests check timing boundaries, validation and rendering.
+Only completed device runs provide performance measurements.

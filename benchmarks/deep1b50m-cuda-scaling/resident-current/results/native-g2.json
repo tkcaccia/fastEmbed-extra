@@ -1,0 +1,603 @@
+{
+  "job": {
+    "id": "6b2b7c171ba84414f28c229e",
+    "flavor": "rtx-pro-6000x2",
+    "status": "COMPLETED",
+    "started": "2026-12-23 07:45:34.322000+00:00",
+    "finished": "2026-12-23 08:01:55.424000+00:00",
+    "seconds": 981.102
+  },
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "rows": 50000000,
+  "k": 30,
+  "seed": 42,
+  "storage": "resident",
+  "status": {
+    "rows": 50000000,
+    "cards": 2,
+    "exported": [
+      "tsne",
+      "umap"
+    ],
+    "k": 30
+  },
+  "sampled_resources": {
+    "knn": {
+      "samples": 2193,
+      "peak_sampled_RSS_MiB": 117444.1015625,
+      "peak_total_GPU_MiB": 49968,
+      "peak_per_GPU_MiB": [
+        24983,
+        24985
+      ],
+      "mean_per_GPU_percent": [
+        48.20018239854081,
+        48.404012767897854
+      ]
+    },
+    "tsne": {
+      "samples": 1028,
+      "peak_sampled_RSS_MiB": 53359.1640625,
+      "peak_total_GPU_MiB": 36858,
+      "peak_per_GPU_MiB": [
+        31381,
+        5477
+      ],
+      "mean_per_GPU_percent": [
+        66.66245136186771,
+        65.55544747081711
+      ]
+    },
+    "umap": {
+      "samples": 528,
+      "peak_sampled_RSS_MiB": 44528.1015625,
+      "peak_total_GPU_MiB": 97374,
+      "peak_per_GPU_MiB": [
+        61529,
+        35873
+      ],
+      "mean_per_GPU_percent": [
+        29.852272727272727,
+        29.827651515151516
+      ]
+    }
+  },
+  "recall": {
+    "queries": 128,
+    "reference_rows": 50000000,
+    "k": 30,
+    "hits": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      28,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      29,
+      28,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "mean_recall": 0.9955729166666667,
+    "min_recall": 0.9333333333333333,
+    "passed": true,
+    "screen_recall": 0.9947916666666666,
+    "holdout_queries": 64,
+    "holdout_recall": 0.9963541666666667,
+    "holdout_rule": "even positions after sorting the one-based query IDs",
+    "reference_sha256": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83",
+    "audit_ids_sha256": "0f625b703dc0f7bac6f020ddb7c63317921d68a8468b4cf18e4bcfc231a01acd",
+    "candidate_sha256": "2c4a10dfa5e6dc61aaf6c22591b1801c3e53e3f2e6a55acb0f79ed680a7a0d61",
+    "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+    "numpy": "2.4.6"
+  },
+  "sources": {
+    "faissR": {
+      "base_commit": "d3b3a0dd4d4251682eaf79233c7a89254ed7a1ed",
+      "modified": false,
+      "sha256": "8a2c7a17b35728159651a4281f5521270bc78b17016a26b654007330ebe0f6f5"
+    },
+    "fastEmbedR": {
+      "base_commit": "5530cf3c8fe2b6910221d55b1d7eebf2333ca5eb",
+      "modified": false,
+      "sha256": "40d11c8350cd8730249d812230de10b4be1c5c158d8c69ef84cd38d3e5034ed7"
+    }
+  },
+  "cpu_workers": 8,
+  "cards": 2,
+  "receipt_archive_sha256": "0c7e7ad1abdbde2c5e5519d3c1be6b95df1b9a0155e4b6e781126adf0c71c1b0",
+  "methods": {
+    "knn": {
+      "seconds": 518.275,
+      "stages": {
+        "knn": 518.275
+      },
+      "receipt_sha256": "ef085d1e8a37cff8415435abe5bb0c9b20501244daf174285818260a3f66c9f4",
+      "config": {
+        "actual_backend": "cuda_cuvs_multi_cagra",
+        "knn_provider": "faissR",
+        "distribution": "sharded",
+        "device_reference_rows": [
+          25000000,
+          25000000
+        ],
+        "per_device_work": [
+          50000000,
+          50000000
+        ],
+        "index_build_count": 2,
+        "replication_bytes": 0,
+        "index_build_seconds": 300.455482562,
+        "search_seconds": 216.235817523,
+        "build_seconds": 296.184863781,
+        "search_timing": {
+          "query_read_seconds": 8.40780104199997,
+          "search_seconds": 207.828016481,
+          "merge_seconds": 15.500988839,
+          "query_and_merge_overlap_seconds": 15.499765542,
+          "merge_cpu_workers": 2,
+          "device_query_rows": [
+            50000000,
+            50000000
+          ],
+          "device_query_seconds": [
+            204.844046817999,
+            205.472864709
+          ],
+          "device_query_upload_bytes": [
+            9600811008,
+            9600761856
+          ],
+          "device_candidate_download_bytes": [
+            18600000000,
+            18600000000
+          ]
+        },
+        "build_timing": {
+          "device_build_seconds": [
+            296.184863781,
+            295.985422527
+          ],
+          "device_upload_seconds": [
+            4.265311723,
+            4.303297737
+          ]
+        },
+        "distribution_plan": {
+          "requested": "auto",
+          "selected": "sharded",
+          "reference_shards": 2,
+          "query_groups": 1,
+          "host_workspace_bytes": 118111600640,
+          "max_device_bytes_estimate": 30723096576,
+          "min_device_budget_bytes": 91308235161.6,
+          "min_sm_ghz": 456.84,
+          "hybrid_peer_access": false,
+          "replica_peer_access": true,
+          "query_and_result_bytes_upper_bound": 75600000000,
+          "index_copy_bytes_estimate": 0,
+          "relative_work": {
+            "sharded": 446412411.347518,
+            "hybrid": null,
+            "replicated": 666741146.572104
+          }
+        },
+        "source_read_and_upload_seconds": 4.303297737,
+        "index_replication_seconds": 0,
+        "query_search_and_merge_seconds": 216.284651177,
+        "query_merge_overlap_enabled": true,
+        "graph_assembly_seconds": 15.500988839,
+        "nn_descent_niter": 20,
+        "cagra_settings": {
+          "width": 4,
+          "queue": 384,
+          "builder": "nn_descent",
+          "graph_degree": 32,
+          "intermediate_degree": 64,
+          "batch_rows": 4096,
+          "memory_limit_bytes": 488205750272
+        },
+        "timing_scope": "Resident precompute_knn with host output, excluding input loading and audit",
+        "gpu_devices": [
+          0,
+          1
+        ]
+      }
+    },
+    "tsne": {
+      "seconds": 246.625,
+      "stages": {
+        "preprocess": 1.27300000000002,
+        "supplied_graph_handling": 46.204,
+        "initialization": 19.6130000000001,
+        "embedding": 178.695
+      },
+      "receipt_sha256": "59b71217be1705b4d438c78bf8dae94753257a5341cb887d1d1f0361bc8d9f9e",
+      "config": {
+        "backend": "cuda",
+        "cuda_stage_seconds": {
+          "context_create": 2.932261948,
+          "knn_shard_upload": 0.869920048,
+          "knn_shard_ready": 2.5023e-05,
+          "layout_upload": 0.131227147,
+          "iteration_begin": 0.049335403,
+          "iteration_attract": 0.010982591,
+          "per_device_attraction": [
+            141.409380554199,
+            137.858413604736
+          ],
+          "iteration_finish": 164.673336092,
+          "layout_download": 0.104470358,
+          "output_convert": 0.573320638
+        },
+        "per_device_repulsion_rows": [
+          50000000,
+          0
+        ],
+        "fft_elapsed_sec": 153.2277257967,
+        "affinity_elapsed_sec": 3.802207019,
+        "timing_scope": "Resident tsne from supplied KNN including native initialization and optimization",
+        "nn_engine": "supplied",
+        "init": "pca_rsvd",
+        "init_backend": "cuda_native_rsvd",
+        "optimizer": "cuda_resident_coordinated_nccl",
+        "optimization_elapsed_sec": 164.87178717,
+        "early_exaggeration_iter_actual": 250,
+        "n_iter_actual": 500,
+        "max_iter_actual": 750,
+        "probabilities": "implicit_uniform_cuda_shards",
+        "fft_ownership": "coordinator_global_fft",
+        "per_device_attraction_edges": [
+          750000000,
+          750000000
+        ],
+        "graph_cache": {
+          "graph_cache_mode": "resident_uniform_ids",
+          "graph_cache_bytes": 6000000000
+        },
+        "neighbor_repair": {
+          "slots": 2,
+          "changed_rows": 17727,
+          "groups": 127,
+          "scanned_zero_rows": 17727,
+          "search_passes": 1,
+          "search_backend": "cpu_exact"
+        },
+        "gpu_devices": [
+          0,
+          1
+        ],
+        "perplexity": 30,
+        "learning_rate": "auto_opt_sne_n_over_early_exaggeration"
+      },
+      "repair": {
+        "slots": 2,
+        "changed_rows": 17727,
+        "groups": 127,
+        "scanned_zero_rows": 17727,
+        "search_passes": 1,
+        "search_backend": "cpu_exact"
+      },
+      "quality": {
+        "rows": 50000000,
+        "dimensions": 2,
+        "bytes": 400000000,
+        "sha256": "2742b0047a7f14146218e82b2c71090a0c2e58ae5faf0336e632e712f1cd77bb",
+        "all_finite": true,
+        "finite_rows": 50000000,
+        "coordinate_min": [
+          -95.53872680664062,
+          -89.98925018310547
+        ],
+        "coordinate_max": [
+          85.08354187011719,
+          94.58114624023438
+        ],
+        "minimum_rows": [
+          38563721,
+          19535425
+        ],
+        "maximum_rows": [
+          776249,
+          21419497
+        ],
+        "maximum_radius_from_origin": 96.32754324787119,
+        "maximum_radius_row": 27099772,
+        "row_index_base": 1,
+        "method": "tsne",
+        "evaluated_rows": 2000,
+        "metrics": {
+          "10": {
+            "trustworthiness": 0.9206076089695138,
+            "continuity": 0.8764226505416981,
+            "preservation": 0.24825
+          },
+          "30": {
+            "trustworthiness": 0.8776473522640061,
+            "continuity": 0.8546699582160826,
+            "preservation": 0.2914
+          },
+          "100": {
+            "trustworthiness": 0.8168379616112462,
+            "continuity": 0.8197936631522034,
+            "preservation": 0.3449
+          }
+        },
+        "k": 30,
+        "trustworthiness": 0.8776473522640061,
+        "continuity": 0.8546699582160826,
+        "preserve_at_30": 0.2914,
+        "scope": "exact_within_common_evaluation_rows",
+        "ties": "ascending one-based input ID",
+        "evaluation_ids_sha256": "dc9ddc8b563d8fd52caa5cf83929fd7898464677562060ac8843c2d94a499aa7",
+        "evaluation_features_sha256": "a781d5a873e803fee5c0bf038474796ffff1ea3aec4307e2d67a781706749a6e",
+        "evaluation_layout_sha256": "32e2f12fac5b23d7e2e03ba196e0ea84848b700db35895ebdb50bad00832d2d3",
+        "initialization": "package-native",
+        "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+        "numpy": "2.4.6"
+      }
+    },
+    "umap": {
+      "seconds": 123.496,
+      "stages": {
+        "preprocess": 1.88099999999997,
+        "supplied_graph_handling": 5.70999999999992,
+        "embedding": 115.573
+      },
+      "receipt_sha256": "a4f4626a540b971e0663f18b3c14db8ef64295f7548ba313d894350d1caaebd1",
+      "config": {
+        "backend": "cuda",
+        "timing_scope": "Resident umap from supplied KNN including native initialization and optimization",
+        "nn_engine": "supplied",
+        "init_backend": "cuda_wide_csr_diffusion",
+        "optimizer": "cuda_resident_umap_coordinated_nccl",
+        "initialization_elapsed_sec": 2.785865493,
+        "optimization_elapsed_sec": 33.381137683,
+        "n_epochs": 200,
+        "min_dist": 0.01,
+        "spectral_n_iter": 25,
+        "graph_nnz": 2599677308,
+        "synchronization_seconds": 4.09238617134094,
+        "device_phase_seconds": [
+          [
+            28.5666395425796,
+            28.5167657203674
+          ],
+          [
+            2.66170569038391,
+            2.71230959796906
+          ],
+          [
+            0.15759311914444,
+            0.160192607462406
+          ],
+          [
+            1.38088137388229,
+            1.37887542247772
+          ]
+        ],
+        "graph_component_count": 3,
+        "graph_largest_component_fraction": 0.99999854,
+        "graph_cache": {
+          "graph_cache_mode": "retained_device_csr",
+          "graph_cache_bytes": 24399394816
+        },
+        "neighbor_repair": {
+          "slots": 1,
+          "changed_rows": 17727,
+          "groups": 127,
+          "scanned_zero_rows": 17727,
+          "search_passes": 1,
+          "search_backend": "cpu_exact"
+        },
+        "per_device_edge_visits": [
+          259293188200,
+          259183623800
+        ],
+        "gpu_devices": [
+          0,
+          1
+        ],
+        "learning_rate": 1
+      },
+      "graph_build": {
+        "routing": "cuda_exchange",
+        "seconds": 9.987465355,
+        "device_edges": [
+          1300118560,
+          1299558748
+        ],
+        "membership_rows_solved": 50000000,
+        "membership_parameters_reused": true,
+        "cross_owner_records_via_cuda": [
+          374265881,
+          373919345
+        ]
+      },
+      "repair": {
+        "slots": 1,
+        "changed_rows": 17727,
+        "groups": 127,
+        "scanned_zero_rows": 17727,
+        "search_passes": 1,
+        "search_backend": "cpu_exact"
+      },
+      "quality": {
+        "rows": 50000000,
+        "dimensions": 2,
+        "bytes": 400000000,
+        "sha256": "539974c2796ce453ff3692e7855da37a13c02308c6dbce33d10ea5994ee2fe0b",
+        "all_finite": true,
+        "finite_rows": 50000000,
+        "coordinate_min": [
+          -16.0,
+          -16.0
+        ],
+        "coordinate_max": [
+          16.0,
+          16.0
+        ],
+        "minimum_rows": [
+          499530,
+          1420685
+        ],
+        "maximum_rows": [
+          1192770,
+          499530
+        ],
+        "maximum_radius_from_origin": 22.627416997969522,
+        "maximum_radius_row": 499530,
+        "row_index_base": 1,
+        "method": "umap",
+        "evaluated_rows": 2000,
+        "metrics": {
+          "10": {
+            "trustworthiness": 0.8341221466364324,
+            "continuity": 0.8621374905517762,
+            "preservation": 0.1603
+          },
+          "30": {
+            "trustworthiness": 0.8136436002387653,
+            "continuity": 0.8315760978937494,
+            "preservation": 0.229
+          },
+          "100": {
+            "trustworthiness": 0.7874884184914842,
+            "continuity": 0.7919906839686401,
+            "preservation": 0.320395
+          }
+        },
+        "k": 30,
+        "trustworthiness": 0.8136436002387653,
+        "continuity": 0.8315760978937494,
+        "preserve_at_30": 0.229,
+        "scope": "exact_within_common_evaluation_rows",
+        "ties": "ascending one-based input ID",
+        "evaluation_ids_sha256": "dc9ddc8b563d8fd52caa5cf83929fd7898464677562060ac8843c2d94a499aa7",
+        "evaluation_features_sha256": "a781d5a873e803fee5c0bf038474796ffff1ea3aec4307e2d67a781706749a6e",
+        "evaluation_layout_sha256": "1438996cf6e32ca3355bd73b45b10a18463c18b1d48706df9da0d7ffed81b9ad",
+        "initialization": "package-native",
+        "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+        "numpy": "2.4.6"
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+"""Figure 6 resident input preparation and post-fit audits, outside fit timers.
+
+    python inputs.py prepare SOURCE_FBIN WORK RECORDS
+    python inputs.py recall WORK RECORDS PREDICTED.csv
+    python inputs.py score WORK RECORDS {tsne,umap} LAYOUT.f32
+
+Both CSV panels and neighbor IDs are one-based. Raw matrices are row-major
+little-endian float32 without an fbin header. The original evaluation panel
+is fixed in the historical receipt, independent of the exact KNN queries.
+Each embedding computes its own starting coordinates inside its timed fit.
+"""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+import struct
+from tempfile import TemporaryDirectory
+import time
+
+import numpy as np
+from scipy.spatial.distance import cdist
+
+N, D, K, SOURCE_N, SEED = 50_000_000, 96, 30, 100_000_000, 42
+BLOCK = 262144
+HERE = Path(__file__).resolve().parent
+SHARED = HERE.parent / "resident-paired-20261211" / "runner-source" / "shared"
+PREFIX = "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890"
+RECEIPT = "506b0f59e0c7bf8779ef93c42addfc00dbb70dc8687e2a3ee62f1964e9a14bc7"
+EXACT = "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83"
+EVAL_IDS = "dc9ddc8b563d8fd52caa5cf83929fd7898464677562060ac8843c2d94a499aa7"
+QUERY_IDS = "0f625b703dc0f7bac6f020ddb7c63317921d68a8468b4cf18e4bcfc231a01acd"
+INITIALIZATION = "package-native"
+STAGED_FILES = ("input.f32", "audit-rows.csv", "evaluation-rows.csv")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def save(path, data):
+    text = json.dumps(data, allow_nan=False, indent=2) + "\n"
+    with path.open("x") as f:
+        f.write(text)
+
+
+def asset(name):
+    local = HERE / name
+    return local if local.is_file() else SHARED / name
+
+
+def identity(path):
+    st = path.stat()
+    return [st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+
+
+def hash_ids(ids):
+    return hashlib.sha256(np.asarray(ids, dtype="<i8").tobytes()).hexdigest()
+
+
+def neighbor_rows(path, n=N, k=K):
+    groups = {}
+    with path.open(newline="", encoding="utf-8") as f:
+        reader = csv.reader(f, strict=True)
+        require(next(reader, None) == ["row", "rank", "neighbor"], "neighbor CSV header")
+        for row in reader:
+            require(len(row) == 3 and all(v.isascii() and v.isdecimal() for v in row),
+                    "expected integer row, rank and neighbor")
+            q, rank, j = map(int, row)
+            require(1 <= q <= n and 1 <= j <= n and j != q, "invalid neighbor ID")
+            hits = groups.setdefault(q, set())
+            require(rank == len(hits)+1 <= k and j not in hits, "duplicate or missing rank")
+            hits.add(j)
+    require(groups and all(len(v) == k for v in groups.values()), "incomplete neighbor sets")
+    return groups
+
+
+def historical(receipt, exact):
+    raw = receipt.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == RECEIPT and
+            hashlib.sha256(exact.read_bytes()).hexdigest() == EXACT,
+            "historical input receipt or exact panel changed")
+    meta = json.loads(raw)
+    require((meta["rows"], meta["dimensions"], meta["bytes"], meta["prefix_sha256"])
+            == (N, D, 4*N*D, PREFIX), "wrong historical input")
+    evaluation = meta["evaluation_rows"]
+    reference = neighbor_rows(exact)
+    queries = sorted(reference)
+    require(len(evaluation) == 2000 and evaluation == sorted(set(evaluation)) and
+            1 <= evaluation[0] <= evaluation[-1] <= N and hash_ids(evaluation) == EVAL_IDS,
+            "historical evaluation IDs changed")
+    require(len(queries) == 128 and hash_ids(queries) == QUERY_IDS and
+            set(queries).isdisjoint(evaluation), "historical audit IDs changed")
+    return meta, reference
+
+
+def stage_prefix(source, dst, expected, rows=N, columns=D, source_rows=SOURCE_N):
+    require(source.stat().st_size == 8+4*columns*source_rows and 0 < rows <= source_rows,
+            "incorrect source size")
+    digest = hashlib.sha256()
+    with source.open("rb") as src, dst.open("xb") as out:
+        require(struct.unpack("<II", src.read(8)) == (source_rows, columns), "fbin header")
+        left = rows * columns * 4
+        while left:
+            data = src.read(min(1 << 24, left))
+            require(data and np.isfinite(np.frombuffer(data, "<f4")).all(), "short or nonfinite input")
+            digest.update(data)
+            out.write(data)
+            left -= len(data)
+    require(digest.hexdigest() == expected and dst.stat().st_size == 4*rows*columns,
+            "raw feature prefix SHA-256 mismatch")
+
+
+def evaluation_features(path, meta):
+    n, d = meta["rows"], meta["dimensions"]
+    require(path.stat().st_size == n*d*4, "staged feature length")
+    x = np.memmap(path, "<f4", mode="r", shape=(n, d))
+    panel = x[np.asarray(meta["evaluation_rows"], dtype=np.int64)-1]
+    require(hashlib.sha256(panel.tobytes()).hexdigest() == meta["evaluation_sha256"],
+            "the 2,000 evaluation features differ from the historical panel")
+    return panel
+
+
+def row_csv(ids):
+    return ("row\n" + "".join(f"{i}\n" for i in ids)).encode("ascii")
+
+
+def prepare(source, work, records, meta, reference):
+    work.mkdir(parents=True, exist_ok=True)
+    records.mkdir(parents=True, exist_ok=True)
+    panels = {"audit-rows.csv": sorted(reference), "evaluation-rows.csv": meta["evaluation_rows"]}
+    require(not (records/"input.json").exists() and all(not (work/f).exists() for f in STAGED_FILES),
+            "input directory already contains staged files")
+    with TemporaryDirectory(dir=work) as tmp:
+        tmp = Path(tmp)
+        begin = time.monotonic()
+        stage_prefix(source, tmp/"input.f32", PREFIX, N, D, SOURCE_N)
+        input_s = time.monotonic()-begin
+        evaluation_features(tmp/"input.f32", meta)
+        for name, ids in panels.items():
+            (tmp/name).write_bytes(row_csv(ids))
+        for name in STAGED_FILES:
+            (tmp/name).chmod(0o444)
+            (work/name).hardlink_to(tmp/name)
+    info = dict(n=N, dimensions=D, k=K, seed=SEED, epochs=200, distance="euclidean",
+        input_sha256=PREFIX, input_stage_seconds=input_s, initialization=INITIALIZATION,
+        selection="first 50M rows of 100M mod10 fbin, SHA-256 excludes the header",
+        evaluation_rows=meta["evaluation_rows"], evaluation_sha256=meta["evaluation_sha256"],
+        audit_queries=sorted(reference), holdout_queries=sorted(reference)[1::2],
+        evaluation_ids_sha256=EVAL_IDS, audit_ids_sha256=QUERY_IDS, index_base=1,
+        exact_sha256=EXACT, receipt_sha256=RECEIPT, numpy=np.__version__,
+        files={name: identity(work/name) for name in STAGED_FILES})
+    save(records/"input.json", info)
+    print(f"Prepared {N} rows and two one-based panels for package-native initialization", flush=True)
+
+
+def verify(work, records, meta, ref):
+    receipt = json.loads((records/"input.json").read_text())
+    require(receipt["input_sha256"] == PREFIX and
+            receipt.get("initialization") == INITIALIZATION and
+            set(receipt["files"]) == set(STAGED_FILES) and
+            receipt["exact_sha256"] == EXACT and receipt["receipt_sha256"] == RECEIPT and
+            receipt["evaluation_sha256"] == meta["evaluation_sha256"] and
+            receipt["audit_ids_sha256"] == QUERY_IDS and receipt["evaluation_ids_sha256"] == EVAL_IDS and
+            receipt["evaluation_rows"] == meta["evaluation_rows"] and
+            receipt["audit_queries"] == sorted(ref) and receipt["holdout_queries"] == sorted(ref)[1::2],
+            "wrong input receipt")
+    for name in STAGED_FILES:
+        require(identity(work/name) == receipt["files"][name], f"staged file changed: {name}")
+    require((work/"audit-rows.csv").read_bytes() == row_csv(sorted(ref)) and
+            (work/"evaluation-rows.csv").read_bytes() == row_csv(meta["evaluation_rows"]),
+            "changed panel IDs")
+
+
+def recall(ref, observed, n=N, k=K):
+    require(ref and ref.keys() == observed.keys() and len(ref) % 2 == 0, "wrong query panel")
+    hits = [len(observed[q] & ref[q]) for q in sorted(ref)]
+    mean = sum(hits)/(len(hits)*k)
+    holdout = sum(hits[1::2])/(len(hits)//2*k)
+    return dict(queries=len(hits), reference_rows=n, k=k, hits=hits,
+        mean_recall=mean, min_recall=min(hits)/k, passed=min(mean, holdout) > .99,
+        screen_recall=sum(hits[0::2])/(len(hits)//2*k),
+        holdout_queries=len(hits)//2, holdout_recall=holdout,
+        holdout_rule="even positions after sorting the one-based query IDs")
+
+
+def ranks(x):
+    distance = cdist(x, x, "sqeuclidean")
+    np.fill_diagonal(distance, np.inf)
+    order = np.argsort(distance, axis=1, kind="stable")
+    rank = np.empty(order.shape, dtype=np.int32)
+    rank[np.arange(len(order))[:,None], order] = np.arange(1, len(order)+1)
+    return rank, order
+
+
+def quality(x, y, scales=(10,30,100)):
+    require(len(x) == len(y) and np.isfinite(x).all() and np.isfinite(y).all(), "incomplete panel")
+    n = len(x)
+    rx, ox = ranks(x)
+    ry, oy = ranks(y)
+    result = {}
+    for k in scales:
+        require(0 < 2*k < n, "panel too small")
+        xr = np.take_along_axis(rx, oy[:,:k], axis=1)
+        yr = np.take_along_axis(ry, ox[:,:k], axis=1)
+        denom = n*k*(2*n-3*k-1)
+        result[str(k)] = dict(
+            trustworthiness=1-2*int(np.maximum(xr-k,0).sum())/denom,
+            continuity=1-2*int(np.maximum(yr-k,0).sum())/denom,
+            preservation=float(np.mean(xr <= k)))
+    return result
+
+
+def coordinates(path, n, rows, block=BLOCK):
+    require(path.stat().st_size == 8*n, "wrong layout size")
+    before = identity(path)
+    digest = hashlib.sha256()
+    lo, hi = np.full(2, np.inf), np.full(2, -np.inf)
+    low_at, high_at = np.zeros(2,dtype=int), np.zeros(2,dtype=int)
+    radius, farthest = -1., 0
+    panel = np.empty((len(rows),2), dtype="<f4")
+    ids = np.asarray(rows,dtype=np.int64)-1
+    require(len(ids) and np.all(np.diff(ids) > 0) and 0 <= ids[0] <= ids[-1] < n, "layout panel")
+    with path.open("rb") as stream:
+        for start in range(0,n,block):
+            count = min(block,n-start)
+            raw = stream.read(8*count)
+            require(len(raw) == count*8, "short layout read")
+            digest.update(raw)
+            chunk = np.frombuffer(raw,"<f4").reshape(count,2)
+            require(np.isfinite(chunk).all(), "nonfinite coordinate in the full layout")
+            left, right = np.searchsorted(ids, [start, start+count])
+            panel[left:right] = chunk[ids[left:right] - start]
+            for col in (0,1):
+                vals = chunk[:,col]
+                a, b = int(vals.argmin()), int(vals.argmax())
+                if vals[a] < lo[col]:
+                    lo[col], low_at[col] = vals[a], start+a+1
+                if vals[b] > hi[col]:
+                    hi[col], high_at[col] = vals[b], start+b+1
+            d2 = np.einsum("ij,ij->i", chunk, chunk, dtype=np.float64)
+            i = int(d2.argmax())
+            if d2[i] > radius:
+                radius, farthest = float(d2[i]), start+i+1
+    require(identity(path) == before and (hi > lo).all(), "layout changed or has a constant axis")
+    return panel, dict(rows=n, dimensions=2, bytes=8*n, sha256=digest.hexdigest(),
+        all_finite=True, finite_rows=n, coordinate_min=lo.tolist(), coordinate_max=hi.tolist(),
+        minimum_rows=low_at.tolist(), maximum_rows=high_at.tolist(),
+        maximum_radius_from_origin=radius**.5, maximum_radius_row=farthest, row_index_base=1)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    commands = p.add_subparsers(dest="action", required=True)
+    for action in ("prepare", "score", "recall"):
+        sub = commands.add_parser(action)
+        if action == "prepare":
+            sub.add_argument("source",type=Path)
+        sub.add_argument("work",type=Path)
+        sub.add_argument("records",type=Path)
+        sub.add_argument("--receipt",type=Path,default=asset("input-receipt.json"))
+        sub.add_argument("--exact",type=Path,default=asset("exact-50m.csv"))
+        if action != "prepare":
+            sub.add_argument("--output",type=Path)
+            if action == "score":
+                sub.add_argument("method",choices=("tsne","umap"))
+            sub.add_argument("result",type=Path)
+    a = p.parse_args()
+    meta, ref = historical(a.receipt, a.exact)
+    if a.action == "prepare":
+        prepare(a.source, a.work, a.records, meta, ref)
+        return
+    verify(a.work, a.records, meta, ref)
+    if a.action == "recall":
+        report = recall(ref, neighbor_rows(a.result, n=N, k=K), n=N, k=K)
+        report.update(reference_sha256=EXACT, audit_ids_sha256=QUERY_IDS,
+                      candidate_sha256=hashlib.sha256(a.result.read_bytes()).hexdigest())
+        out = a.output or a.records/"recall.json"
+    else:
+        features = evaluation_features(a.work/"input.f32", meta)
+        y, report = coordinates(a.result,N,meta["evaluation_rows"])
+        metrics = quality(features,y)
+        report.update(method=a.method, evaluated_rows=len(y), metrics=metrics,
+            k=K, trustworthiness=metrics["30"]["trustworthiness"],
+            continuity=metrics["30"]["continuity"], preserve_at_30=metrics["30"]["preservation"],
+            scope="exact_within_common_evaluation_rows", ties="ascending one-based input ID",
+            evaluation_ids_sha256=EVAL_IDS, evaluation_features_sha256=meta["evaluation_sha256"],
+            evaluation_layout_sha256=hashlib.sha256(y.tobytes()).hexdigest())
+        if a.method in ("tsne", "umap"):
+            report["initialization"] = INITIALIZATION
+        out = a.output or a.records/(a.method+"-quality.json")
+    verify(a.work, a.records, meta, ref)
+    report.update(input_sha256=PREFIX, numpy=np.__version__)
+    save(out, report)
+    print(out, flush=True)
+
+
+if __name__ == "__main__":
+    main()

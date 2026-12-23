@@ -173,6 +173,7 @@ def render_sizes(points, output):
 
 
 def complete_gpu_fits(rows):
+    """Validate the 11 December archive for audit-figure6-receipts.py only."""
     completed_evidence = {"provider_log_replay", "provider_exit_recovery"}
     metrics = ("time_s", "peak_ram_gib", "peak_total_vram_gib", "peak_card_vram_gib")
     eligible = [row for row in rows if row["status"] == "pass"
@@ -193,49 +194,30 @@ def complete_gpu_fits(rows):
     return eligible
 
 
-def render_gpu(rows, output):
-    rows = complete_gpu_fits(rows)
-    metrics = (("time_s", "Time (s)"), ("peak_ram_gib", "Host RAM (GiB)"),
-               ("peak_total_vram_gib", "Total VRAM (GiB)"),
-               ("peak_card_vram_gib", "Card VRAM (GiB)"))
-    tasks = (("knn", "KNN"), ("pca", "PCA"), ("tsne", "t-SNE"), ("umap", "UMAP"))
-    series = (("native", "#005387", "fastEmbedR and faissR"),
-              ("nvidia", "#8d406b", "RAPIDS cuVS and cuML"))
-    fig, axes = plt.subplots(4, 4, figsize=(6.5, 6.9), sharey="row", sharex=True)
-    for row_number, (key, label) in enumerate(metrics):
-        for column, (operation, title) in enumerate(tasks):
-            ax = axes[row_number, column]
-            axis_style(ax, DEVICES)
-            ax.set_xlim(.83, 9.4)
-            if row_number == 0:
-                ax.set_title(title)
-            if column == 0:
-                ax.set_ylabel(label)
-            if row_number == 0 and operation == "tsne":
-                ax.text(.5, .20, "cuML, 1 GPU:\ndevice memory limit", ha="center",
-                        va="center", color="0.32", fontsize=7.3, transform=ax.transAxes)
-            for implementation, colour, _ in series:
-                completed = {int(r["allocation"]): r for r in rows
-                             if r["implementation"] == implementation
-                             and r["operation"] == operation}
-                values = [float(completed[g][key]) if g in completed else math.nan
-                          for g in DEVICES]
-                ax.plot(DEVICES, values, color=colour, marker="o", ms=4,
-                        lw=1, ls="-" if implementation == "native" else "--")
-    handles = [Line2D([], [], color=colour, marker="o", label=label,
-                      linestyle="-" if backend == "native" else "--")
-               for backend, colour, label in series]
-    fig.legend(handles=handles, loc="lower center", frameon=False, ncol=2,
-               bbox_to_anchor=(.52, .012), fontsize=8.1)
-    fig.supxlabel("Allocated RTX PRO 6000 GPUs", y=.082, fontsize=9)
-    fig.subplots_adjust(left=.12, right=.985, top=.945, bottom=.15, wspace=.28, hspace=.34)
-    save(fig, output / "resident-gpu-scale.pdf")
+def render_gpu(_archived_rows=None, output=ROOT.parent / "figures"):
+    """Older workstation overlays pass a table of supplied-start fits.
+
+    Always read the current study in R, including when called by an overlay.
+    Never replace a valid PDF if the input or renderer fails a check.
+    """
+    from subprocess import run
+    from tempfile import TemporaryDirectory
+
+    current = ROOT / "figure6-current"
+    target = output / "resident-gpu-scale.pdf"
+    with TemporaryDirectory(dir=output) as tmp:
+        pdf = Path(tmp) / target.name
+        run(["Rscript", "--vanilla", current / "render.R",
+             current / "figure6.csv", pdf, "pair"], check=True)
+        pdf.replace(target)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archived-runs", type=Path,
                         help="Rebuild the three-seed range table from companion case records")
+    parser.add_argument("--sizes-only", action="store_true",
+                        help="Redraw the historical size panels without running R")
     arguments = parser.parse_args()
     points = read_csv(ROOT / "deep1b-five-size-points.csv")
     range_table = ROOT / "deep1b-five-size-ranges.csv"
@@ -248,10 +230,10 @@ def main():
     ranges = read_csv(range_table)
     if points != [{key: row[key] for key in points[0]} for row in ranges]:
         raise ValueError("Range data do not match the frozen plotted-case ledger")
-    gpu = read_csv(ROOT / "figure4-resident-rtx.csv")
     figures = ROOT.parent / "figures"
     render_sizes(ranges, figures)
-    render_gpu(gpu, figures)
+    if not arguments.sizes_only:
+        render_gpu()
 
 
 if __name__ == "__main__":

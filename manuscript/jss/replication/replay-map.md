@@ -20,25 +20,51 @@ Run commands from the publication source directory. Set `COMPANION` to
 the checkout root and `REPLAY_OUT` to an empty writable directory. The
 commands below render from retained measurements.
 
-### Size and resident GPU figures
+### Size figures
 
 ```sh
-python3 -B replication/render-main-results.py
+python3 -B replication/render-main-results.py --sizes-only
 ```
 
-This redraws Figures 2 and 3 for the 20 complete Mac configurations
-per method, and Figure 6 for the 26 verified fits from completed
-allocations. The archived CSVs preserve the original eligibility records.
-The renderer verifies that both embedding methods share one Mac graph
-at each size. To recalculate seed ranges from the companion receipts, run
-`python3 -B replication/render-main-results.py --archived-runs "$COMPANION/provenance/runs"`.
+This redraws Figures 2 and 3 from the five-size Mac study. The renderer
+checks that both embedding methods share one graph at each size.
+To recalculate seed ranges from the companion receipts, add
+`--archived-runs "$COMPANION/provenance/runs"`. Use the
+[workstation runbook](../../../benchmarks/workstation-deep1b-embedding-scaling-20261214/README.md)
+for the separate Linux and macOS comparison.
 
-Verify the Figure 6 terminal receipts using the companion campaign's report
-program and sealed receipt collection:
+### Resident GPU comparison
+
+Verify the Figure 6 terminal receipts when importing new results, as
+described in the [resident comparison runbook](../../../benchmarks/deep1b50m-cuda-scaling/resident-current/README.md).
+To verify the published measurements and redraw Figure 6 alone, use base R
+with Cairo graphics and DejaVu Sans. From the publication source directory
+run the following commands.
 
 ```sh
-GPU_RUN="$COMPANION/benchmarks/deep1b50m-cuda-scaling/resident-paired-20261211"
-python3 -B replication/audit-figure6-receipts.py "$GPU_RUN/verified-receipts" "$GPU_RUN/report.py"
+GPU_RUN="$COMPANION/benchmarks/deep1b50m-cuda-scaling/resident-current"
+(cd "$GPU_RUN/results" && sha256sum -c SHA256SUMS)
+cmp "$GPU_RUN/results/figure6.csv" replication/figure6-current/figure6.csv
+cmp "$GPU_RUN/render.R" replication/figure6-current/render.R
+Rscript --vanilla replication/figure6-current/render.R \
+  replication/figure6-current/figure6.csv figures/resident-gpu-scale.pdf pair
+```
+
+The first column measures neighbor search. The other two columns start
+with a resident feature matrix and precomputed neighbors. Each package
+computes its own initial layout. The t-SNE time includes PCA and all 750
+iterations. The fuzzy UMAP time includes graph construction, spectral
+initialization and all 200 epochs. The cuML fits with precomputed neighbors
+use one GPU. The [integrated eight-GPU RAPIDS workflow](../../../benchmarks/deep1b50m-cuda-scaling/rapids-integrated-8gpu/RESULTS.md)
+includes neighbor search and has a separate timing definition.
+
+The cuVS KNN curve uses the one- and two-card measurements from 11 December.
+The earlier embedding fits used supplied coordinates and are excluded.
+The archived receipt audit below reproduces that earlier cohort only.
+
+```sh
+OLD_RUN="$COMPANION/benchmarks/deep1b50m-cuda-scaling/resident-paired-20261211"
+python3 -B replication/audit-figure6-receipts.py "$OLD_RUN/verified-receipts" "$OLD_RUN/report.py"
 ```
 
 ### BILLION-PLOTS

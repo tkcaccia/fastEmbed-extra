@@ -1,0 +1,1508 @@
+{
+  "scope": "routing-only CPU replay; no partition ANN, no GPU times",
+  "exact": {
+    "rows": 1000000,
+    "dim": 96,
+    "k": 30,
+    "screen": 512,
+    "heldout": 1024,
+    "seed": 623194,
+    "input_sha256": "ae1fcd3870e3bd244f6cc4c3d0a0ec5bbedaac76e1ad2bd1d52c2ed73a0442e6",
+    "query_sha256": "ecf7abf3180696212629434df1262f14b56645d59adcfc8af5d490c075e25887",
+    "gold_sha256": "d2d0de64125d06ae6b2092f602457f1e3cc349de48ea0368bba1a66456539910",
+    "elapsed_s": 20.88654326600954,
+    "saved_sha256": "29852280e328cc8c1b283fca7bff01300ff2929291d9c3e1c6ce8d93a100e806",
+    "saved_recall": [
+      0.9999348958333334,
+      0.9993815104166667
+    ]
+  },
+  "shards": {
+    "4": {
+      "centers_sha256": "4f60962e318863218a5142071c8aaf5ab9d21acbaad346666725543ab2867846",
+      "arms": {
+        "ordinary": {
+          "screen": 1.0,
+          "heldout": 1.0,
+          "heldout_replay": 0.9993815104166667,
+          "heldout_all30": 1.0,
+          "mean_partitions": 4.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 1.0,
+          "largest_index_ratio": 1.0,
+          "reference_rows": [
+            250000,
+            250000,
+            250000,
+            250000
+          ],
+          "query_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ]
+        },
+        "contiguous-top2": {
+          "screen": 0.501171875,
+          "heldout": 0.5049153645833333,
+          "heldout_replay": 0.5046875,
+          "heldout_all30": 0.0,
+          "mean_partitions": 2.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.545092,
+          "largest_index_ratio": 1.0,
+          "reference_rows": [
+            250000,
+            250000,
+            250000,
+            250000
+          ],
+          "query_rows": [
+            545092,
+            511085,
+            458857,
+            484966
+          ]
+        },
+        "spatial-top2": {
+          "screen": 0.9680989583333333,
+          "heldout": 0.9709309895833333,
+          "heldout_replay": 0.9705078125,
+          "heldout_all30": 0.80078125,
+          "mean_partitions": 2.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.735473,
+          "largest_index_ratio": 1.093732,
+          "reference_rows": [
+            262887,
+            273433,
+            205831,
+            257849
+          ],
+          "query_rows": [
+            349119,
+            735473,
+            346087,
+            569321
+          ],
+          "oracle_recall_ceiling": 0.9831380208333333
+        },
+        "spatial-margin30": {
+          "screen": 0.9993489583333334,
+          "heldout": 0.9991536458333334,
+          "heldout_replay": 0.9985351562500001,
+          "heldout_all30": 0.9853515625,
+          "mean_partitions": 2.658608,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.847142,
+          "largest_index_ratio": 1.093732,
+          "reference_rows": [
+            262887,
+            273433,
+            205831,
+            257849
+          ],
+          "query_rows": [
+            535166,
+            847142,
+            526322,
+            749978
+          ]
+        },
+        "spatial-copy0-target0.995": {
+          "screen": 0.9950520833333334,
+          "heldout": 0.9940104166666667,
+          "heldout_replay": 0.9933919270833333,
+          "heldout_all30": 0.916015625,
+          "mean_partitions": 1.950716,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.558044,
+          "largest_index_ratio": 1.093732,
+          "reference_rows": [
+            262887,
+            273433,
+            205831,
+            257849
+          ],
+          "query_rows": [
+            426030,
+            558044,
+            417607,
+            549035
+          ],
+          "margin": 0.22585824923334163,
+          "copy_margin": 0.0,
+          "target": 0.995
+        },
+        "spatial-copy0-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9991536458333334,
+          "heldout_replay": 0.99853515625,
+          "heldout_all30": 0.9833984375,
+          "mean_partitions": 2.442421,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.679118,
+          "largest_index_ratio": 1.093732,
+          "reference_rows": [
+            262887,
+            273433,
+            205831,
+            257849
+          ],
+          "query_rows": [
+            553530,
+            674823,
+            534950,
+            679118
+          ],
+          "margin": 0.31906559214397917,
+          "copy_margin": 0.0,
+          "target": 0.999
+        },
+        "spatial-copy0.1-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.99462890625,
+          "heldout_replay": 0.9940104166666667,
+          "heldout_all30": 0.919921875,
+          "mean_partitions": 1.798088,
+          "reference_factor": 1.100434,
+          "hottest_query_fraction": 0.519055,
+          "largest_index_ratio": 1.23744,
+          "reference_rows": [
+            278087,
+            309360,
+            225434,
+            287553
+          ],
+          "query_rows": [
+            394164,
+            519055,
+            380251,
+            504618
+          ],
+          "margin": 0.19623455208464088,
+          "copy_margin": 0.032305187101480434,
+          "target": 0.995
+        },
+        "spatial-copy0.1-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9985677083333334,
+          "heldout_replay": 0.9979492187500001,
+          "heldout_all30": 0.9755859375,
+          "mean_partitions": 2.176433,
+          "reference_factor": 1.100434,
+          "hottest_query_fraction": 0.612869,
+          "largest_index_ratio": 1.23744,
+          "reference_rows": [
+            278087,
+            309360,
+            225434,
+            287553
+          ],
+          "query_rows": [
+            479276,
+            612869,
+            472458,
+            611830
+          ],
+          "margin": 0.268333846159302,
+          "copy_margin": 0.032305187101480434,
+          "target": 0.999
+        },
+        "spatial-copy0.25-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.99462890625,
+          "heldout_replay": 0.9940429687500001,
+          "heldout_all30": 0.919921875,
+          "mean_partitions": 1.591366,
+          "reference_factor": 1.250114,
+          "hottest_query_fraction": 0.46284,
+          "largest_index_ratio": 1.44836,
+          "reference_rows": [
+            298708,
+            362090,
+            255271,
+            334045
+          ],
+          "query_rows": [
+            355593,
+            462840,
+            331032,
+            441901
+          ],
+          "margin": 0.15345656448378767,
+          "copy_margin": 0.08608539080168272,
+          "target": 0.995
+        },
+        "spatial-copy0.25-target0.999": {
+          "screen": 0.9990885416666667,
+          "heldout": 0.9982096354166667,
+          "heldout_replay": 0.9975911458333333,
+          "heldout_all30": 0.96875,
+          "mean_partitions": 1.940051,
+          "reference_factor": 1.250114,
+          "hottest_query_fraction": 0.555362,
+          "largest_index_ratio": 1.44836,
+          "reference_rows": [
+            298708,
+            362090,
+            255271,
+            334045
+          ],
+          "query_rows": [
+            423733,
+            555362,
+            414945,
+            546011
+          ],
+          "margin": 0.22384692014688082,
+          "copy_margin": 0.08608539080168272,
+          "target": 0.999
+        },
+        "spatial-copy0.5-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.99619140625,
+          "heldout_replay": 0.9956380208333333,
+          "heldout_all30": 0.94140625,
+          "mean_partitions": 1.426387,
+          "reference_factor": 1.500104,
+          "hottest_query_fraction": 0.414473,
+          "largest_index_ratio": 1.822744,
+          "reference_rows": [
+            325353,
+            455686,
+            304173,
+            414892
+          ],
+          "query_rows": [
+            328194,
+            414473,
+            293856,
+            389864
+          ],
+          "margin": 0.11606026360596232,
+          "copy_margin": 0.1926791445199681,
+          "target": 0.995
+        },
+        "spatial-copy0.5-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9991861979166667,
+          "heldout_replay": 0.9985677083333334,
+          "heldout_all30": 0.98046875,
+          "mean_partitions": 1.717122,
+          "reference_factor": 1.500104,
+          "hottest_query_fraction": 0.497615,
+          "largest_index_ratio": 1.822744,
+          "reference_rows": [
+            325353,
+            455686,
+            304173,
+            414892
+          ],
+          "query_rows": [
+            378453,
+            497615,
+            360667,
+            480387
+          ],
+          "margin": 0.17997739179756533,
+          "copy_margin": 0.1926791445199681,
+          "target": 0.999
+        },
+        "spatial-copy1-target0.995": {
+          "screen": 0.9950520833333334,
+          "heldout": 0.9959309895833333,
+          "heldout_replay": 0.9953776041666667,
+          "heldout_all30": 0.9482421875,
+          "mean_partitions": 1.301884,
+          "reference_factor": 1.999993,
+          "hottest_query_fraction": 0.375835,
+          "largest_index_ratio": 2.941864,
+          "reference_rows": [
+            349119,
+            735466,
+            346087,
+            569321
+          ],
+          "query_rows": [
+            308971,
+            375835,
+            266928,
+            350150
+          ],
+          "margin": 0.08532088232891077,
+          "copy_margin": 1.5197573434911413,
+          "target": 0.995
+        },
+        "spatial-copy1-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9989257812500001,
+          "heldout_replay": 0.9983072916666667,
+          "heldout_all30": 0.9814453125,
+          "mean_partitions": 1.561809,
+          "reference_factor": 1.999993,
+          "hottest_query_fraction": 0.454542,
+          "largest_index_ratio": 2.941864,
+          "reference_rows": [
+            349119,
+            735466,
+            346087,
+            569321
+          ],
+          "query_rows": [
+            350395,
+            454542,
+            324282,
+            432590
+          ],
+          "margin": 0.14695453689925309,
+          "copy_margin": 1.5197573434911413,
+          "target": 0.999
+        },
+        "balanced-top2": {
+          "screen": 0.9685546875,
+          "heldout": 0.9717122395833333,
+          "heldout_replay": 0.9712565104166666,
+          "heldout_all30": 0.7939453125,
+          "mean_partitions": 2.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.719338,
+          "largest_index_ratio": 1.005892,
+          "reference_rows": [
+            251341,
+            251473,
+            248352,
+            248834
+          ],
+          "query_rows": [
+            329366,
+            719338,
+            425125,
+            526171
+          ],
+          "oracle_recall_ceiling": 0.9832356770833334
+        },
+        "balanced-margin30": {
+          "screen": 0.9994791666666667,
+          "heldout": 0.9995442708333333,
+          "heldout_replay": 0.9989257812500001,
+          "heldout_all30": 0.990234375,
+          "mean_partitions": 2.677208,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.846799,
+          "largest_index_ratio": 1.005892,
+          "reference_rows": [
+            251341,
+            251473,
+            248352,
+            248834
+          ],
+          "query_rows": [
+            495771,
+            846799,
+            616390,
+            718248
+          ]
+        },
+        "balanced-copy0-target0.995": {
+          "screen": 0.9950520833333334,
+          "heldout": 0.9941731770833333,
+          "heldout_replay": 0.9935546875,
+          "heldout_all30": 0.919921875,
+          "mean_partitions": 1.960938,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.541794,
+          "largest_index_ratio": 1.005892,
+          "reference_rows": [
+            251341,
+            251473,
+            248352,
+            248834
+          ],
+          "query_rows": [
+            396130,
+            541794,
+            498542,
+            524472
+          ],
+          "margin": 0.2221519622817337,
+          "copy_margin": 0.0,
+          "target": 0.995
+        },
+        "balanced-copy0-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9992838541666667,
+          "heldout_replay": 0.9986653645833334,
+          "heldout_all30": 0.984375,
+          "mean_partitions": 2.451972,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.663904,
+          "largest_index_ratio": 1.005892,
+          "reference_rows": [
+            251341,
+            251473,
+            248352,
+            248834
+          ],
+          "query_rows": [
+            512292,
+            663904,
+            617213,
+            658563
+          ],
+          "margin": 0.3183235377997235,
+          "copy_margin": 0.0,
+          "target": 0.999
+        },
+        "balanced-copy0.1-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.99443359375,
+          "heldout_replay": 0.9938151041666667,
+          "heldout_all30": 0.91796875,
+          "mean_partitions": 1.870098,
+          "reference_factor": 1.099426,
+          "hottest_query_fraction": 0.51789,
+          "largest_index_ratio": 1.14508,
+          "reference_rows": [
+            265556,
+            286270,
+            271206,
+            276394
+          ],
+          "query_rows": [
+            379039,
+            517890,
+            474799,
+            498370
+          ],
+          "margin": 0.20429625835474524,
+          "copy_margin": 0.03063272230595895,
+          "target": 0.995
+        },
+        "balanced-copy0.1-target0.999": {
+          "screen": 0.9990885416666667,
+          "heldout": 0.9994140625,
+          "heldout_replay": 0.9987955729166667,
+          "heldout_all30": 0.984375,
+          "mean_partitions": 2.322109,
+          "reference_factor": 1.099426,
+          "hottest_query_fraction": 0.632813,
+          "largest_index_ratio": 1.14508,
+          "reference_rows": [
+            265556,
+            286270,
+            271206,
+            276394
+          ],
+          "query_rows": [
+            477232,
+            632813,
+            587023,
+            625041
+          ],
+          "margin": 0.29252234601168586,
+          "copy_margin": 0.03063272230595895,
+          "target": 0.999
+        },
+        "balanced-copy0.25-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.9934895833333333,
+          "heldout_replay": 0.9929687500000001,
+          "heldout_all30": 0.908203125,
+          "mean_partitions": 1.596422,
+          "reference_factor": 1.249009,
+          "hottest_query_fraction": 0.441885,
+          "largest_index_ratio": 1.352572,
+          "reference_rows": [
+            284549,
+            338143,
+            307939,
+            318378
+          ],
+          "query_rows": [
+            334726,
+            441885,
+            400136,
+            419675
+          ],
+          "margin": 0.14875373267317485,
+          "copy_margin": 0.08225027737200874,
+          "target": 0.995
+        },
+        "balanced-copy0.25-target0.999": {
+          "screen": 0.9990885416666667,
+          "heldout": 0.99873046875,
+          "heldout_replay": 0.9981119791666666,
+          "heldout_all30": 0.9833984375,
+          "mean_partitions": 2.067921,
+          "reference_factor": 1.249009,
+          "hottest_query_fraction": 0.569433,
+          "largest_index_ratio": 1.352572,
+          "reference_rows": [
+            284549,
+            338143,
+            307939,
+            318378
+          ],
+          "query_rows": [
+            417926,
+            569433,
+            525534,
+            555028
+          ],
+          "margin": 0.243039743425944,
+          "copy_margin": 0.08225027737200874,
+          "target": 0.999
+        },
+        "balanced-copy0.5-target0.995": {
+          "screen": 0.9952473958333333,
+          "heldout": 0.9954752604166667,
+          "heldout_replay": 0.9949544270833333,
+          "heldout_all30": 0.92578125,
+          "mean_partitions": 1.435412,
+          "reference_factor": 1.499267,
+          "hottest_query_fraction": 0.394078,
+          "largest_index_ratio": 1.723184,
+          "reference_rows": [
+            308886,
+            430796,
+            369931,
+            389654
+          ],
+          "query_rows": [
+            312040,
+            394078,
+            356200,
+            373094
+          ],
+          "margin": 0.11340004668607995,
+          "copy_margin": 0.18817325887175687,
+          "target": 0.995
+        },
+        "balanced-copy0.5-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9988606770833334,
+          "heldout_replay": 0.9982421875,
+          "heldout_all30": 0.9755859375,
+          "mean_partitions": 1.753877,
+          "reference_factor": 1.499267,
+          "hottest_query_fraction": 0.486199,
+          "largest_index_ratio": 1.723184,
+          "reference_rows": [
+            308886,
+            430796,
+            369931,
+            389654
+          ],
+          "query_rows": [
+            359224,
+            486199,
+            443433,
+            465021
+          ],
+          "margin": 0.1811374420354223,
+          "copy_margin": 0.18817325887175687,
+          "target": 0.999
+        },
+        "balanced-copy1-target0.995": {
+          "screen": 0.9953776041666667,
+          "heldout": 0.9952148437499999,
+          "heldout_replay": 0.9946614583333333,
+          "heldout_all30": 0.9404296875,
+          "mean_partitions": 1.30113,
+          "reference_factor": 1.999994,
+          "hottest_query_fraction": 0.352603,
+          "largest_index_ratio": 2.877328,
+          "reference_rows": [
+            329366,
+            719332,
+            425125,
+            526171
+          ],
+          "query_rows": [
+            293750,
+            352603,
+            320968,
+            333809
+          ],
+          "margin": 0.0815189765885841,
+          "copy_margin": 1.657003816650994,
+          "target": 0.995
+        },
+        "balanced-copy1-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9990885416666667,
+          "heldout_replay": 0.9984700520833334,
+          "heldout_all30": 0.98046875,
+          "mean_partitions": 1.579599,
+          "reference_factor": 1.999994,
+          "hottest_query_fraction": 0.437005,
+          "largest_index_ratio": 2.877328,
+          "reference_rows": [
+            329366,
+            719332,
+            425125,
+            526171
+          ],
+          "query_rows": [
+            332262,
+            437005,
+            395450,
+            414882
+          ],
+          "margin": 0.1451936640148632,
+          "copy_margin": 1.657003816650994,
+          "target": 0.999
+        }
+      }
+    },
+    "8": {
+      "centers_sha256": "c74d1cb66fc6574c6557a85bbe329b41b9c587a6d9e809469cf0b72730a4fa93",
+      "arms": {
+        "ordinary": {
+          "screen": 1.0,
+          "heldout": 1.0,
+          "heldout_replay": 0.9993815104166667,
+          "heldout_all30": 1.0,
+          "mean_partitions": 8.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 1.0,
+          "largest_index_ratio": 1.0,
+          "reference_rows": [
+            125000,
+            125000,
+            125000,
+            125000,
+            125000,
+            125000,
+            125000,
+            125000
+          ],
+          "query_rows": [
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000,
+            1000000
+          ]
+        },
+        "contiguous-top2": {
+          "screen": 0.251171875,
+          "heldout": 0.2537760416666667,
+          "heldout_replay": 0.25367838541666665,
+          "heldout_all30": 0.0,
+          "mean_partitions": 2.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.326301,
+          "largest_index_ratio": 1.0,
+          "reference_rows": [
+            125000,
+            125000,
+            125000,
+            125000,
+            125000,
+            125000,
+            125000,
+            125000
+          ],
+          "query_rows": [
+            301520,
+            274157,
+            245139,
+            218803,
+            178357,
+            263267,
+            326301,
+            192456
+          ]
+        },
+        "spatial-top2": {
+          "screen": 0.9356770833333333,
+          "heldout": 0.9361002604166666,
+          "heldout_replay": 0.9356770833333333,
+          "heldout_all30": 0.6240234375,
+          "mean_partitions": 2.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.388221,
+          "largest_index_ratio": 1.538104,
+          "reference_rows": [
+            111085,
+            60466,
+            147167,
+            90218,
+            150830,
+            103025,
+            192263,
+            144946
+          ],
+          "query_rows": [
+            195484,
+            100636,
+            380885,
+            174622,
+            256604,
+            181236,
+            388221,
+            322312
+          ],
+          "oracle_recall_ceiling": 0.9568684895833333
+        },
+        "spatial-margin30": {
+          "screen": 0.9909505208333333,
+          "heldout": 0.9890950520833334,
+          "heldout_replay": 0.9885416666666667,
+          "heldout_all30": 0.8486328125,
+          "mean_partitions": 2.834509,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.554876,
+          "largest_index_ratio": 1.538104,
+          "reference_rows": [
+            111085,
+            60466,
+            147167,
+            90218,
+            150830,
+            103025,
+            192263,
+            144946
+          ],
+          "query_rows": [
+            238544,
+            168768,
+            554876,
+            235505,
+            408187,
+            258925,
+            515368,
+            454336
+          ]
+        },
+        "spatial-copy0-target0.995": {
+          "screen": 0.9951822916666667,
+          "heldout": 0.9942708333333334,
+          "heldout_replay": 0.99365234375,
+          "heldout_all30": 0.8984375,
+          "mean_partitions": 2.905839,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.518148,
+          "largest_index_ratio": 1.538104,
+          "reference_rows": [
+            111085,
+            60466,
+            147167,
+            90218,
+            150830,
+            103025,
+            192263,
+            144946
+          ],
+          "query_rows": [
+            263125,
+            235565,
+            518148,
+            261109,
+            416266,
+            293909,
+            478186,
+            439531
+          ],
+          "margin": 0.2924742867526337,
+          "copy_margin": 0.0,
+          "target": 0.995
+        },
+        "spatial-copy0-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9994140625,
+          "heldout_replay": 0.9987955729166667,
+          "heldout_all30": 0.984375,
+          "mean_partitions": 4.095679,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.65015,
+          "largest_index_ratio": 1.538104,
+          "reference_rows": [
+            111085,
+            60466,
+            147167,
+            90218,
+            150830,
+            103025,
+            192263,
+            144946
+          ],
+          "query_rows": [
+            413759,
+            389292,
+            650150,
+            420284,
+            575203,
+            440438,
+            599726,
+            606827
+          ],
+          "margin": 0.42285356448761424,
+          "copy_margin": 0.0,
+          "target": 0.999
+        },
+        "spatial-copy0.1-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.9951822916666666,
+          "heldout_replay": 0.9945638020833334,
+          "heldout_all30": 0.9052734375,
+          "mean_partitions": 2.740585,
+          "reference_factor": 1.099897,
+          "hottest_query_fraction": 0.495421,
+          "largest_index_ratio": 1.718776,
+          "reference_rows": [
+            117929,
+            64805,
+            171999,
+            96757,
+            162276,
+            111700,
+            214847,
+            159584
+          ],
+          "query_rows": [
+            245722,
+            215551,
+            495421,
+            242060,
+            393146,
+            274548,
+            459579,
+            414558
+          ],
+          "margin": 0.2734975009461666,
+          "copy_margin": 0.025463391330381113,
+          "target": 0.995
+        },
+        "spatial-copy0.1-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.99873046875,
+          "heldout_replay": 0.9981119791666667,
+          "heldout_all30": 0.9736328125,
+          "mean_partitions": 3.460518,
+          "reference_factor": 1.099897,
+          "hottest_query_fraction": 0.584964,
+          "largest_index_ratio": 1.718776,
+          "reference_rows": [
+            117929,
+            64805,
+            171999,
+            96757,
+            162276,
+            111700,
+            214847,
+            159584
+          ],
+          "query_rows": [
+            328009,
+            306071,
+            584964,
+            330360,
+            492928,
+            361257,
+            536724,
+            520205
+          ],
+          "margin": 0.3538333500468225,
+          "copy_margin": 0.025463391330381113,
+          "target": 0.999
+        },
+        "spatial-copy0.25-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.9941731770833333,
+          "heldout_replay": 0.9935872395833334,
+          "heldout_all30": 0.90234375,
+          "mean_partitions": 2.373115,
+          "reference_factor": 1.25086,
+          "hottest_query_fraction": 0.439308,
+          "largest_index_ratio": 1.9704,
+          "reference_rows": [
+            128439,
+            71591,
+            211007,
+            107093,
+            179176,
+            125756,
+            246300,
+            181498
+          ],
+          "query_rows": [
+            210626,
+            172275,
+            439308,
+            202509,
+            341288,
+            232748,
+            416228,
+            358133
+          ],
+          "margin": 0.22917636386295911,
+          "copy_margin": 0.07109044129338297,
+          "target": 0.995
+        },
+        "spatial-copy0.25-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9986002604166667,
+          "heldout_replay": 0.9979817708333334,
+          "heldout_all30": 0.966796875,
+          "mean_partitions": 3.032668,
+          "reference_factor": 1.25086,
+          "hottest_query_fraction": 0.534592,
+          "largest_index_ratio": 1.9704,
+          "reference_rows": [
+            128439,
+            71591,
+            211007,
+            107093,
+            179176,
+            125756,
+            246300,
+            181498
+          ],
+          "query_rows": [
+            277249,
+            251282,
+            534592,
+            276048,
+            434074,
+            309129,
+            492000,
+            458294
+          ],
+          "margin": 0.3067433242273061,
+          "copy_margin": 0.07109044129338297,
+          "target": 0.999
+        },
+        "spatial-copy0.5-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.9953450520833333,
+          "heldout_replay": 0.9947916666666666,
+          "heldout_all30": 0.919921875,
+          "mean_partitions": 1.959033,
+          "reference_factor": 1.501989,
+          "hottest_query_fraction": 0.365726,
+          "largest_index_ratio": 2.348184,
+          "reference_rows": [
+            146391,
+            84113,
+            278472,
+            124724,
+            205352,
+            151302,
+            293523,
+            218112
+          ],
+          "query_rows": [
+            176510,
+            127216,
+            365726,
+            162973,
+            281959,
+            189615,
+            361747,
+            293287
+          ],
+          "margin": 0.1739928335402754,
+          "copy_margin": 0.17502299029044366,
+          "target": 0.995
+        },
+        "spatial-copy0.5-target0.999": {
+          "screen": 0.9991536458333334,
+          "heldout": 0.99951171875,
+          "heldout_replay": 0.9988932291666668,
+          "heldout_all30": 0.9853515625,
+          "mean_partitions": 2.768885,
+          "reference_factor": 1.501989,
+          "hottest_query_fraction": 0.499465,
+          "largest_index_ratio": 2.348184,
+          "reference_rows": [
+            146391,
+            84113,
+            278472,
+            124724,
+            205352,
+            151302,
+            293523,
+            218112
+          ],
+          "query_rows": [
+            248610,
+            218942,
+            499465,
+            245271,
+            397128,
+            277786,
+            462781,
+            418902
+          ],
+          "margin": 0.27677860117710407,
+          "copy_margin": 0.17502299029044366,
+          "target": 0.999
+        },
+        "spatial-copy1-target0.995": {
+          "screen": 0.9954427083333334,
+          "heldout": 0.9964192708333333,
+          "heldout_replay": 0.9958658854166667,
+          "heldout_all30": 0.9404296875,
+          "mean_partitions": 1.836164,
+          "reference_factor": 1.999985,
+          "hottest_query_fraction": 0.344189,
+          "largest_index_ratio": 3.105688,
+          "reference_rows": [
+            195484,
+            100636,
+            380882,
+            174622,
+            256602,
+            181236,
+            388211,
+            322312
+          ],
+          "query_rows": [
+            167327,
+            115124,
+            341493,
+            152280,
+            264464,
+            177503,
+            344189,
+            273784
+          ],
+          "margin": 0.15611073384829544,
+          "copy_margin": 2.1010555186314104,
+          "target": 0.995
+        },
+        "spatial-copy1-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9994140625,
+          "heldout_replay": 0.9987955729166667,
+          "heldout_all30": 0.98828125,
+          "mean_partitions": 2.427774,
+          "reference_factor": 1.999985,
+          "hottest_query_fraction": 0.448117,
+          "largest_index_ratio": 3.105688,
+          "reference_rows": [
+            195484,
+            100636,
+            380882,
+            174622,
+            256602,
+            181236,
+            388211,
+            322312
+          ],
+          "query_rows": [
+            215564,
+            178600,
+            448117,
+            208115,
+            349057,
+            238839,
+            422877,
+            366605
+          ],
+          "margin": 0.23599758713193436,
+          "copy_margin": 2.1010555186314104,
+          "target": 0.999
+        },
+        "balanced-top2": {
+          "screen": 0.919921875,
+          "heldout": 0.9181315104166667,
+          "heldout_replay": 0.9176432291666667,
+          "heldout_all30": 0.5771484375,
+          "mean_partitions": 2.0,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.299677,
+          "largest_index_ratio": 1.018184,
+          "reference_rows": [
+            124793,
+            124293,
+            125323,
+            126141,
+            123174,
+            124757,
+            124246,
+            127273
+          ],
+          "query_rows": [
+            231265,
+            249615,
+            299677,
+            263261,
+            192307,
+            201313,
+            275616,
+            286946
+          ],
+          "oracle_recall_ceiling": 0.9421549479166667
+        },
+        "balanced-margin30": {
+          "screen": 0.9853515625,
+          "heldout": 0.98056640625,
+          "heldout_replay": 0.9800130208333334,
+          "heldout_all30": 0.779296875,
+          "mean_partitions": 2.911798,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.481642,
+          "largest_index_ratio": 1.018184,
+          "reference_rows": [
+            124793,
+            124293,
+            125323,
+            126141,
+            123174,
+            124757,
+            124246,
+            127273
+          ],
+          "query_rows": [
+            292901,
+            401139,
+            481642,
+            379008,
+            278570,
+            274002,
+            387629,
+            416907
+          ]
+        },
+        "balanced-copy0-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.99345703125,
+          "heldout_replay": 0.9928385416666666,
+          "heldout_all30": 0.90234375,
+          "mean_partitions": 3.288676,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.483926,
+          "largest_index_ratio": 1.018184,
+          "reference_rows": [
+            124793,
+            124293,
+            125323,
+            126141,
+            123174,
+            124757,
+            124246,
+            127273
+          ],
+          "query_rows": [
+            366158,
+            446508,
+            483926,
+            432275,
+            353222,
+            341115,
+            408562,
+            456910
+          ],
+          "margin": 0.29387586603789856,
+          "copy_margin": 0.0,
+          "target": 0.995
+        },
+        "balanced-copy0-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.99873046875,
+          "heldout_replay": 0.9981119791666667,
+          "heldout_all30": 0.9716796875,
+          "mean_partitions": 4.249501,
+          "reference_factor": 1.0,
+          "hottest_query_fraction": 0.591389,
+          "largest_index_ratio": 1.018184,
+          "reference_rows": [
+            124793,
+            124293,
+            125323,
+            126141,
+            123174,
+            124757,
+            124246,
+            127273
+          ],
+          "query_rows": [
+            514825,
+            552762,
+            586487,
+            581007,
+            472943,
+            448566,
+            501522,
+            591389
+          ],
+          "margin": 0.3968502778866064,
+          "copy_margin": 0.0,
+          "target": 0.999
+        },
+        "balanced-copy0.1-target0.995": {
+          "screen": 0.9951171875,
+          "heldout": 0.9923177083333333,
+          "heldout_replay": 0.99169921875,
+          "heldout_all30": 0.8955078125,
+          "mean_partitions": 3.034198,
+          "reference_factor": 1.099946,
+          "hottest_query_fraction": 0.453462,
+          "largest_index_ratio": 1.161192,
+          "reference_rows": [
+            132210,
+            138262,
+            145149,
+            136330,
+            131091,
+            133684,
+            142782,
+            140438
+          ],
+          "query_rows": [
+            330780,
+            415918,
+            453462,
+            393173,
+            323247,
+            313870,
+            383505,
+            420243
+          ],
+          "margin": 0.26736538027909107,
+          "copy_margin": 0.0220339969647507,
+          "target": 0.995
+        },
+        "balanced-copy0.1-target0.999": {
+          "screen": 0.9990885416666667,
+          "heldout": 0.9990885416666667,
+          "heldout_replay": 0.9984700520833334,
+          "heldout_all30": 0.978515625,
+          "mean_partitions": 4.093812,
+          "reference_factor": 1.099946,
+          "hottest_query_fraction": 0.570261,
+          "largest_index_ratio": 1.161192,
+          "reference_rows": [
+            132210,
+            138262,
+            145149,
+            136330,
+            131091,
+            133684,
+            142782,
+            140438
+          ],
+          "query_rows": [
+            489381,
+            536343,
+            570261,
+            557280,
+            452789,
+            431352,
+            486337,
+            570069
+          ],
+          "margin": 0.37941009799567366,
+          "copy_margin": 0.0220339969647507,
+          "target": 0.999
+        },
+        "balanced-copy0.25-target0.995": {
+          "screen": 0.9950520833333334,
+          "heldout": 0.9928059895833334,
+          "heldout_replay": 0.9921875,
+          "heldout_all30": 0.9052734375,
+          "mean_partitions": 2.680505,
+          "reference_factor": 1.253505,
+          "hottest_query_fraction": 0.40767,
+          "largest_index_ratio": 1.395528,
+          "reference_rows": [
+            144062,
+            160766,
+            174441,
+            152703,
+            142228,
+            148579,
+            169453,
+            161273
+          ],
+          "query_rows": [
+            284531,
+            370525,
+            407670,
+            339935,
+            283928,
+            277251,
+            347956,
+            368709
+          ],
+          "margin": 0.22979332211950954,
+          "copy_margin": 0.06327904550894857,
+          "target": 0.995
+        },
+        "balanced-copy0.25-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9987630208333333,
+          "heldout_replay": 0.99814453125,
+          "heldout_all30": 0.9755859375,
+          "mean_partitions": 3.596301,
+          "reference_factor": 1.253505,
+          "hottest_query_fraction": 0.518093,
+          "largest_index_ratio": 1.395528,
+          "reference_rows": [
+            144062,
+            160766,
+            174441,
+            152703,
+            142228,
+            148579,
+            169453,
+            161273
+          ],
+          "query_rows": [
+            411280,
+            481622,
+            518093,
+            480450,
+            390327,
+            375372,
+            438406,
+            500751
+          ],
+          "margin": 0.32601774563089353,
+          "copy_margin": 0.06327904550894857,
+          "target": 0.999
+        },
+        "balanced-copy0.5-target0.995": {
+          "screen": 0.9950520833333333,
+          "heldout": 0.9928059895833333,
+          "heldout_replay": 0.9921875,
+          "heldout_all30": 0.8896484375,
+          "mean_partitions": 2.336669,
+          "reference_factor": 1.501809,
+          "hottest_query_fraction": 0.359062,
+          "largest_index_ratio": 1.759248,
+          "reference_rows": [
+            164549,
+            199085,
+            219906,
+            181924,
+            157667,
+            175892,
+            206565,
+            196221
+          ],
+          "query_rows": [
+            243741,
+            323436,
+            359062,
+            290375,
+            247334,
+            243457,
+            311472,
+            317792
+          ],
+          "margin": 0.19175040609451863,
+          "copy_margin": 0.15882651177444482,
+          "target": 0.995
+        },
+        "balanced-copy0.5-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9976236979166667,
+          "heldout_replay": 0.9970052083333333,
+          "heldout_all30": 0.958984375,
+          "mean_partitions": 2.870369,
+          "reference_factor": 1.501809,
+          "hottest_query_fraction": 0.432701,
+          "largest_index_ratio": 1.759248,
+          "reference_rows": [
+            164549,
+            199085,
+            219906,
+            181924,
+            157667,
+            175892,
+            206565,
+            196221
+          ],
+          "query_rows": [
+            308841,
+            395498,
+            432701,
+            368138,
+            304785,
+            296741,
+            367161,
+            396504
+          ],
+          "margin": 0.2500813590692362,
+          "copy_margin": 0.15882651177444482,
+          "target": 0.999
+        },
+        "balanced-copy1-target0.995": {
+          "screen": 0.9951822916666667,
+          "heldout": 0.993359375,
+          "heldout_replay": 0.9927408854166666,
+          "heldout_all30": 0.8994140625,
+          "mean_partitions": 2.09322,
+          "reference_factor": 1.999993,
+          "hottest_query_fraction": 0.321463,
+          "largest_index_ratio": 2.397416,
+          "reference_rows": [
+            231265,
+            249615,
+            299677,
+            263261,
+            192306,
+            201313,
+            275612,
+            286944
+          ],
+          "query_rows": [
+            217256,
+            288316,
+            321463,
+            256953,
+            222415,
+            220615,
+            284168,
+            282034
+          ],
+          "margin": 0.16345303178031392,
+          "copy_margin": 2.66133621887489,
+          "target": 0.995
+        },
+        "balanced-copy1-target0.999": {
+          "screen": 0.9990234375,
+          "heldout": 0.9979817708333334,
+          "heldout_replay": 0.99736328125,
+          "heldout_all30": 0.96484375,
+          "mean_partitions": 2.634574,
+          "reference_factor": 1.999993,
+          "hottest_query_fraction": 0.401351,
+          "largest_index_ratio": 2.397416,
+          "reference_rows": [
+            231265,
+            249615,
+            299677,
+            263261,
+            192306,
+            201313,
+            275612,
+            286944
+          ],
+          "query_rows": [
+            278772,
+            364378,
+            401351,
+            333224,
+            278930,
+            272584,
+            343371,
+            361964
+          ],
+          "margin": 0.22484080407427082,
+          "copy_margin": 2.66133621887489,
+          "target": 0.999
+        }
+      }
+    }
+  }
+}

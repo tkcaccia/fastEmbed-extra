@@ -1,8 +1,11 @@
-# Figure 6, resident Deep1B 50M scaling
+# 11 December resident Deep1B 50M comparison with supplied starts
+
+[The current Figure 6](../resident-current/README.md) uses only the four cuVS
+KNN measurements from this study. Its embedding times include initialization.
 
 The publication map identifies the eligible timing and memory results.
 Historical filenames retain the original figure number.
-[Publication benchmark map](../../../manuscript/jss/replication/benchmark-map.md)
+[Publication benchmark map](../../publication-benchmarks.csv)
 
 The [timing and scaling analysis](ANALYSIS.md) explains the measured clocks, the memory trade-offs and the RAPIDS comparison.
 

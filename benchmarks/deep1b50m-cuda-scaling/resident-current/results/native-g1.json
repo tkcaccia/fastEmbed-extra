@@ -1,0 +1,483 @@
+{
+  "job": {
+    "id": "6b2b771ab24e6835cb612ac2",
+    "flavor": "rtx-pro-6000",
+    "status": "COMPLETED",
+    "started": "2026-12-23 07:24:17.444000+00:00",
+    "finished": "2026-12-23 07:44:39.722000+00:00",
+    "seconds": 1222.278
+  },
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "rows": 50000000,
+  "k": 30,
+  "seed": 42,
+  "storage": "resident",
+  "status": {
+    "rows": 50000000,
+    "cards": 1,
+    "exported": [
+      "tsne",
+      "umap"
+    ],
+    "k": 30
+  },
+  "sampled_resources": {
+    "knn": {
+      "samples": 2647,
+      "peak_sampled_RSS_MiB": 122274.375,
+      "peak_total_GPU_MiB": 49397,
+      "peak_per_GPU_MiB": [
+        49397
+      ],
+      "mean_per_GPU_percent": [
+        49.44767661503589
+      ]
+    },
+    "tsne": {
+      "samples": 1604,
+      "peak_sampled_RSS_MiB": 53092.15625,
+      "peak_total_GPU_MiB": 26219,
+      "peak_per_GPU_MiB": [
+        26219
+      ],
+      "mean_per_GPU_percent": [
+        78.70137157107231
+      ]
+    },
+    "umap": {
+      "samples": 736,
+      "peak_sampled_RSS_MiB": 60526.57421875,
+      "peak_total_GPU_MiB": 50635,
+      "peak_per_GPU_MiB": [
+        50635
+      ],
+      "mean_per_GPU_percent": [
+        40.45652173913044
+      ]
+    }
+  },
+  "recall": {
+    "queries": 128,
+    "reference_rows": 50000000,
+    "k": 30,
+    "hits": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      28,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      29,
+      30,
+      29,
+      30,
+      27,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "mean_recall": 0.9963541666666667,
+    "min_recall": 0.9,
+    "passed": true,
+    "screen_recall": 0.9958333333333333,
+    "holdout_queries": 64,
+    "holdout_recall": 0.996875,
+    "holdout_rule": "even positions after sorting the one-based query IDs",
+    "reference_sha256": "9e8877f168375d921d0e35dd931a4d397019c134958933c0e93f927d32fe3c83",
+    "audit_ids_sha256": "0f625b703dc0f7bac6f020ddb7c63317921d68a8468b4cf18e4bcfc231a01acd",
+    "candidate_sha256": "84940fbd28727a96c0b844bedffe66c3126cb03fff6b0f45eb47bab409e9975c",
+    "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+    "numpy": "2.4.6"
+  },
+  "sources": {
+    "faissR": {
+      "base_commit": "d3b3a0dd4d4251682eaf79233c7a89254ed7a1ed",
+      "modified": false,
+      "sha256": "8a2c7a17b35728159651a4281f5521270bc78b17016a26b654007330ebe0f6f5"
+    },
+    "fastEmbedR": {
+      "base_commit": "5530cf3c8fe2b6910221d55b1d7eebf2333ca5eb",
+      "modified": false,
+      "sha256": "40d11c8350cd8730249d812230de10b4be1c5c158d8c69ef84cd38d3e5034ed7"
+    }
+  },
+  "cpu_workers": 8,
+  "cards": 1,
+  "receipt_archive_sha256": "196e87cebca14c5f00461263f125a31345d90777030f462b4ba7f01c6a9897ea",
+  "methods": {
+    "knn": {
+      "seconds": 597.143,
+      "stages": {
+        "knn": 597.143
+      },
+      "receipt_sha256": "b49ac2fe386bde33b9603d49cbcf8b1c3483fe461c9386e91c0cdb479f29d28a",
+      "config": {
+        "actual_backend": "cuda_cuvs_cagra",
+        "knn_provider": "faissR",
+        "distribution": "single",
+        "device_reference_rows": 50000000,
+        "per_device_work": 50000000,
+        "search_seconds": 207.143975124,
+        "build_seconds": 371.868745959,
+        "source_read_and_upload_seconds": 8.751846498,
+        "graph_assembly_seconds": 7.8929586020001,
+        "nn_descent_niter": 20,
+        "cagra_settings": {
+          "width": 4,
+          "queue": 384,
+          "builder": "nn_descent",
+          "graph_degree": 32,
+          "intermediate_degree": 64,
+          "batch_rows": 512,
+          "memory_limit_bytes": 231609290752,
+          "nn_descent_niter": 20
+        },
+        "timing_scope": "Resident precompute_knn with host output, excluding input loading and audit",
+        "gpu_devices": 0
+      }
+    },
+    "tsne": {
+      "seconds": 368.868,
+      "stages": {
+        "preprocess": 1.91599999999994,
+        "supplied_graph_handling": 45.2629999999999,
+        "initialization": 21.112,
+        "embedding": 299.785
+      },
+      "receipt_sha256": "dada05cace233be3eb84192844add3ad906134b069890949c45fff7d181699ad",
+      "config": {
+        "backend": "cuda",
+        "fft_elapsed_sec": null,
+        "affinity_elapsed_sec": 4.0077746,
+        "timing_scope": "Resident tsne from supplied KNN including native initialization and optimization",
+        "nn_engine": "supplied",
+        "init": "pca_rsvd",
+        "init_backend": "cuda_native_rsvd",
+        "optimizer": "opentsne_fitsne_fft_grid_native_cuda",
+        "optimization_elapsed_sec": 289.605162602,
+        "early_exaggeration_iter_actual": 250,
+        "n_iter_actual": 500,
+        "max_iter_actual": 750,
+        "probabilities": "implicit_uniform_cuda",
+        "neighbor_repair": {
+          "slots": 2,
+          "changed_rows": 17417,
+          "groups": 127,
+          "scanned_zero_rows": 17417,
+          "search_passes": 1,
+          "search_backend": "cpu_exact"
+        },
+        "perplexity": 30,
+        "learning_rate": "auto_opt_sne_n_over_early_exaggeration"
+      },
+      "repair": {
+        "slots": 2,
+        "changed_rows": 17417,
+        "groups": 127,
+        "scanned_zero_rows": 17417,
+        "search_passes": 1,
+        "search_backend": "cpu_exact"
+      },
+      "quality": {
+        "rows": 50000000,
+        "dimensions": 2,
+        "bytes": 400000000,
+        "sha256": "7d2371190079e73ca86dd6925e07d2dd84afe03a13411d2b2b24864253a37d6f",
+        "all_finite": true,
+        "finite_rows": 50000000,
+        "coordinate_min": [
+          -98.13939666748047,
+          -89.15275573730469
+        ],
+        "coordinate_max": [
+          85.29985809326172,
+          94.26974487304688
+        ],
+        "minimum_rows": [
+          4070764,
+          29014070
+        ],
+        "maximum_rows": [
+          776249,
+          431128
+        ],
+        "maximum_radius_from_origin": 100.24533173696584,
+        "maximum_radius_row": 4070764,
+        "row_index_base": 1,
+        "method": "tsne",
+        "evaluated_rows": 2000,
+        "metrics": {
+          "10": {
+            "trustworthiness": 0.9202196775006299,
+            "continuity": 0.8760402872260015,
+            "preservation": 0.2526
+          },
+          "30": {
+            "trustworthiness": 0.8774776498678264,
+            "continuity": 0.8541042807197067,
+            "preservation": 0.2909
+          },
+          "100": {
+            "trustworthiness": 0.8160448526628818,
+            "continuity": 0.8193656907272235,
+            "preservation": 0.343435
+          }
+        },
+        "k": 30,
+        "trustworthiness": 0.8774776498678264,
+        "continuity": 0.8541042807197067,
+        "preserve_at_30": 0.2909,
+        "scope": "exact_within_common_evaluation_rows",
+        "ties": "ascending one-based input ID",
+        "evaluation_ids_sha256": "dc9ddc8b563d8fd52caa5cf83929fd7898464677562060ac8843c2d94a499aa7",
+        "evaluation_features_sha256": "a781d5a873e803fee5c0bf038474796ffff1ea3aec4307e2d67a781706749a6e",
+        "evaluation_layout_sha256": "8a072badc53b0c867fc5d897563782dfaf142000cda8542a7d7590dd2e427745",
+        "initialization": "package-native",
+        "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+        "numpy": "2.4.6"
+      }
+    },
+    "umap": {
+      "seconds": 166.162,
+      "stages": {
+        "preprocess": 1.91499999999996,
+        "supplied_graph_handling": 5.87,
+        "embedding": 157.992
+      },
+      "receipt_sha256": "9e8ce38423200567b68e9532d25c0ac4c24a701c5774e1c96fb5455e5c949e43",
+      "config": {
+        "backend": "cuda",
+        "timing_scope": "Resident umap from supplied KNN including native initialization and optimization",
+        "nn_engine": "supplied",
+        "init_backend": "cuda_wide_csr_diffusion",
+        "optimizer": "cuda_resident_umap_coordinated",
+        "initialization_elapsed_sec": 5.109512301,
+        "optimization_elapsed_sec": 57.896548621,
+        "n_epochs": 200,
+        "min_dist": 0.01,
+        "spectral_n_iter": 25,
+        "graph_nnz": 2599080110,
+        "synchronization_seconds": 0,
+        "device_phase_seconds": [
+          [
+            56.99476039505
+          ],
+          [
+            0
+          ],
+          [
+            0.314034498691558
+          ],
+          [
+            0
+          ]
+        ],
+        "graph_component_count": 3,
+        "graph_largest_component_fraction": 0.99999854,
+        "graph_cache": {
+          "graph_cache_mode": "retained_device_csr",
+          "graph_cache_bytes": 24399397632
+        },
+        "neighbor_repair": {
+          "slots": 1,
+          "changed_rows": 17417,
+          "groups": 127,
+          "scanned_zero_rows": 17417,
+          "search_passes": 1,
+          "search_backend": "cpu_exact"
+        },
+        "per_device_edge_visits": 518353828400,
+        "gpu_devices": 0,
+        "learning_rate": 1
+      },
+      "graph_build": {
+        "routing": "host_tiles",
+        "seconds": 28.139783529,
+        "device_edges": 2599080110,
+        "membership_rows_solved": 50000000,
+        "membership_parameters_reused": true,
+        "cross_owner_records_via_host": 0
+      },
+      "repair": {
+        "slots": 1,
+        "changed_rows": 17417,
+        "groups": 127,
+        "scanned_zero_rows": 17417,
+        "search_passes": 1,
+        "search_backend": "cpu_exact"
+      },
+      "quality": {
+        "rows": 50000000,
+        "dimensions": 2,
+        "bytes": 400000000,
+        "sha256": "12cb2ab8ccf4b8aecdf753754701bc4e6fc8f7599cea802b1703234a847e0fdf",
+        "all_finite": true,
+        "finite_rows": 50000000,
+        "coordinate_min": [
+          -16.0,
+          -16.0
+        ],
+        "coordinate_max": [
+          16.0,
+          16.0
+        ],
+        "minimum_rows": [
+          499530,
+          515858
+        ],
+        "maximum_rows": [
+          1192770,
+          114036
+        ],
+        "maximum_radius_from_origin": 22.627416997969522,
+        "maximum_radius_row": 499530,
+        "row_index_base": 1,
+        "method": "umap",
+        "evaluated_rows": 2000,
+        "metrics": {
+          "10": {
+            "trustworthiness": 0.8343329302091207,
+            "continuity": 0.8623891660367851,
+            "preservation": 0.1611
+          },
+          "30": {
+            "trustworthiness": 0.8132195020039226,
+            "continuity": 0.8319428071970666,
+            "preservation": 0.22911666666666666
+          },
+          "100": {
+            "trustworthiness": 0.7868084536361178,
+            "continuity": 0.7921147526358475,
+            "preservation": 0.320175
+          }
+        },
+        "k": 30,
+        "trustworthiness": 0.8132195020039226,
+        "continuity": 0.8319428071970666,
+        "preserve_at_30": 0.22911666666666666,
+        "scope": "exact_within_common_evaluation_rows",
+        "ties": "ascending one-based input ID",
+        "evaluation_ids_sha256": "dc9ddc8b563d8fd52caa5cf83929fd7898464677562060ac8843c2d94a499aa7",
+        "evaluation_features_sha256": "a781d5a873e803fee5c0bf038474796ffff1ea3aec4307e2d67a781706749a6e",
+        "evaluation_layout_sha256": "f656dc3037d47577a3acd92d595f554c8bd900d6267d598408889232e32fc105",
+        "initialization": "package-native",
+        "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+        "numpy": "2.4.6"
+      }
+    }
+  }
+}
