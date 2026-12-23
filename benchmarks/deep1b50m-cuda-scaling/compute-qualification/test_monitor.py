@@ -48,6 +48,31 @@ class ObserverTests(unittest.TestCase):
         self.assertEqual(report["remaining_contexts"], [])
         self.assertEqual(report["stages"]["fit"]["samples"], 0)
 
+    def test_termination_is_audited(self):
+        self.args.command[-1] = (
+            "import os,signal,time; os.kill(os.getppid(),signal.SIGTERM); time.sleep(60)")
+        with self.assertRaises(InterruptedError):
+            monitor.run(self.args)
+        report = json.loads((self.args.out / "resource-audit.json").read_text())
+        self.assertLess(report["exit"], 0)
+        self.assertEqual(report["remaining_contexts"], [])
+
+    def test_scratch_scope(self):
+        folder = self.args.out.parent/"newfit"
+        self.assertEqual(monitor.scratch_bytes(folder), 0)
+        folder.mkdir()
+        (folder/"sub").mkdir()
+        data = folder/"sub"/"data"
+        data.write_bytes(b"abc")
+        (folder/"external").symlink_to(folder.parent, target_is_directory=True)
+        self.assertEqual(monitor.scratch_bytes(folder), data.stat().st_blocks * 512)
+        self.args.scratch = folder
+        with self.assertRaises(ValueError):
+            monitor.run(self.args)
+        sample = [[1,1.1,100,[22],[10],2560], [2,2.1,120,[4],[15],1024]]
+        s = monitor.summarize("BEGIN fit 0\nEND fit 4", sample)
+        self.assertEqual(s["fit"]["peak_scratch_bytes"], 2560)
+
     def test_timeout_only_signals_own_child(self):
         self.args.command[-1] = "import time; time.sleep(60)"
         with self.assertRaises(TimeoutError):

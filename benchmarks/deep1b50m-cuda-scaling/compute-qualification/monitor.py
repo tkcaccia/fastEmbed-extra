@@ -29,6 +29,25 @@ def rss_mib(pid):
     return None
 
 
+def scratch_bytes(root):
+    # Restrict sampling to a fresh per-fit directory. Ignore files removed
+    # concurrently as a stage finishes. Never follow links into an input set.
+    used = 0
+    try:
+        with os.scandir(root) as entries:
+            for item in entries:
+                try:
+                    if item.is_dir(follow_symlinks=False):
+                        used += scratch_bytes(item.path)
+                    elif item.is_file(follow_symlinks=False):
+                        used += item.stat(follow_symlinks=False).st_blocks * 512
+                except FileNotFoundError:
+                    pass
+    except FileNotFoundError:
+        pass
+    return used
+
+
 def summarize(log, samples):
     # Count only samples entirely inside a timed section, excluding audits.
     start, reports = {}, {}
@@ -44,6 +63,8 @@ def summarize(log, samples):
                 and row[1] <= float(stamp)]
         report = {"samples": len(rows)}
         if rows:
+            if all(len(r) == 6 for r in rows):
+                report["peak_scratch_bytes"] = max(r[5] for r in rows)
             mem = [r[2] for r in rows if r[2] is not None]
             report["peak_sampled_RSS_MiB"] = max(mem, default=None)
             report["peak_total_GPU_MiB"] = max(sum(r[4]) for r in rows)
@@ -58,12 +79,28 @@ def summarize(log, samples):
 
 
 def run(args):
+    pending = []
+    original = signal.signal(signal.SIGTERM, lambda sig, frame: pending.append(sig))
+    try:
+        observe(args, pending)
+    finally:
+        signal.signal(signal.SIGTERM, original)
+    if pending:
+        raise InterruptedError("Termination requested")
+
+
+def observe(args, pending):
+    scratch = getattr(args, "scratch", None)
+    if scratch is not None and os.path.lexists(scratch):
+        raise ValueError("Scratch must be a new fit directory")
     args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
     inventory = query("gpu", "uuid,name,driver_version,memory.total")
     ids = [row[0] for row in inventory]
     if len(set(ids)) != args.cards or len(ids) != args.cards or contexts():
         raise RuntimeError("Expected the exact allocation with empty compute contexts")
     (args.out / "devices.json").write_text(json.dumps(inventory))
+    if pending:
+        raise InterruptedError("Termination before launch")
     logfile = args.out / "worker.log"
     samples = []
     with logfile.open("x") as log, (args.out / "samples.jsonl").open("x") as raw:
@@ -73,6 +110,8 @@ def run(args):
         offset = 0
         try:
             while worker.poll() is None:
+                if pending:
+                    raise InterruptedError("Termination during fit")
                 # Expose only complete stage markers. No data or process arguments.
                 with logfile.open("rb") as stream:
                     stream.seek(offset)
@@ -91,6 +130,9 @@ def run(args):
                     raise RuntimeError("GPU inventory changed")
                 row = [before, time.time(), rss_mib(worker.pid),
                        [int(r[1]) for r in stats], [int(r[2]) for r in stats]]
+                if scratch is not None:
+                    row.append(scratch_bytes(scratch))
+                    row[1] = time.time()
                 samples.append(row)
                 print(json.dumps(row), file=raw, flush=True)
                 time.sleep(0.2)
@@ -121,6 +163,8 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--scratch", type=Path,
+                        help="new fit directory for sampled allocated bytes")
     parser.add_argument("--cards", required=True, type=int, choices=[1, 2, 4, 8])
     parser.add_argument("--timeout", required=True, type=int, choices=range(1, 7201),
                         metavar="SECONDS")
