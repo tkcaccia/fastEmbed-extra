@@ -39,3 +39,10 @@ provides a regular-computer entry point.
 
 Use the [public KNN graph entry point](shared/run-embedding-from-knn.R)
 to run t-SNE or UMAP against a saved neighbor graph with a JSON case specification.
+
+## Additional validation
+
+The [file-backed UMAP check](deep1b50m-cuda-scaling/file-backed-umap/README.md)
+compares one and two CUDA devices under restricted memory. It starts from
+saved neighbors and recomputes the spectral initialization. Its timings
+are separate from the resident measurements in Figure 6.
