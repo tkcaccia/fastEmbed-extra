@@ -1,0 +1,13 @@
+diff --git a/src/massive_matrix.cpp b/src/massive_matrix.cpp
+index a013936..5768e45 100644
+--- a/src/massive_matrix.cpp
++++ b/src/massive_matrix.cpp
+@@ -8879,7 +8879,7 @@ List massive_umap_optimize_cuda_cpp(std::string offsets_path,
+       memory_limit_bytes - host_bytes, memory_limit_bytes);
+     const double needed = umap_due::Table::workspace_bytes() +
+       double(UmapPairSchedule::workspace());
+-    if (remaining && n_epochs - start_epoch > 2 && room >= needed &&
++    if (false && remaining && n_epochs - start_epoch > 2 && room >= needed &&
+         std::fegetround() == FE_TONEAREST) {
+       const double spill = std::max(0., 8. * remaining - (room - needed));
+       std::error_code ec;

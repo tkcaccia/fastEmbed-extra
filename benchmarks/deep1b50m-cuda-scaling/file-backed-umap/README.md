@@ -64,6 +64,9 @@ speedup can therefore reflect both less data transfer and parallel computation.
   vary. Both GPUs must own edges and receive graph transfers in the dual fit.
   A failed check preserves the fit directories for inspection.
 
+See the [50M single-card control](chiamaka-50m.md) for the effect of
+scheduling with hardware, graph and initial coordinates held fixed.
+
 ## Verification on 26 December 2026
 
 Use [fastEmbedR 870c479](https://github.com/tkcaccia/fastEmbedR/commit/870c4795d691b8f9e9fc242982d88376022f07d1)
