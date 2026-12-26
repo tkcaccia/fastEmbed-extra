@@ -460,14 +460,30 @@ def allocation(directory, source, meta, queries):
     return rows, build, begin.astimezone(timezone.utc).date().isoformat(), job["id"]
 
 
+def check_repair(controls, op, repair):
+    """Same graph and method require the same repair policy and counts."""
+    require(isinstance(repair, dict) and
+            all(type(repair.get(key)) is int and 0 <= repair[key] <= N
+                for key in ("slots", "changed_rows", "groups", "scanned_zero_rows", "search_passes"))
+            and isinstance(repair.get("search_backend"), str)
+            and repair["search_backend"] and repair == controls.setdefault(op, repair),
+            f"Missing or inconsistent {op} repair on the frozen graph")
+
+
 def collect(directories, source, run_date):
     meta, reference = audit.historical(audit.asset("input-receipt.json"), audit.asset("exact-50m.csv"))
     jobs, builds, dates, allocations, rows = set(), set(), [], set(), []
     graphs = set()
+    repairs = {}
     for directory in directories:
         try:
             new, build, date, job = allocation(directory, source, meta, sorted(reference))
-            graphs.add(embedding_graph(directory/"records", sorted(reference)))
+            graph = embedding_graph(directory/"records", sorted(reference))
+            graphs.add(graph)
+            if graph[0] == "frozen":
+                for op in ("tsne", "umap"):
+                    repair = load(directory/"records"/"fit"/(op+".json"))["repair"]
+                    check_repair(repairs, op, repair)
         except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError,
                 tarfile.TarError, OverflowError) as exc:
             raise ValueError(f"{directory}: {exc}") from exc

@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 import import_rapids
+import workspace_usage
 import import_receipts as native
 from inputs import require, save
 
@@ -26,10 +27,15 @@ def compact(directory, arm):
     if arm == "native":
         out.update(sources=native.load(rec/"sources.json"), cpu_workers=execution["cpu_workers"],
                    cards=len(native.vector(execution["devices"])))
+        disk = workspace_usage.audit(rec, native.START)
+        if disk is not None:
+            out["sampled_workspace"] = disk
         if (fit/"embedding-graph.json").is_file():
             out["embedding_graph"] = native.load(fit/"embedding-graph.json")
             if out["embedding_graph"]["mode"] == "frozen":
                 out["embedding_graph_recall"] = native.load(rec/"frozen-recall.json")
+                audit = out["embedding_graph"]["audit"]
+                audit.pop("query_rows")
     else:
         out.update(versions=execution["versions"], cards=1,
                    cpu_workers=len(execution["cpu_affinity"]))
@@ -76,6 +82,13 @@ def compact(directory, arm):
                 public["repair"] = r["repair"]
         if name != "knn" and (rec/(name+"-quality.json")).exists():
             public["quality"] = native.load(rec/(name+"-quality.json"))
+            # The importer has recomputed the overlap from the private lists.
+            # Retain the counts and a commitment to the lists, not the lists.
+            full = public["quality"].get("full_layout")
+            if full:
+                for key in ("queries", "neighbors"):
+                    encoded = json.dumps(full.pop(key), separators=(",", ":")).encode()
+                    full[key + "_json_sha256"] = sha256(encoded).hexdigest()
         methods[name] = public
     return out
 
@@ -94,6 +107,9 @@ def main():
     rows = native.collect(args.native,args.source_sha256,args.run_date)
     require({int(r["allocation"]) for r in rows} == set(allocations) and
             len(rows) == len(allocations) * len(native.START), "Wrong native allocation set")
+    entries = [compact(folder, "native") for folder in args.native]
+    require(len({"sampled_workspace" in entry for entry in entries}) == 1,
+            "Inconsistent disk monitoring across native allocations")
     out = args.output
     out.mkdir(exist_ok=False)
     def emit(name, data):
@@ -105,8 +121,7 @@ def main():
     combined=import_rapids.combine(out/"native.csv",args.rapids,pair=args.pair)
     require(len(combined)==2*len(rows), "Incomplete combined ledger")
     emit("figure6.csv",combined)
-    for folder in args.native:
-        entry=compact(folder,"native")
+    for entry in entries:
         save(out/("native-g%d.json"%entry["cards"]),entry)
     save(out/"rapids-g1.json",compact(args.rapids,"rapids"))
     with (out/"SHA256SUMS").open("x") as f:

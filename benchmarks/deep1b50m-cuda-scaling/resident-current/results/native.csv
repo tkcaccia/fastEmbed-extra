@@ -1,7 +1,7 @@
 hardware,implementation,allocation,operation,status,time_s,peak_ram_gib,peak_total_vram_gib,peak_card_vram_gib,cohort,run_date,initialization,source_date,source_job,memory_scope
-rtx-pro-6000,native,1,knn,pass,597.143,119.4085693359375,48.2392578125,48.2392578125,current,2026-12-23,none,2026-12-23,6b2b771ab24e6835cb612ac2,stage_worker_rss
-rtx-pro-6000,native,1,tsne,pass,368.868,51.847808837890625,25.6044921875,25.6044921875,current,2026-12-23,pca_included,2026-12-23,6b2b771ab24e6835cb612ac2,stage_worker_rss
-rtx-pro-6000,native,1,umap,pass,166.162,59.10798263549805,49.4482421875,49.4482421875,current,2026-12-23,native_included,2026-12-23,6b2b771ab24e6835cb612ac2,stage_worker_rss
-rtx-pro-6000,native,2,knn,pass,518.275,114.6915054321289,48.796875,24.3994140625,current,2026-12-23,none,2026-12-23,6b2b7c171ba84414f28c229e,stage_worker_rss
-rtx-pro-6000,native,2,tsne,pass,246.625,52.108558654785156,35.994140625,30.6455078125,current,2026-12-23,pca_included,2026-12-23,6b2b7c171ba84414f28c229e,stage_worker_rss
-rtx-pro-6000,native,2,umap,pass,123.496,43.484474182128906,95.091796875,60.0869140625,current,2026-12-23,native_included,2026-12-23,6b2b7c171ba84414f28c229e,stage_worker_rss
+rtx-pro-6000,native,1,knn,pass,567.931,119.30268478393555,48.2412109375,48.2412109375,current,2026-12-26,none,2026-12-26,6b2f84eab24e6835cb6b5e73,stage_worker_rss
+rtx-pro-6000,native,1,tsne,pass,202.287,43.79475402832031,25.6064453125,25.6064453125,current,2026-12-26,pca_included,2026-12-26,6b2f84eab24e6835cb6b5e73,stage_worker_rss
+rtx-pro-6000,native,1,umap,pass,153.436,58.90882110595703,49.4501953125,49.4501953125,current,2026-12-26,native_included,2026-12-26,6b2f84eab24e6835cb6b5e73,stage_worker_rss
+rtx-pro-6000,native,2,knn,pass,429.561,120.72825241088867,32.197265625,16.0986328125,current,2026-12-26,none,2026-12-26,6b2f897db24e6835cb6b8adf,stage_worker_rss
+rtx-pro-6000,native,2,tsne,pass,231.924,44.726219177246094,35.990234375,30.6435546875,current,2026-12-26,pca_included,2026-12-26,6b2f897db24e6835cb6b8adf,stage_worker_rss
+rtx-pro-6000,native,2,umap,pass,106.818,43.33422088623047,95.1171875,60.0888671875,current,2026-12-26,native_included,2026-12-26,6b2f897db24e6835cb6b8adf,stage_worker_rss

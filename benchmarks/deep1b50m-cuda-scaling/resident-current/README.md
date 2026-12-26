@@ -1,8 +1,8 @@
 # Figure 6. Resident Deep1B 50M with initialization included
 
 Compare three operations on 50 million 96-dimensional float32 vectors.
-The current pair uses one and two RTX PRO 6000 Blackwell GPUs and eight physical CPU
-cores. Use the ordered input from the original comparison, seed 42, and one
+The 26 December study uses one and two RTX PRO 6000 Blackwell GPUs
+and eight physical CPU cores. Use the ordered input from the original comparison, seed 42, and one
 fit per configuration. This is a resident study. No saved initial coordinates
 are supplied. PCA has no separate column.
 
@@ -41,8 +41,9 @@ test of changes chosen after examining their scores.
 
 Both workers exclude the query itself and resolve equal distances by
 ascending input row number. The post-fit audit uses bounded blocks and
-verifies the layout checksum on a second pass. The quality record stores
-the 30 selected IDs, overlap and cutoff tie status per query. Compare paired
+verifies the layout checksum on a second pass. The private quality record stores
+the 30 selected IDs, overlap and cutoff tie status per query. The public
+summary retains the overlap counts, ties and checksums of the ID lists. Compare paired
 counts on the same rows. This measures preservation in the embedding.
 KNN recall measures the accuracy of the input graph separately. Older
 records without this audit retain only their original quality measures.
@@ -99,7 +100,7 @@ SHA-256 at generation and set both variables in each native allocation
 before calling the worker.
 
 ```sh
-export FER_FIGURE6_GRAPH_RDS=/private/graph.rds
+export FER_FIGURE6_GRAPH_RDS="$PWD/frozen.rds"
 export FER_FIGURE6_GRAPH_SHA256="$pinned_graph_digest"
 ```
 
@@ -110,6 +111,13 @@ It recomputes 63,840 Euclidean distances on the 128 audit queries and
 2,000 evaluation rows. The maximum absolute error must be below 0.0001.
 No supplied initialization is used. The importer rejects different frozen
 files, different query results and mixed graph policies in one series.
+It also checks that each method repaired the same numbers of rows and
+groups under the same policy at every GPU count. t-SNE and UMAP may
+use different repair settings. The measured graph file had 12,000,002,858
+bytes and SHA-256
+`372c42ffaf7f28fb18dbdd9a3a0af3cc5253d965243e9403e62ee26e1869a3b7`.
+A newly built graph can differ. Record its own checksum and share that
+exact file across all device counts in a new series.
 Keep the graph private. Only the evidence belongs in this repository.
 
 Leave both variables unset to repeat the original workflow, in which each
@@ -119,10 +127,12 @@ continues to use its own cuVS graph.
 
 ## Reproduction
 
-The release used [faissR at d3b3a0d](https://github.com/tkcaccia/faissR/commit/d3b3a0dd4d4251682eaf79233c7a89254ed7a1ed)
-and [fastEmbedR at 5530cf3](https://github.com/tkcaccia/fastEmbedR/commit/5530cf3c8fe2b6910221d55b1d7eebf2333ca5eb).
-The package source manifest has SHA-256
-`e3d365c755c3b5e7a2b93a3de8fdde01412734304fd5fe470457e41faa2aa475`.
+The 26 December study used [faissR at c438a0c](https://github.com/tkcaccia/faissR/commit/c438a0c2c2d3cf50b71cd101269b781895b90518)
+and [fastEmbedR at 870c479](https://github.com/tkcaccia/fastEmbedR/commit/870c4795d691b8f9e9fc242982d88376022f07d1).
+The SHA-256 of the input source manifest was
+`4e6bc659ebc3453bef262e337c1ba4257604b54cf0807fd390946fbf95f059a3`.
+The [23 December results and scripts](https://github.com/tkcaccia/fastEmbed-extra/tree/a97224989874fa33db56c5e2c35b3dff7231aee1/benchmarks/deep1b50m-cuda-scaling/resident-current)
+used a separately built graph per allocation. Keep the two studies separate.
 The pinned R image includes cuVS 26.06. The standalone RAPIDS estimators
 use cuVS and cuML 26.12.00. The comparison is between complete workflows.
 
@@ -137,7 +147,7 @@ In each fresh allocation stage the worker, `prepare-worker.sh`, `cpu_binding.py`
 the two files `input-receipt.json` and `exact-50m.csv` from the archived
 [shared inputs](../resident-paired-20261211/runner-source/shared/), and the
 common `monitor.py` and `publish_worker.py` from compute-qualification.
-For the R fit also stage `runtime/restore.sh` and the R files `measure.R`,
+For the R fit also stage `trace-io.py`, `runtime/restore.sh` and the R files `measure.R`,
 `resident-common.R`, `load-validator.R`, `knn.R` and `embeddings.R`.
 For RAPIDS stage `rapids.py`. The source fbin is the 100M mod-10 sample.
 Only the first 50M vectors are used. To generate that matrix from the
@@ -151,13 +161,23 @@ Each command below runs in its own fresh directory.
 
 ```sh
 python3 -Bu publish_worker.py "$output" --require fit/complete.json \
-  --require monitor/resource-audit.json -- bash worker.sh "$source_fbin" \
+  --require fit-ssd.jsonl --require monitor/resource-audit.json -- \
+  python3 -IBu trace-io.py bash worker.sh "$source_fbin" \
   "$runtime" "$receipt_sha" "$source_sha" "$cards" "$fit_limit_seconds"
 
 python3 -Bu publish_worker.py "$output" --require fit/complete.json \
   --require monitor/resource-audit.json -- bash rapids-worker.sh \
   "$source_fbin" "$fit_limit_seconds"
 ```
+
+The optional external sampler runs once per second. It reports allocated
+bytes in the private temporary directory separately from the staged graph
+and worker files. Use the simultaneous total for peak workspace. Do not
+add the individual maxima. The importer keeps only complete observations
+inside each measured call. These observations exclude the installed
+runtime and remote input and may miss short peaks. They measure space,
+not read or write traffic. Historical runs without this sampler have no
+workspace estimate.
 
 Audit KNN recall on 128 fixed queries against all 50M rows, including
 64 held-out queries. Both mean recalls must exceed 0.99. Check complete,
@@ -217,6 +237,7 @@ python3 -B test-inputs.py
 python3 -B test-rapids.py
 python3 -B test-import-receipts.py
 python3 -B test-import-rapids.py
+python3 -B test-workspace.py
 python3 -B test-evidence.py
 ```
 
