@@ -87,6 +87,7 @@ def runtime(records, expected, log):
         digest, name = line.split()
         require(sha(digest) and name not in libraries, "Bad library manifest")
         libraries[name] = digest
+    manifest = sha256((records/"library.sha256").read_bytes()).hexdigest()
     cubins = records/"cubins.json"
     require(libraries["sources.json"] == expected and
             libraries["cubins.json"] == sha256(cubins.read_bytes()).hexdigest(),
@@ -99,10 +100,12 @@ def runtime(records, expected, log):
            sources=load(sources), cubins=load(cubins), manifest_sha256=libraries["SHA256SUMS"])
     require(sha(build["archive_sha256"]) and "lib/validate-knn.so" in libraries,
             "Missing built runtime or graph validator")
+    require(build["library_manifest_sha256"] == manifest, "Runtime manifest mismatch")
     for name in ("faissR", "fastEmbedR"):
         require(sha(build["sources"][name]["sha256"]) and
                 build["cubins"][name]["sm_120"] > 0 and
-                f"lib/R/library/{name}/libs/{name}.so" in libraries,
+                libraries[f"lib/R/library/{name}/libs/{name}.so"] ==
+                build["binary_sha256"][name],
                 f"Missing native {name} build")
     return build["archive_sha256"]
 
@@ -431,6 +434,22 @@ def verify_fit(op, fit, count, wall):
     return seconds
 
 
+def storage_bytes(info):
+    """A missing measurement is distinct from a cache hit."""
+    if info is None or info == {"status": "unavailable"}:
+        return None
+    expect(info, status="measured", source="linux_proc_self_io")
+    keys = {"read_bytes", "write_bytes", "cancelled_write_bytes"}
+    for field in ("before", "after", "delta"):
+        item = info[field]
+        require(set(item) == keys and all(type(v) in (int, float) and
+                0 <= v < 2**53 and int(v) == v for v in item.values()),
+                "Invalid storage counter")
+    require(all(info["after"][k] - info["before"][k] == info["delta"][k]
+                for k in keys), "Inconsistent storage counters")
+    return info["delta"]
+
+
 def allocation(directory, source, meta, queries):
     records = directory/"records"
     archive_check(directory, records)
@@ -448,7 +467,10 @@ def allocation(directory, source, meta, queries):
     rows = []
     for op, initialization in START.items():
         wall, rss, total, maximum = peaks[op]
-        seconds = verify_fit(op, load(records/"fit"/(op+".json")), count, wall)
+        observation = load(records/"fit"/(op+".json"))
+        seconds = verify_fit(op, observation, count, wall)
+        storage_bytes(observation.get("storage_io"))
+        card_details(records, op, observation["config"])
         if op != "knn":
             native_quality(records, op, meta)
         rows.append(dict(hardware=HARDWARE, implementation="native", allocation=count,
@@ -502,19 +524,62 @@ def collect(directories, source, run_date):
     return sorted(rows, key=lambda row: row["allocation"])
 
 
+def card_details(records, operation, config):
+    """Relate monitor columns to CUDA ordinals before reporting activity."""
+    order = vector(load(records/"fit/execution.json")["identities"])
+    keys = [s.lower() for s in order]
+    inventory = [x[0].lower() for x in load(records/"monitor/devices.json")]
+    require(len(keys) == len(inventory) == len(set(keys)) and
+            set(keys) == set(inventory), "Ambiguous device order")
+    ids = config.get("gpu_identity")
+    if ids is not None or operation == "umap" or (operation == "tsne" and len(order) > 1):
+        require(ids is not None and all(isinstance(s, str) for s in vector(ids))
+                and [s.lower() for s in vector(ids)] == keys, "Fit GPU UUID mismatch")
+    stage = load(records/"monitor/resource-audit.json")["stages"][operation]
+    peaks = stage["peak_per_GPU_MiB"]
+    util = stage["mean_per_GPU_percent"]
+    require(len(peaks) == len(util) == len(keys) and all(positive(v) for v in util),
+            "Incomplete GPU activity record")
+    return [dict(cuda=i, monitor_column=j, peak_mib=peaks[j], mean_percent=util[j])
+            for i, j in enumerate(map(inventory.index, keys))]
+
+
+def resource_record(directory):
+    """Call only after the full allocation and archive have passed collect()."""
+    import workspace_usage
+    records = directory/"records"
+    space = workspace_usage.audit(records, tuple(START))
+    details = {}
+    for op in START:
+        fit = load(records/"fit"/(op+".json"))
+        details[op] = dict(devices=card_details(records, op, fit["config"]),
+                           process_io=storage_bytes(fit.get("storage_io")),
+                           disk_samples=space[op] if space else None)
+    return dict(job=load(directory/"job-status.json")["id"], methods=details)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-sha256", required=True)
     parser.add_argument("--run-date", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--resources", type=Path, help="Per-device and storage JSON")
     parser.add_argument("folders", nargs="+", type=Path)
     args = parser.parse_args()
     try:
         rows = collect(args.folders, args.source_sha256, args.run_date)
+        if args.resources:
+            require(args.resources.resolve() != args.output.resolve() and
+                    not args.resources.exists(), "Expected a new resources path")
+            details = [resource_record(d) for d in args.folders]
         with args.output.open("x", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=FIELDS)
             writer.writeheader()
             writer.writerows(rows)
+        if args.resources:
+            with args.resources.open("x") as stream:
+                json.dump(details, stream, indent=2, allow_nan=False)
+                stream.write("\n")
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 

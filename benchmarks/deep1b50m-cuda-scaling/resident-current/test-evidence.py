@@ -14,6 +14,10 @@ with tempfile.TemporaryDirectory() as tmp:
     for folder,_ in runs:
         path=folder/"records/fit/umap.json"
         fit=json.loads(path.read_text())
+        base = dict(read_bytes=0, write_bytes=0, cancelled_write_bytes=0)
+        step = dict(base, read_bytes=2**35, write_bytes=65536)
+        fit["storage_io"] = dict(status="measured", source="linux_proc_self_io",
+                                 before=base, after=step, delta=step)
         fit["config"]["graph_build"]["routing"]="cuda_local" if folder==runs[0][0] else "cuda_exchange"
         path.write_text(json.dumps(fit))
     for failed,invalid in ((False,False),(True,False),(True,True),(False,True)):
@@ -24,6 +28,11 @@ with tempfile.TemporaryDirectory() as tmp:
             "--run-date",t["helpers"]["DATE"],"--output",dest,"--rapids",api,
             *[p for p,_ in runs]],check=True)
         subprocess.run(["sha256sum","--quiet","--check","SHA256SUMS"],cwd=dest,check=True)
+        for cards in (1,2,4,8):
+            data=json.loads((dest/f"native-g{cards}.json").read_text())["methods"]
+            assert data["umap"]["process_io"]==step and data["knn"]["process_io"] is None
+            assert len(data["umap"]["devices"])==cards
+            assert not any("uuid" in t for t in data["umap"]["devices"])
         subprocess.run(["Rscript","--vanilla","render.R",dest/"figure6.csv",dest/"fixture.pdf"],check=True)
     pair = layout/"pair"
     cmd = [sys.executable,"-B","evidence.py","--pair","--source-sha256",runs[0][1],

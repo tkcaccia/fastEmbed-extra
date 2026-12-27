@@ -28,6 +28,23 @@ UMAP fit returned at least one nonfinite coordinate, reported as
 checks do not distinguish a failure in initialization from one in
 optimization. Neither attempt duration represents a successful fit.
 
+### Storage traffic and allocation
+
+The Linux worker samples the storage counters in `/proc/self/io` just
+before and after each operation. The fit clock excludes the counter reads.
+The counters cover the R process, including its native threads. They exclude
+input staging, the independent quality audit and the later coordinate export.
+They measure storage activity that Linux attributes to the process. A cached
+read can therefore contribute zero bytes. These numbers do not measure
+network traffic or the physical writes inside an SSD.
+
+The resource record reports reads, writes and cancelled writes separately.
+Missing or inaccessible counters appear as `null` in the exported record.
+The workspace sampler reports peak allocated disk space independently.
+Per-device measurements follow CUDA device order. The importer matches the
+monitor columns to those devices by UUID and omits hardware identifiers
+from the published records.
+
 ## Interpreting the quality checks
 
 The 2,000-row panel measures trustworthiness, continuity and neighbor
@@ -192,7 +209,7 @@ verified SHA-256 of the builder's sources.json and the first UTC start date.
 
 ```sh
 python3 -B import_receipts.py --source-sha256 "$source_sha" \
-  --run-date "$run_date" --output native.csv "$one" "$two"
+  --run-date "$run_date" --output native.csv --resources resources.json "$one" "$two"
 python3 -B import_rapids.py --pair --native native.csv --rapids "$rapids_one" \
   --output verified-comparison.csv
 Rscript --vanilla render.R verified-comparison.csv figure6.pdf pair

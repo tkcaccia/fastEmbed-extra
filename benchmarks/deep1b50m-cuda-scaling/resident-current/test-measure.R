@@ -46,12 +46,35 @@ test_measure <- function() {
     fails[n, 2L] <- NaN
     stopifnot(inherits(try(export_layout(fails, n,
         tempfile(tmpdir=folder)), silent = TRUE), "try-error"))
+    path <- file.path(folder, "io.txt")
+    stopifnot(is.null(read_process_io(path)))
+    fake <- c("rchar: 1", "read_bytes: 4294967296", "write_bytes: 1024",
+        "cancelled_write_bytes: 0")
+    for (bad in list(fake[-3L], c(fake, fake[2L]),
+            sub("1024", "NaN", fake), sub("1024", "9007199254740992", fake))) {
+        writeLines(bad, path)
+        stopifnot(is.null(read_process_io(path)))
+    }
+    writeLines(fake, path)
+    base <- read_process_io(path)
+    stopifnot(isTRUE(base[1L] == 2^32),
+        fit_io(NULL, base)$status == "unavailable",
+        fit_io(base, base - 1)$status == "unavailable",
+        fit_io(base, base + 8192)$delta$read_bytes == 8192)
     fit <- measure_current("fixture", function() {
+        writeBin(raw(65536L), file.path(folder, "temporary"))
         Sys.sleep(0.025)
         list(seconds = 0.02, stages = list(optimizer = 0.02),
             config = list(k = 30L), layout = f$init)
     }, folder)
     record <- jsonlite::read_json(file.path(folder, "fixture.json"))
+    if (!is.null(read_process_io())) {
+        stats <- record$storage_io
+        stopifnot(stats$status == "measured", stats$delta$write_bytes >= 0,
+            stats$delta$write_bytes ==
+                stats$after$write_bytes - stats$before$write_bytes)
+        message("Fixture storage writes in bytes: ", stats$delta$write_bytes)
+    } else stopifnot(record$storage_io$status == "unavailable")
     stopifnot(is.null(record$layout), record$seconds == 0.02,
         record$worker_seconds >= record$seconds)
     invisible(TRUE)

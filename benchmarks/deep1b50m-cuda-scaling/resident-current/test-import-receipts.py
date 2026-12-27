@@ -46,6 +46,8 @@ def fixture(root, count):
     (records/"library.sha256").write_text("".join(f"{v}  {k}\n" for k,v in files.items()))
     build = dict(archive_sha256="a"*64, scope="cpu-built-sm120-no-device-fits",
                  source_lock_sha256=source, sources=sources, cubins=cubins, manifest_sha256="b"*64)
+    build["library_manifest_sha256"] = sha256((records/"library.sha256").read_bytes()).hexdigest()
+    build["binary_sha256"] = {name: "f"*64 for name in sources}
     cards = [[f"GPU-A{i}", "NVIDIA RTX PRO 6000 Blackwell Server Edition", "v", "97887"]
              for i in range(count)]
     write(monitor/"devices.json", cards)
@@ -135,6 +137,8 @@ def fixture(root, count):
                   scope="exact_within_common_evaluation_rows",
                   metrics={k:dict(continuity=.9,preservation=.1,trustworthiness=.91)
                            for k in ("10","30","100")}))
+        if op == "umap" or (op == "tsne" and count > 1):
+            cfg["gpu_identity"] = uuids
         write(fit/(op+".json"), dict(config=cfg, seconds=29, stages=stages,
                                     worker_seconds=30, outside_clock_seconds=1))
     (monitor/"worker.log").write_text("\n".join(times)+"\n")
@@ -202,15 +206,65 @@ class Receipts(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.verify_fit("knn", fit, 2, 30)
 
+    def test_counters(self):
+        base = dict(read_bytes=2**35, write_bytes=8192, cancelled_write_bytes=0)
+        end = dict(base, write_bytes=16384)
+        delta = dict(base, read_bytes=0)
+        info = dict(status="measured", source="linux_proc_self_io",
+                    before=base, after=end, delta=delta)
+        self.assertEqual(reader.storage_bytes(info), delta)
+        self.assertIsNone(reader.storage_bytes(None))
+        self.assertIsNone(reader.storage_bytes(dict(status="unavailable")))
+        for x in (1, -1, True, float('nan'), 0.5, 2**53):
+            with self.assertRaises(ValueError):
+                reader.storage_bytes(dict(info, delta=dict(delta, read_bytes=x)))
+        bad = dict(info, after=base)
+        with self.assertRaises(ValueError):
+            reader.storage_bytes(bad)
+
+    def test_binary_identity(self):
+        d = self.run/"records"
+        log = (d/"monitor/worker.log").read_text().splitlines()
+        for name in ["fastEmbedR", "faissR"]:
+            header = json.loads(log[0])
+            header["binary_sha256"][name] = "0"*64
+            with self.assertRaises(ValueError):
+                reader.runtime(d, self.source, [json.dumps(header)] + log[1:])
+        manifest = d/"library.sha256"
+        manifest.write_text(manifest.read_text().replace("f"*64, "0"*64))
+        with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+            reader.runtime(d, self.source, log)
+
+    def test_mapping(self):
+        d = self.run/"records"
+        cfg = reader.load(d/"fit/tsne.json")["config"]
+        m = d/"monitor/devices.json"
+        write(m,reader.load(m)[::-1])
+        summary = reader.load(d/"monitor/resource-audit.json")
+        stage = summary["stages"]["tsne"]
+        stage["mean_per_GPU_percent"] = [10,20,30,40]
+        write(d/"monitor/resource-audit.json",summary)
+        cards = reader.card_details(d,"tsne",cfg)
+        self.assertEqual([x["mean_percent"] for x in cards], [40,30,20,10])
+        with self.assertRaises(ValueError):
+            reader.card_details(d, "tsne", dict(cfg,gpu_identity=cfg["gpu_identity"][::-1]))
+
     def test_cli(self):
         paths = [self.run]+[fixture(self.root,count)[0] for count in (1,8,2)]
         dest = self.root/"native.csv"
+        details = self.root/"details.json"
         with patch.object(sys, "argv", ["import_receipts.py", "--source-sha256",self.source,
-                          "--run-date", DATE, "--output",str(dest),*map(str,paths)]):
+                          "--run-date", DATE, "--output",str(dest),"--resources",str(details),*map(str,paths)]):
             reader.main()
         with dest.open() as file:
             rows = list(csv.DictReader(file))
         self.assertEqual(len(rows),12)
+        resources = reader.load(details)
+        self.assertEqual(len(resources),4)
+        for row, n in zip(resources, (4,1,8,2)):
+            for item in row["methods"].values():
+                self.assertEqual(len(item["devices"]), n)
+                self.assertIsNone(item["process_io"])
         self.assertEqual(list(rows[0]),list(reader.FIELDS))
         self.assertEqual([r["operation"] for r in rows],["knn","tsne","umap"]*4)
         self.assertEqual([float(r["peak_ram_gib"]) for r in rows],[1,2,3]*4)

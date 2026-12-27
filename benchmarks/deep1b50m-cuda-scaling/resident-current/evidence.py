@@ -51,6 +51,9 @@ def compact(directory, arm):
         if r.get("status")=="failed":
             public["attempt_seconds"]=r["attempt_seconds"]
             public["outcome"]=("cuda_capacity" if name=="tsne" else "nonfinite_layout")
+        if arm == "native":
+            public["process_io"] = native.storage_bytes(r.get("storage_io"))
+            public["devices"] = native.card_details(rec, name, r["config"])
         public["receipt_sha256"] = sha256(raw).hexdigest()
         if "config" in r:
             config = r["config"]

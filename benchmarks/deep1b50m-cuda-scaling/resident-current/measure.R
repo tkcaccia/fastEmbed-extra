@@ -86,12 +86,41 @@ export_layout <- function(y, n, path) {
     list(finite_rows = n, minimum = low, maximum = high)
 }
 
+# Linux storage-layer counters. Missing counters are never recorded as zero.
+read_process_io <- function(path = "/proc/self/io") {
+    lines <- tryCatch(suppressWarnings(readLines(path, warn = FALSE)),
+        error = function(e) character())
+    fields <- strsplit(lines, ": ", fixed = TRUE)
+    keys <- c("read_bytes", "write_bytes", "cancelled_write_bytes")
+    labels <- vapply(fields, function(x) x[1L], "")
+    if (!all(keys %in% labels) || anyDuplicated(labels)) return(NULL)
+    entries <- fields[match(keys, labels)]
+    if (any(lengths(entries) != 2L)) return(NULL)
+    text <- vapply(entries, "[", "", 2L)
+    if (!all(grepl("^[0-9]+$", text))) return(NULL)
+    values <- as.numeric(text)
+    if (any(!is.finite(values) | values >= 2^53)) return(NULL)
+    setNames(values, keys)
+}
+
+fit_io <- function(before, after) {
+    if (is.null(before) || is.null(after) ||
+            !identical(names(after), names(before)) || any(after < before)) {
+        return(list(status = "unavailable"))
+    }
+    list(status = "measured", source = "linux_proc_self_io",
+        before = as.list(before), after = as.list(after),
+        delta = as.list(after - before))
+}
+
 measure_current <- function(name, func, dest) {
     invisible(gc())
     stamp_fit("BEGIN", name)
+    before <- read_process_io()
     start <- proc.time()[["elapsed"]]
     result <- func()
     end <- proc.time()[["elapsed"]]
+    after <- read_process_io()
     stamp_fit("END", name)
     elapsed <- end - start
     stopifnot(is.finite(result$seconds), result$seconds > 0,
@@ -100,6 +129,7 @@ measure_current <- function(name, func, dest) {
     receipt <- result[intersect(names(result), fields)]
     receipt$outside_clock_seconds <- max(0, elapsed - result$seconds)
     receipt$worker_seconds <- elapsed
+    receipt$storage_io <- fit_io(before, after)
     publish_receipt(name, receipt, dest)
     result
 }
