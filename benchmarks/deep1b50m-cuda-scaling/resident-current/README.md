@@ -1,5 +1,9 @@
 # Figure 6. Resident Deep1B 50M with initialization included
 
+The [28 December resident KNN comparison](knn-scaling.md) covers one, two,
+four and eight GPUs with the updated faissR selector. Its runner and timings
+are separate from the 26 December embedding study below.
+
 Compare three operations on 50 million 96-dimensional float32 vectors.
 The 26 December study uses one and two RTX PRO 6000 Blackwell GPUs
 and eight physical CPU cores. Use the ordered input from the original comparison, seed 42, and one
