@@ -71,3 +71,45 @@ the all-row checker and the independent query search agreed on every
 retained graph slot at 30 and on the overlap counts at 5 and 10 for
 all 8,322 queries. These checks test the scoring procedure. They do
 not measure how often a new t-SNE fit will reproduce the same scores.
+
+## Follow-up with corrected normalization in both solvers
+
+On one RTX 5060 Ti we tested a fourth combination. We corrected the
+self-interaction term in the reference solver and in the filtered
+two-phase calculation. Both received the same graph and saved native
+CUDA PCA coordinates. The 50M control reproduced the corrected
+cloud-start layout in the table byte for byte. After the first 250
+updates, the two-phase version combined reciprocal terms and switched
+to a filtered density field. It subtracted the interpolated self mass
+from the power spectrum before filtering. All 750 updates ran in both
+versions.
+
+| Rows | Control (s) | Two-phase (s) | Time saved | Peak RAM (MiB) | Peak GPU (MiB) | Exact matches on 128 queries |
+|---|---:|---:|---:|---:|---:|---:|
+| 10M | 36.37 | 28.85 | 20.7% | 1,490 / 1,493 | 3,746 / 3,746 | 130 / 130 |
+| 50M | 187.23 | 157.01 | 16.1% | 995 / 997 | 14,648 / 14,648 | 83 / 79 |
+
+Each pair lists the control first. The clock includes plan setup, graph
+ordering and verification, the transition and the optimizer. It excludes
+data loading, KNN, calculating PCA, export and quality scoring. RAM is
+the worker high-water mark. GPU usage is the sampled total on the card
+during optimization, including the display. Differences in input loading
+make the RAM levels unsuitable for estimating full-package memory scaling.
+These are individual solver measurements outside the Figure 6 timers.
+
+On 50M, the candidate retained 28,976,904 of 1.5 billion graph links
+(1.931794%). The exact check on 8,194 queries gave 4,572 matches versus
+4,638. On the 2,000-row panel, trustworthiness rose from 0.87773 to
+0.87799, continuity was 0.85436 for both to five decimals, and
+preservation rose from 29.10% to 29.12%. The candidate recovered 79
+matches overall and 29 on the even subset, short of the required 88
+and 38. We excluded it from the scaling comparison. The
+[measurement record](two-phase.json) includes the input and output
+digests, stage times, memory and all-row counts.
+
+In that record, `graph_sha` hashes the repaired, one-based input IDs
+in the loader's traversal order, row by row at 10M and column by column
+at 50M. The independent checker's `graph_sha256` always uses row order.
+This accounts for the two different digests of the same 50M graph.
+The `followup` count uses 1,024 queries. At 10M this set includes the
+128 primary queries, while at 50M the two sets are disjoint.
