@@ -19,11 +19,32 @@ def cpu_set(value):
 
 
 def choose(text, cards, permitted, siblings, count=8):
-    # Each GPU row has a name, one connection per GPU, then CPU affinity.
-    rows = [s.split() for s in text.splitlines() if re.match(r"^\s*GPU\d+\s", s)]
+    if type(cards) is not int or cards < 1:
+        raise ValueError("Expected a positive GPU count")
+    # An unformatted column header starts with GPU0 just like a data row.
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", text).split("Legend:", 1)[0]
+    lines = [line.split() for line in plain.splitlines() if line.strip()]
+    tags = ["GPU" + str(i) for i in range(cards)]
+    affinity_column = cards + 1
+    if lines and lines[0][:cards] == tags and "CPU" in lines[0]:
+        header = lines.pop(0)
+        # On some hosts there are also network devices in the matrix.
+        cpu = header.index("CPU")
+        if header[cpu:cpu + 2] != ["CPU", "Affinity"]:
+            raise ValueError("Malformed CPU affinity header")
+        affinity_column = cpu + 1
+    rows = [row for row in lines if re.fullmatch(r"GPU[0-9]+", row[0])]
+    if [row[0] for row in rows] != tags:
+        raise ValueError("Missing or out-of-order GPU rows")
     local = []
-    if len(rows) == cards and all(len(row) > cards+1 for row in rows):
-        local = [cpu_set(row[cards+1]) & permitted for row in rows]
+    for rank, row in enumerate(rows):
+        if (len(row) <= affinity_column or row[rank + 1] != "X"
+                or row[1:cards + 1].count("X") != 1):
+            raise ValueError("Invalid GPU topology row")
+        mask = cpu_set(row[affinity_column])
+        if not mask and row[affinity_column] != "N/A":
+            raise ValueError("Invalid CPU affinity mask")
+        local.append(mask & permitted)
     # A whole node can be unavailable inside a job's effective CPU mask.
     # Take cores across the accessible GPU domains in turn, then fill any
     # shortfall using the remaining distinct cores inside the allocation.

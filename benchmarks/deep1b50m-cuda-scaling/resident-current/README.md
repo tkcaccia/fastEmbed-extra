@@ -69,13 +69,22 @@ counts on the same rows. This measures preservation in the embedding.
 KNN recall measures the accuracy of the input graph separately. Older
 records without this audit retain only their original quality measures.
 
+For an independent check of the 30 nearest rows in each saved layout,
+use the [standalone layout audit](layout-audit/README.md). It reads the
+same interleaved coordinates and returns ordered row IDs for comparison
+against the exact input neighbors. Run it outside the timed fit. Keep
+any additional diagnostic queries separate from the 128 used for the
+published comparison.
+
 ## CPU placement
 
 The first one- and two-card fits used the first eight distinct physical
 cores allowed by the host. Both selected 0 through 7, outside the GPUs'
 reported affinity. The revised launcher prefers cores local to the
 allocated cards, within the host CPU mask. It records the effective
-selection in `cpu-binding.json`. Repeat the one-card control alongside
+selection in `cpu-binding.json`. The launcher recognizes both plain and
+underlined GPU column headings in the topology table. A malformed
+matrix stops preparation before the timed fit. Repeat the one-card control alongside
 any two-card retest. Neither the availability of local CPU cores nor a
 speed benefit is guaranteed.
 
