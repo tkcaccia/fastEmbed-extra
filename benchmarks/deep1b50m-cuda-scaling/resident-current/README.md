@@ -1,5 +1,10 @@
 # Figure 6. Resident Deep1B 50M with initialization included
 
+The [29 December resident UMAP comparison](umap-scaling.md) reports one
+to eight GPUs on the same saved graph. It includes fresh spectral
+initialization and all 200 epochs. It documents which source build was
+measured and which checks were repeated for the released packages.
+
 The [28 December resident KNN comparison](knn-scaling.md) covers one, two,
 four and eight GPUs with the updated faissR selector. Its runner and timings
 are separate from the 26 December embedding study below.
