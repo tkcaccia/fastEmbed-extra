@@ -81,6 +81,12 @@ against the exact input neighbors. Run it outside the timed fit. Keep
 any additional diagnostic queries separate from the 128 used for the
 published comparison.
 
+The [all-row retention check](layout-audit/README.md#all-row-retention-of-a-supplied-graph)
+compares the saved graph with each layout over all 50 million rows.
+See the [t-SNE comparison](layout-audit/retention.md) for the effect of
+changing the numerical solver and the starting coordinates. This
+diagnostic does not change which fits qualify for the scaling figure.
+
 ## CPU placement
 
 The first one- and two-card fits used the first eight distinct physical
