@@ -24,6 +24,29 @@ change in hardware. The next two doublings reduced elapsed time by 22.8% and
 14.7%. Index construction and copying still took 179.56 seconds on eight cards.
 Only two cards built indexes. Each count was timed once.
 
+## Check the published measurements
+
+The [four-row CSV](results-knn/knn.csv) and its
+[provenance](results-knn/provenance.json) cover this KNN comparison alone.
+The 26 December chart retains its original inputs. Here `run_date` identifies
+the study completed on 28 December and `source_date` gives each job's UTC
+start date. The hashes identify the measured builds, workers and audits.
+The public runner below consolidates those workers.
+
+The three time components are construction including upload and copies,
+search including merging and internal checks, and the remaining call time.
+`search_only_s` is part of the search component. The single-card run has
+no comparable separate search timer. Peak SSD includes the staged input.
+Process reads and writes include the timing record. Transfer bytes estimate
+explicit payloads and exclude internal index traffic and protocol overhead.
+GPU activity is the average across devices and samples during the call.
+
+The hit counts cover 64 screening, 64 held-out and 1,024 independent
+queries, each with 30 exact neighbors. Recall is a fraction in the CSV and
+a percentage above. Run `python3 -B test-knn-summary.py` here to verify the
+checksums, reference identities, stage totals, recall and table values
+without a GPU. The check uses the published summaries only.
+
 ## Source and build
 
 Use separate checkouts of [faissR df01b74](https://github.com/tkcaccia/faissR/commit/df01b7461b330e65f4f6ef93d0f81ee338c6243a)

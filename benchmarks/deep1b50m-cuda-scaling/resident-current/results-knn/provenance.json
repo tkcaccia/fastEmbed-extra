@@ -1,0 +1,47 @@
+{
+  "study": "Deep1B 50M resident KNN",
+  "rows": 50000000,
+  "features": 96,
+  "k": 30,
+  "target_recall": 0.99,
+  "seed": 42,
+  "cpu_workers": 8,
+  "faissR_commit": "df01b7461b330e65f4f6ef93d0f81ee338c6243a",
+  "fastEmbedR_commit": "26a3e25ca6db596c99957d19c957a363a9ddf5e0",
+  "faissR_tree": "8095036f16f67092666e50780245bd2959d63466",
+  "fastEmbedR_tree": "704c524c024942aa1d97c8920db8710f33809817",
+  "input_sha256": "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890",
+  "query_sha256": "bfeace7ab1899b41f5b4ea5506b407126701c8c4205214080e5c2d8382df8bdc",
+  "gold_sha256": "dfc395311e5a298119f36f55dd647077943a0ed2bf9b5cd6de1394011e29cd32",
+  "runtime_sha256": "afd2f3bec9208513355f26c8c00f99e8718a44a3ef485d5a41c397f96ac6474e",
+  "jobs": [
+    {
+      "allocation": 1,
+      "source_job": "6b31d09ade475a52db2e30ab",
+      "started_utc": "2026-12-28T03:01:36.619000+00:00",
+      "audit_sha256": "c167e34ede1e52d47df4c10845fea493d4bae8607b37579035608d2cdf8e2b8a",
+      "worker_sha256": "9546b9664f9a666d322c8cc0816014ff677d27b93341aec584f6815a7f0061c4"
+    },
+    {
+      "allocation": 2,
+      "source_job": "6b30f774de475a52db2cec9d",
+      "started_utc": "2026-12-27T11:33:27.510000+00:00",
+      "audit_sha256": "3968b2e5d137a7b5f72744b42d04d9a2e11808fe2f1a178218812b82c6f02f76",
+      "worker_sha256": "0622785d91be6e72bbc94ff657dec51459fc18f3f8788d58a1d3077ac840c154"
+    },
+    {
+      "allocation": 4,
+      "source_job": "6b31947416600d2fc6eba98f",
+      "started_utc": "2026-12-27T22:43:06.560000+00:00",
+      "audit_sha256": "de2710b65f1723fb69825f8df747900ffd47ff9c314a3c4d9b729100507bc2ff",
+      "worker_sha256": "7e15ba07f1cb10c21deda0d65c541328794a471a884b15ce28dc928717e461de"
+    },
+    {
+      "allocation": 8,
+      "source_job": "6b31cd5316600d2fc6ec0eb8",
+      "started_utc": "2026-12-28T02:51:13.750000+00:00",
+      "audit_sha256": "8347aa55a4c44939172276293e7bf05fbb2fc039e328960d6cc45a4241542cf8",
+      "worker_sha256": "250b86fa0961fe686786dc35412a70932e6ec435b31c5af0d6c855b56947a1ab"
+    }
+  ]
+}
