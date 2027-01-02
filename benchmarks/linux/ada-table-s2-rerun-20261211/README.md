@@ -1,6 +1,9 @@
-# Table S2 rerun on UCT Ada
+# Historical Table S2 rerun on UCT Ada
 
-Current **Supplementary Table S2** contains the earlier resident CPU comparison. [Publication benchmark map](../../../manuscript/jss/replication/benchmark-map.md)
+This directory documents the 11 December comparison. The January edition
+uses the [later A4 cohort](../ada-table-s2-same-fit-recall-20261214/a4/README.md)
+for Table S2 and Figures 4, 5 and S2. Its [summary](../../publication-20270102/summaries/cpu-comparison.csv)
+contains 144 eligible timings across 154 configurations.
 
 The [bundled-Faiss rerun](bundled-faiss/README.md) uses the verified native CPU build. Its job ledger records the corrected qualification, full comparison, and slowdown audit.
 
@@ -49,7 +52,7 @@ the remote directory names. Keep the original
 read-only. Before the build, stage the three exact GitHub source archives
 under their package names and regenerate the runtime controls manifest.
 The archived manifest identifies the source archive bytes used in this
-campaign. [Runtime staging recipe](../ada-resident-s10-20261211/runtime-build/README.md)
+campaign. [Runtime build script](runtime/build.sbatch)
 
 Run `build.sbatch` with the runtime recipe and the runtime results parent
 directory, and run `verify-inputs.sbatch` with the campaign and original
@@ -69,10 +72,10 @@ order and phase names in the [submission ledger](evidence/revision2/submission.t
 for `CAMPAIGN/submission.tsv`. Submit `report.sbatch CAMPAIGN` after
 all three job IDs are terminal.
 
-## Compare with the published baseline
+## Compare with the November baseline
 
-The [published Table S2 replay](../../../provenance/runs/20261126-jss-ada-table-s2-long-fits-a1/manifest.md)
-reproduces the displayed table, including its six single long observations.
+The [November Table S2 replay](../../../provenance/runs/20261126-jss-ada-table-s2-long-fits-a1/manifest.md)
+reproduces the earlier table, including its six single long observations.
 The [terminal seed replay](../../../provenance/runs/20261126-jss-ada-cpu-terminal-a46/manifest.md)
 supplies the archived seed clocks for the matched comparisons. Run its
 `replay.sh --prepare-only` followed by

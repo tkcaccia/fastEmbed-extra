@@ -3,7 +3,8 @@
 The [January publication index](publication-index.csv) covers the article's
 worked example E1, three tables and six other figures, plus eleven tables and
 three figures in the supplement. Use the LaTeX label to identify a display
-across editions. The [benchmark map](../../../benchmarks/publication-benchmarks.csv)
+across editions. The `baseline_item` column records older names and
+numbers. Use the `number` column for the January edition. The [benchmark map](../../../benchmarks/publication-benchmarks.csv)
 links those labels to local runbooks, code and evidence. The source file
 and output fields in the publication index refer to the separate editable
 JSS bundle. The prefix `companion/` means the root of this repository.
@@ -26,8 +27,15 @@ python3 -B benchmarks/check-publication-benchmarks.py --build-dir JSS_BUILD_DIR
 The [January evidence guide](../../../benchmarks/publication-20270102/README.md)
 describes the eight aggregate tables, the count grids and the scope of
 each replay. The [worked example](../../../benchmarks/worked-example-flow18/README.md)
-downloads the flow18 input and class dictionary before fitting. The USPS
-comparison is now Table S5. Its [source record](supplement-evidence/s6-manifest.md)
+downloads the flow18 input and class dictionary before fitting. For
+Figure E1, run the following from the checkout root, choosing an output
+directory that does not exist.
+
+```sh
+Rscript --vanilla benchmarks/worked-example-flow18/code.R NEW_OUTPUT_DIR
+```
+
+The USPS comparison is now Table S5. Its [source record](supplement-evidence/s6-manifest.md)
 keeps the original file name. To replay Figure S1 from the retained page,
 run this command from `manuscript/jss`.
 
@@ -54,7 +62,7 @@ in the text. The verification script recomputes the difference from
 cuVS search time. The original comparison is documented in the
 [eight-GPU workflow](../../../benchmarks/deep1b50m-cuda-scaling/rapids-integrated-8gpu/RESULTS.md).
 
-To audit only the historical paired study that supplied the cuVS observations,
+To audit the historical study that supplied the cuVS and cuML observations,
 use the following command from `manuscript/jss`.
 
 ```sh
@@ -64,14 +72,28 @@ python3 -B replication/audit-figure6-receipts.py "$OLD_RUN/verified-receipts" "$
 
 ## Historical studies
 
-The [resident CPU billion-row panels](../../../benchmarks/deep1b-1b-embeddings/repaired-ada-20261211/README.md)
-come from a different hardware route than Figure 1. The five-size Mac
-plots and prior comparator renderers under this directory refer to earlier
-cohorts. The [supplement history](supplement-provenance.md) retains the old
-numbering and sources. The historical CUDA comparison and its follow-up
-remain separate in Table S3. The
-[Table S4 contract](supplement-evidence/s4-comparator-contract.csv) distinguishes
-requested settings from observed outcomes.
+Archived runbooks preserve the wording used when the investigators
+released each study. The [January evidence guide](../../../benchmarks/publication-20270102/README.md)
+takes precedence for display numbers and timing boundaries.
+
+- Figure 1 and Table 2 use file-backed CUDA with repaired neighbors.
+  The [resident CPU panels](../../../benchmarks/deep1b-1b-embeddings/repaired-ada-20261211/README.md)
+  and original-graph fits belong to earlier editions.
+- Table S2 and Figures 4, 5 and S2 use the completed four-core A4 study.
+  Table S3 separates the cuML 26.6.0 archive and the cuML 26.12.0
+  follow-up. The [Table S4 contract](supplement-evidence/s4-comparator-contract.csv)
+  distinguishes requested settings from observed outcomes.
+- The [supplement history](supplement-provenance.md) retains the earlier
+  numbering. CPU scaling moved from Tables S7 and S8 to S6 and S7.
+  Table S8 now covers the ten-billion-row component checks.
+
+### Size and resident GPU figures
+
+Figures 2 and 3 cover Linux and macOS at six sizes through 50M.
+The five-size Mac plots are historical. The December 11 paired GPU
+records contribute the four cuVS KNN timings and four supplied-start
+cuML UMAP timings to [Figure 6](figure6-current/README.md). Its fastEmbedR
+curves use the later resident and file-backed studies.
 
 Full independent reruns need the original inputs, library versions and
 hardware. A successful summary check alone provides no new fit measurement.

@@ -1,6 +1,10 @@
-# Article Figure 1 · Deep1B, one billion rows
+# Historical Ada CPU layouts for one billion Deep1B rows
 
-This figure shows the repaired-graph 2D t-SNE and fuzzy UMAP fits in §6.1.
+An earlier edition used these resident CPU fits in Figure 1.
+The [January Figure 1 and Table 2](../../publication-20270102/README.md)
+use the two file-backed CUDA fits. The filenames here retain the
+earlier figure number.
+
 Each layout contains one billion finite coordinate pairs. Each panel counts
 all rows on its own full-extent 1,024 × 1,024 grid. A shared logarithmic
 colour scale gives the number of rows per bin. The renderer reads compact
@@ -15,12 +19,10 @@ Both processed 1,000,000,000 Deep1B base vectors with 96 input features on
 40 CPU cores using resident rank-30 neighbours. [Fit receipts](fit-receipts.json)
 bind the graph, runtime, complete coordinates, and common 2,048-row
 evaluation panel. The source locks include full package revisions. The
-[original-graph measurements](../original-graph-baselines/README.md) and
-the new [file-backed CUDA t-SNE fit](../cloud-rtx-tsne-20261214/README.md)
-are indexed under article Table 2. Each fit used its recorded graph,
-software and hardware configuration.
+[original-graph measurements](../original-graph-baselines/README.md)
+describe separate runs before neighbor repair.
 
-## Replay the published panels
+## Replay the Ada panels
 
 Use Python with NumPy and Matplotlib. From this directory:
 

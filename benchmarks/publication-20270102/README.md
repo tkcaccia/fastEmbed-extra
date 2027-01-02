@@ -65,11 +65,22 @@ coordinates.
   four CPU cores. Of 154 cells, 138 report medians across three seeds
   and six report one long fit. Ten cells reached the two-hour limit.
   The timing scope identifies the public call or direct library fit.
+  These are the final results of the [Ada A4 comparison](../linux/ada-table-s2-same-fit-recall-20261214/a4/README.md).
+  That runbook records the submission stage. The completed study had
+  420 successful fits, 30 timeouts and 12 repeats skipped under the
+  single-fit rule.
 - [Table S3](summaries/cuda-comparison.csv) preserves two independent
-  44-cell CUDA cohorts. The archive has 43 medians and one invalid
-  fitted KL divergence. The follow-up has 40 medians, one timed fit
-  without repeats and three memory limits. Never combine these cells
-  into a single cohort.
+  44-cell resident CUDA cohorts. Panel A used cuML 26.6.0 and has 43
+  medians and one invalid fitted KL divergence. Panel B used cuML
+  26.12.0 on a GeForce RTX 5060 Ti with two CPU cores, fastEmbedR
+  `dca5f58acdc5a764294486f4152c59d3024073c0` and faissR
+  `aac6cbeabaae71bd76305e07188645826a3b184d`. Its 40 medians use
+  five fits after a warm-up. ImageNet cuML UMAP ran once. Three
+  configurations reached memory limits. Both panels include neighbor
+  search and end with synchronized host coordinates. The L40S runbook
+  describes a separate proposal. The editable supplement assembles
+  panels A and B in `supplement-body.tex` from `replication/supplement-s3.tex`
+  and `replication/dec17-cuda-comparison/s3-a3-panel.tex`.
 - [Tables S6 and S7](summaries/cpu-scaling.csv) cover 644 resident CPU
   fits in 216 configurations. Both methods used supplied neighbors.
   The single-worker Deep1B 10M entries are single fits. The other 214

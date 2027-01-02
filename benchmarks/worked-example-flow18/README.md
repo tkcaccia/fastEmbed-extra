@@ -1,4 +1,4 @@
-# Section 4 worked example with flow18
+# Figure E1. Section 4 worked example with flow18
 
 This example downloads the annotated flow18 file used by
 [Belkina et al.](https://doi.org/10.1038/s41467-019-13055-y) and the class
@@ -58,7 +58,8 @@ repair. The t-SNE fit runs 750 iterations in two phases and fuzzy UMAP runs
 both coordinate matrices and writes the following files.
 
 - `flow18-embeddings.pdf` and `flow18-embeddings.png` show all 8,000
-  fitted events with the same class legend.
+  fitted events with the same class legend. The article uses the PDF
+  as `figures/worked-example-flow18.pdf` for Figure E1.
 - `class-key.csv` gives class IDs, names, counts, and plot colors.
 - `fit-summary.csv` and `example-output.txt` give dimensions, the actual
   backend and two neighborhood measures. Trustworthiness and preservation

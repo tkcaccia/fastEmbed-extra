@@ -1,4 +1,8 @@
-# Supplementary Table S5 numerical evidence
+# Historical numerical checks
+
+An earlier supplement grouped these checks under Table S5. In the
+[January edition](../manuscript/jss/replication/replay-map.md), Table S5
+reports the [paired fuzzy and binary UMAP fits on USPS](../provenance/runs/20261127-usps-umap-graphs-a1/manifest.md).
 
 | Check | Replay or rerun code | Evidence |
 | --- | --- | --- |

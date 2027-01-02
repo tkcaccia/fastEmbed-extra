@@ -1,8 +1,10 @@
-# Figure 6 additional eight-GPU workflow
+# Section 6.5 integrated eight-GPU RAPIDS workflow
 
-This experiment measures a single resident, integrated RAPIDS cuML UMAP fit
-from the same raw vectors used for Figure 6. It leaves the original
-[separate timings](../resident-paired-20261211/ANALYSIS.md) intact.
+This experiment measures one resident RAPIDS cuML UMAP fit, including
+neighbor search. It uses the same raw vectors as
+[Figure 6](../../../manuscript/jss/replication/figure6-current/README.md).
+The article discusses the [integrated result](RESULTS.md) in the text.
+The figure shows separate search and embedding measurements.
 
 ## Matching the experiment
 
@@ -20,7 +22,7 @@ search selected by this cuML release when using a seed with automatic
 algorithm selection. The build uses 32 clusters, overlap 4, degree 64,
 intermediate degree 128, up to 20 iterations and threshold 0.0001.
 NN-descent can vary even with a seed. Each search requests 31 entries
-including the self slot. The optimizer uses the same Figure 6 parameters,
+including the self slot. The optimizer uses the December 11 cuML settings,
 two output dimensions and 200 epochs.
 
 The clock begins with loading the saved starting coordinates and includes
@@ -45,7 +47,7 @@ GPUs does not establish a scaling curve.
 
 ## Reproduction and audit
 
-The scripts read the frozen assets from the adjacent Figure 6 directory.
+The scripts read the frozen assets from `../resident-paired-20261211/`.
 The archived launcher is tied to the original account, private input and
 output mounts, and original job identifier. It rejects duplicate submissions.
 For a new deployment, use your own account, mounts and unique job identifier.

@@ -1,7 +1,10 @@
-# Integrated RAPIDS comparison for Figure 6
+# Integrated RAPIDS comparison in Section 6.5
 
-This historical comparison uses supplied starting coordinates.
-[Figure 6](../resident-current/) times each estimator with its own initialization.
+The article discusses this eight-GPU call separately from
+[Figure 6](../../../manuscript/jss/replication/figure6-current/README.md).
+The plotted fastEmbedR times include initialization. The four plotted
+cuML UMAP calls each used one fitting GPU and supplied starting coordinates.
+The integrated call also used a supplied start and includes KNN.
 
 One [eight-card run](https://huggingface.co/jobs/tkcaccia/6b2ae2f8b24e6835cb602e6a)
 of RAPIDS cuML 26.12 completed 200 UMAP epochs on 50 million Deep1B
@@ -56,7 +59,7 @@ finite weights. Its edges cannot substitute for the search result.
 ## Reproduction
 
 Follow the [runner instructions](README.md) and check the original
-[Figure 6 ledger](../resident-paired-20261211/figure4-resident-rtx.csv).
+[December 11 comparison ledger](../resident-paired-20261211/figure4-resident-rtx.csv).
 The worker bundle SHA-256 was
 `2ea0aadcd2bfced2d3cd4f0520dae60e67ea8f323cd4b1b347efc74d2c43bdb7`.
 The saved coordinates had SHA-256
