@@ -31,6 +31,13 @@ benchmarks are verified.
 
 [fastEmbedR reference manual](https://tkcaccia.github.io/fastEmbedR/reference/)
 
+## Package checks
+
+The [faissR test controller](tools/faissR-package-check/README.md) runs a
+single source archive on configured Linux, macOS and Windows hosts. Python is
+needed only on the computer coordinating these optional checks. Both R
+packages can be installed and used without it.
+
 ## Earlier package examples
 
 The [historical archive](archive/fastEmbedR-0.99.21/README.md) preserves
