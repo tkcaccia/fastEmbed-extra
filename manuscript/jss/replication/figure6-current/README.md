@@ -39,6 +39,10 @@ article's existing figure label. These steps require no GPUs or raw data.
   the first GPU and set minimum distance to 0.1. Compare GPU counts within
   each curve. The difference between curves also reflects these settings.
 
+The rerun guides cover [resident t-SNE](../../../../benchmarks/deep1b50m-cuda-scaling/resident-current/tsne-scaling.md),
+[resident UMAP](../../../../benchmarks/deep1b50m-cuda-scaling/resident-current/umap-scaling.md)
+and [file-backed t-SNE and UMAP](../../../../benchmarks/deep1b50m-cuda-scaling/file-backed-embeddings/README.md).
+
 Both fastEmbedR embeddings start from the same saved rank-30 graph.
 Their timers exclude neighbor search and offline graph import. The timed
 KNN calls used separate graphs. Adding the three columns would combine

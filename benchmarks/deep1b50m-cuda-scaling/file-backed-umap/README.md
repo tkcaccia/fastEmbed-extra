@@ -1,5 +1,8 @@
 # File-backed CUDA UMAP validation
 
+For the 50M comparison on 1, 2, 4 and 8 GPUs, follow the
+[Figure 6 embedding protocol](../file-backed-embeddings/README.md).
+
 This independent check exercises the coordinated optimizer on one and two
 GPUs. It writes to a fresh output directory and leaves the measurements in
 [Figure 6](../../../manuscript/jss/replication/figure6-current/README.md)

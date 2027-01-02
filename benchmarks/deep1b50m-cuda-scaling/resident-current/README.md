@@ -4,6 +4,12 @@ This directory documents the earlier resident comparison. See
 [Figure 6](../../../manuscript/jss/replication/figure6-current/README.md)
 for the current resident and file-backed data and rendering instructions.
 
+The [Figure 6 t-SNE worker](tsne-scaling.md) reads a saved graph,
+times the embedding with native CUDA PCA and checks the recorded work
+on each GPU. It uses a different source pair from the December 26 study.
+[File-backed t-SNE and UMAP](../file-backed-embeddings/README.md)
+use the same neighbor data.
+
 The [29 December resident UMAP comparison](umap-scaling.md) reports one
 to eight GPUs on the same saved graph. It includes fresh spectral
 initialization and all 200 epochs. It documents which source build was

@@ -57,6 +57,10 @@ benchmark_embedding <- function(method, x, graph, devices,
     devices <- .resident_inputs(x, graph, devices, workers, seed)
     run <- switch(method, tsne = call_tsne, umap = call_umap,
         stop("Unknown embedding"))
+    time_embedding(method, x, graph, devices, workers, seed, run)
+}
+
+time_embedding <- function(method, x, graph, devices, workers, seed, run) {
     set.seed(seed)
     start <- proc.time()[["elapsed"]]
     fit <- run(x, graph, devices, workers, seed)
