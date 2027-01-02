@@ -1,0 +1,21 @@
+name: Validate the faissR package-check controller
+on:
+  push:
+    paths:
+      - 'tools/faissR-package-check/**'
+      - '.github/workflows/faissr-controller.yaml'
+  pull_request:
+    paths:
+      - 'tools/faissR-package-check/**'
+      - '.github/workflows/faissr-controller.yaml'
+permissions:
+  contents: read
+jobs:
+  controller:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -B tools/faissR-package-check/test_matrix.py
