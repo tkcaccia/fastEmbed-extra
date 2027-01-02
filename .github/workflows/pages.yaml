@@ -1,0 +1,51 @@
+name: Replication website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+      - name: Check the article and supplementary index
+        run: |
+          python3 -B benchmarks/check-publication-benchmarks.py
+          python3 -B tools/test-replication-site.py
+      - name: Verify the Figure 6 data
+        working-directory: manuscript/jss/replication/figure6-current
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          Rscript --vanilla verify.R .
+      - name: Generate the replication guide
+        run: python3 -B tools/build-replication-site.py --output "$RUNNER_TEMP/replication-site"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/replication-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

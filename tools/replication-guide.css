@@ -1,0 +1,105 @@
+/* Screen and print share the same reading order. No external assets. */
+:root {
+  --ink: #142d39;
+  --muted: #49616b;
+  --rule: #cbd8db;
+  --accent: #006469;
+  --paper: #fffefa;
+  --tint: #eaf3ef;
+  color: var(--ink);
+  background: var(--paper);
+  font: 100%/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dd, ul { margin: 0 }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid #cd6b1d; outline-offset: 3px }
+.skip { position: absolute; top: -10rem; background: white; padding: .8rem }
+.skip:focus { top: 0 }
+.wrap { width: min(72rem, 92%); margin-inline: auto }
+header { background: var(--ink); color: white }
+header a { color: #c2f2e6 }
+.mast, .mast div, .start, .meta, footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.35rem;
+  align-items: baseline;
+}
+.mast { justify-content: space-between; border-bottom: 1px solid #46606b; padding: 1rem 0 }
+.mast strong { font-size: 1.2rem; letter-spacing: -.025em }
+.mast span { color: #9ee3ce; font-weight: 500 }
+.mast div { font-size: .9rem }
+.intro { padding-block: clamp(2rem, 4vw, 3.5rem) }
+.kicker, dt, nav h3 {
+  font-weight: 700;
+  font-size: .76rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.kicker { color: #9ee3ce }
+h1, .entries h2, article h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.13 }
+h1 { font-size: clamp(2.35rem, 5.3vw, 4rem); letter-spacing: -.035em; margin: .4rem 0 1rem }
+.intro p:not(.kicker) { font-size: 1.1rem; max-width: 65ch; color: #e2edf0 }
+.start { font-weight: 600; margin-top: 1.4rem }
+main { display: grid; grid-template-columns: 15.4rem minmax(0, 1fr); gap: 5%; padding-top: 2rem }
+nav { align-self: start; display: grid; gap: 1.6rem }
+nav h2 { font-size: 1.1rem }
+nav h3 { margin-top: .9rem; color: var(--muted) }
+nav div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem }
+nav div a {
+  width: 2.25rem;
+  padding: .36rem .15rem;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: .22rem;
+  text-decoration: none;
+  font-size: .94rem;
+  font-weight: 600;
+}
+nav div a:hover, nav div a:focus-visible { background: var(--accent); color: white }
+aside { padding: 1rem 1.25rem; background: var(--tint); border-left: .2rem solid var(--accent) }
+.entries h2 { font-size: 2.15rem; padding: 2.4rem 0 .8rem; border-bottom: 2px solid var(--ink) }
+article { padding: 1.65rem 0 1.75rem; border-bottom: 1px solid var(--rule) }
+article:target { box-shadow: -.28rem 0 #ce731b; padding-left: 1.1rem }
+.meta { font-size: .92rem; color: var(--muted); gap: .4rem 1rem }
+.meta a { font-weight: 750 }
+article h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); margin: .65rem 0 .7rem }
+article p { color: #354d59; max-width: 80ch }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.2rem 0 0 }
+dt { color: var(--muted) }
+dd { font-size: .9rem; overflow-wrap: anywhere }
+ul { list-style: none; padding: 0 }
+li { margin-top: .35rem }
+.back { display: inline-block; margin-block: 1rem; font-size: .92rem }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding: 1.3rem 0 2rem; font-size: .9rem }
+@media (min-width: 54rem) and (min-height: 43rem) {
+  nav { position: sticky; top: 1rem }
+}
+@media (max-width: 54rem) {
+  main { display: block; padding-top: 1.5rem }
+  nav { grid-template-columns: 1fr 1fr; margin-bottom: 1.6rem }
+}
+@media (max-width: 40rem) {
+  .wrap { width: 90% }
+  .mast div, .start { gap: .35rem .85rem }
+  .start { font-size: .94rem }
+  .start a, .mast a, footer a { padding-block: .3rem }
+  dl { display: block }
+  dl > div { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr); margin-top: .75rem }
+  dt { padding-top: .22rem }
+  li:first-child { margin-top: 0 }
+  dd a { display: inline-block; padding-bottom: .27rem }
+  nav { gap: .85rem }
+}
+@media (max-width: 24rem) {
+  nav { grid-template-columns: 1fr }
+}
+@media print {
+  header { background: white; color: black }
+  .mast, .start, .kicker, .skip, nav, .back { display: none }
+  main { display: block }
+  article { break-inside: avoid }
+  h2 { break-after: avoid }
+  .intro p:not(.kicker), a { color: black }
+}

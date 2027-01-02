@@ -3,11 +3,12 @@
 Benchmark code and replication evidence for the
 [fastEmbedR R package](https://github.com/tkcaccia/fastEmbedR).
 
-Start with the [benchmark guide](benchmarks/README.md) or the
-[figure and table index](benchmarks/publication-benchmarks.csv). Each entry
-points to its runbook, code, and recorded evidence. Run
-`python3 -B benchmarks/check-publication-benchmarks.py --links` for
-clickable paths to the indexed items.
+Browse the [reproduction guide](https://tkcaccia.github.io/fastEmbed-extra/)
+to find the protocol, code and evidence for each figure and table in the main
+article and supplement. Each study link points to a specific Git revision.
+The [benchmark guide](benchmarks/README.md) and
+[figure and table index](benchmarks/publication-benchmarks.csv) are also
+available in this repository.
 
 ## Reproduce results
 
@@ -30,6 +31,23 @@ The final article and supplement will be linked after the publication
 benchmarks are verified.
 
 [fastEmbedR reference manual](https://tkcaccia.github.io/fastEmbedR/reference/)
+
+## Build the reproduction guide
+
+From a clean checkout, use Git and Python 3.10 or later. No packages or
+network access are needed. Choose a new or empty output directory.
+
+```sh
+python3 -B tools/build-replication-site.py --output ../replication-site
+python3 -B tools/test-replication-site.py
+```
+
+Open `../replication-site/index.html` locally. The builder checks the
+[benchmark map](benchmarks/publication-benchmarks.csv) against the
+[publication index](manuscript/jss/replication/publication-index.csv)
+and verifies that linked study files exist at the checked-out commit.
+Only the generated HTML and stylesheet belong on the site. The checks
+do not run the benchmarks or confirm new numerical results.
 
 ## Package checks
 
