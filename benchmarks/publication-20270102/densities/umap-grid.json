@@ -1,0 +1,15 @@
+{
+  "method": "umap",
+  "rows": 1000000000,
+  "bins_per_axis": 1024,
+  "grid_dtype": "little-endian uint64",
+  "grid_sha256": "13190421d2247ea87188f67082d83e429e565ae062d735fd42a675a69520878b",
+  "points_counted": 1000000000,
+  "max_bin_count": 419119,
+  "rendered_extent": [
+    -16.36188853263855,
+    16.36842692375183,
+    -16.35220778465271,
+    16.37810767173767
+  ]
+}

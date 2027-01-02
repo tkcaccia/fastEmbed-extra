@@ -26,6 +26,15 @@ STATUS = {
     "verified_complete_mac_series": "Verified Mac series",
     "verified_measured": "Verified measurements",
     "verified_terminal_with_capacity_and_quality_failures": "Includes failed fits",
+    "verified_worked_example": "Worked example",
+    "verified_measured_distinct_stage_scopes": "Measured stages differ",
+    "verified_terminal_with_capacity_limits": "Includes memory limits",
+    "verified_ada_rerun": "Recomputed on Ada",
+    "verified_terminal_two_cohorts": "Two benchmark cohorts",
+    "verified_terminal": "Verified outcomes",
+    "verified_component_fixtures": "Component checks",
+    "verified_measured_single_fit": "One fit per setting",
+    "verified_complete_layouts": "Complete layouts",
 }
 
 
@@ -48,11 +57,16 @@ def manifests():
     ids = set()
     for row, (key, refs) in zip(rows, entries, strict=True):
         doc, kind, number, _ = key
-        anchor = f"{doc}-{kind}-{number.lower()}"
+        anchor = f"{doc}-{kind.replace(' ', '-')}-{number.lower()}"
         valid = r"[1-9][0-9]*" if doc == "article" else r"S[1-9][0-9]*"
+        if kind == "example figure" and doc == "article":
+            valid = r"E[1-9][0-9]*"
+        elif kind not in ("figure", "table"):
+            raise ValueError(f"Invalid display kind: {key}")
         if (checks.display_key(row) != key or doc not in displays
-                or kind not in ("figure", "table") or not re.fullmatch(valid, number)
+                or not re.fullmatch(valid, number)
                 or anchor in ids or not row["display_title"].strip()
+                or row["evidence_status"] not in STATUS
                 or not row["scope_and_remaining_gaps"].strip()):
             raise ValueError(f"Invalid publication display: {key}")
         ids.add(anchor)
@@ -116,12 +130,13 @@ def navigation(displays):
     groups = []
     for doc, title in DOCUMENTS.items():
         links = [f'<h2>{link("#" + doc, title)}</h2>']
-        for kind in ("figure", "table"):
+        for kind in ("example figure", "figure", "table"):
             anchors = [f'<a href="#{anchor}" aria-label="{title}, {kind} {row["number"]}">'
                        f'{row["number"]}</a>' for anchor, row, _ in displays[doc]
                        if row["kind"] == kind]
             if anchors:
-                links.append(f'<h3>{kind.capitalize()}s</h3><div>{"".join(anchors)}</div>')
+                label = "Worked example" if kind == "example figure" else kind.capitalize() + "s"
+                links.append(f'<h3>{label}</h3><div>{"".join(anchors)}</div>')
         groups.append("<section>" + "".join(links) + "</section>")
     return '<nav aria-label="Jump to a figure or table">' + "".join(groups) + "</nav>"
 

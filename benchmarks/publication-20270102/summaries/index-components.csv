@@ -1,0 +1,5 @@
+method,logical_rows,operation,check
+knn,10000000000,sparse rank-30 tail and CUDA planner,300000000000 logical edges and 1000 planned shards
+pca,10000000000,CPU covariance and projection tail,exact scores for streamed and mapped input with 2 and 3 columns
+tsne,10000000000,CPU attraction,maximum error 1.63e-8 in 2D and 1.23e-8 in 3D
+umap,10000000000,CPU attraction and negative sampling,2D and 3D updates matched and guards held at 10000000000 and 10000032768 rows

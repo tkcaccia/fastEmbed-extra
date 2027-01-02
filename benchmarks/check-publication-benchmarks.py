@@ -20,10 +20,10 @@ COMPILED_AUX = {
     "article": "fastEmbedR_JSS.aux",
     "supplement": "fastEmbedR_JSS_supplement.aux",
 }
-LABEL = re.compile(r"^\\newlabel\{((fig|tab):[^}]+)\}\{\{(S?\d+)\}\{")
+LABEL = re.compile(r"^\\newlabel\{((fig|tab):[^}]+)\}\{\{([SE]?\d+)\}\{")
 CONTENTS = re.compile(
-    r"^\\@writefile\{lo[ft]\}\{\\contentsline\s*\{(figure|table)\}"
-    r"\{\\numberline\s*\{(S?\d+)\}"
+    r"^\\@writefile\{lo[fte]\}\{\\contentsline\s*\{(figure|table|examplefigure)\}"
+    r"\{\\numberline\s*\{([SE]?\d+)\}"
 )
 
 
@@ -73,10 +73,15 @@ def compiled_displays(build_dir):
         with (build_dir / name).open(encoding="utf-8") as handle:
             for line in handle:
                 if match := CONTENTS.match(line):
-                    captions[match.groups()] += 1
+                    kind, number = match.groups()
+                    if kind == "examplefigure":
+                        kind = "example figure"
+                    captions[kind, number] += 1
                 if match := LABEL.match(line):
                     label, prefix, number = match.groups()
                     kind = "figure" if prefix == "fig" else "table"
+                    if number.startswith("E") and prefix == "fig":
+                        kind = "example figure"
                     labels[kind, number] += 1
                     displays[document, kind, number, label] += 1
         if not captions or labels != captions or any(count != 1 for count in captions.values()):
@@ -94,10 +99,14 @@ def check(build_dir=None):
         errors.append("publication index must identify distinct displays")
     if build_dir is not None:
         computed = compiled_displays(build_dir)
+        if list(computed) != list(expected):
+            errors.append("publication order differs from compiled displays")
         for key in computed.keys() - expected.keys():
             errors.append(f"compiled display missing from index: {display_name(key)}")
         for key in expected.keys() - computed.keys():
             errors.append(f"indexed display missing from the compiled PDFs: {display_name(key)}")
+    if list(map(display_key, publication)) != list(map(display_key, mapping)):
+        errors.append("display mapping differs from publication order")
     for key in expected.keys() - observed.keys():
         errors.append(f"missing display mapping: {display_name(key)}")
     for key in observed.keys() - expected.keys():

@@ -14,6 +14,11 @@ available in this repository.
 
 - [Run the Section 4 flow18 example](benchmarks/worked-example-flow18/README.md)
   to download public input and reproduce the t-SNE and UMAP layouts.
+- [Rebuild Figures 1–5, S2 and S3](benchmarks/publication-20270102/README.md)
+  from the published summaries and density counts. This reproduces the
+  plots without downloading individual observations or repeating a fit.
+- [Check Figure 6](manuscript/jss/replication/figure6-current/README.md)
+  against the GPU timings, quality measurements and recorded failures.
 - [Replay the retained figures and tables](manuscript/jss/replication/replay-map.md)
   with compact inputs. The replay guide specifies the required software
   and the original timing scope.
@@ -38,6 +43,7 @@ From a clean checkout, use Git and Python 3.10 or later. No packages or
 network access are needed. Choose a new or empty output directory.
 
 ```sh
+python3 -B benchmarks/publication-20270102/verify.py
 python3 -B tools/build-replication-site.py --output ../replication-site
 python3 -B tools/test-replication-site.py
 ```

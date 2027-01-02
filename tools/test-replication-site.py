@@ -74,7 +74,8 @@ class GuideTest(unittest.TestCase):
         with (ROOT / "benchmarks/publication-benchmarks.csv").open(
                 newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
-                key = f'{row["document"]}-{row["kind"]}-{row["number"].lower()}'
+                kind = row["kind"].replace(" ", "-")
+                key = f'{row["document"]}-{kind}-{row["number"].lower()}'
                 self.assertIn("#" + key, site.hrefs)
                 expected[key] = []
                 for column in ("runbook", "runner", "evidence"):

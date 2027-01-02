@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Figures 2, 3, and 8 from one audited Table S2 rerun ledger."""
+"""Draw CPU comparison panels. The standalone CLI keeps the historical numbering."""
 
 import argparse
 from collections import defaultdict
@@ -199,8 +199,11 @@ def draw(output, family, datasets, results, snapshot, publication=False):
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(.154, .975 if publication else .900),
                frameon=False, ncol=2, fontsize=8.2, handletextpad=.35,
                columnspacing=1.2, borderaxespad=0)
-    fig.text(.162, .045, "Point and whisker show median and range across three seeds. "
-             "A diamond surrounds an eligible single long fit.", color=MUTED, fontsize=8.2)
+    key = "Point and whisker show median and range across three seeds."
+    if any(cell["status"] in TIMED_STATUSES and cell["status"] != "pass"
+           for cell, _, _ in entries):
+        key += " A diamond surrounds an eligible single long fit."
+    fig.text(.162, .045, key, color=MUTED, fontsize=8.2)
     fig.savefig(output.with_suffix(".pdf"), metadata={"CreationDate": None, "ModDate": None})
     if not publication:
         fig.savefig(output.with_suffix(".png"), dpi=180)

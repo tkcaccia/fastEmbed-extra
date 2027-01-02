@@ -1,4 +1,6 @@
-# Supplement provenance
+# Historical supplement provenance
+
+The table numbers below describe the archived edition. Use the [January replay map](replay-map.md) for current identifiers and measurements.
 
 The numbered items follow first callout order. The [source page records](supplement-evidence/source-page-lineage.md) identify the archived supplement and the bundled page extracts.
 

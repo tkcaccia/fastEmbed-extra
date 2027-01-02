@@ -1,0 +1,15 @@
+{
+  "method": "tsne",
+  "rows": 1000000000,
+  "bins_per_axis": 1024,
+  "grid_dtype": "little-endian uint64",
+  "grid_sha256": "229ea96b97cc29d45ebb801d92a6a7d09547a6ad09a736d2ce1bca7e11b6ebbf",
+  "points_counted": 1000000000,
+  "max_bin_count": 65487,
+  "rendered_extent": [
+    -161.09360864257812,
+    131.83164575195312,
+    -151.16935327148437,
+    141.75590112304687
+  ]
+}
