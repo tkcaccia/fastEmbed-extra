@@ -19,6 +19,15 @@ available in this repository.
   plots without downloading individual observations or repeating a fit.
 - [Check Figure 6](manuscript/jss/replication/figure6-current/README.md)
   against the GPU timings, quality measurements and recorded failures.
+  To check the software separately, run
+  `python3 tools/verify-figure6-sources.py /path/to/faissR /path/to/fastEmbedR`
+  with full local clones on `main`. Five of the eight source trees match
+  public commits. For the other three, the script verifies the base
+  revisions and identifies the missing historical patches. Researchers
+  with those patches can supply their directory as a third argument.
+  The script checks each patch against the recorded SHA-256 digest and
+  reconstructs the tested tree in a temporary Git repository. Plot
+  reproduction uses the published measurements and requires no patches.
 - [Replay the retained figures and tables](manuscript/jss/replication/replay-map.md)
   with compact inputs. The replay guide specifies the required software
   and the original timing scope.
