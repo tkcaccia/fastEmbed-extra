@@ -1,13 +1,55 @@
 # Figure 6. Resident t-SNE from a fixed neighbor graph
 
-This study used the two package trees identified by the
-[resident t-SNE source records](../../../manuscript/jss/replication/figure6-current/source-locks.csv).
-Use the [CUDA installation instructions](../file-backed-knn/README.md#build-and-prepare-once)
-in an isolated library. In place of the two KNN revisions, check out
+## Install the resident t-SNE build
+
+The [Figure 6 source records](../../../manuscript/jss/replication/figure6-current/source-locks.csv)
+identify the two public commits used for this curve,
 [faissR 2eb68be](https://github.com/tkcaccia/faissR/commit/2eb68be53dc4587628d855b6e2f66df5c5889a35)
 and [fastEmbedR 1970e1b](https://github.com/tkcaccia/fastEmbedR/commit/1970e1b535da009d7b4e7939ca3467902502ac65).
-Install faissR first. Neither package needs Python. The external monitor
-and scoring scripts use Python 3 with NumPy and SciPy.
+The file-backed replay uses different revisions. From `resident-current`,
+set `FAISSR_SRC` and `FASTEMBEDR_SRC` to local Git clones containing the
+resident commits. Set `CUDA_HOME`, `CUVS_HOME` and `NCCL_HOME` to the Linux
+installation roots. Use R 4.6.0 or later and install the R dependencies,
+including digest, float and jsonlite. The monitor and scoring scripts need
+Python 3, NumPy and SciPy.
+
+The following commands verify each Git tree, stage the sources and install
+faissR before fastEmbedR in an isolated library. Resolving the historical
+`Remotes` field automatically would select a different faissR commit.
+
+```bash
+set -euo pipefail
+stage=$(mktemp -d)
+mkdir "$stage/lib"
+export R_LIBS="$stage/lib${R_LIBS:+:$R_LIBS}"
+unset FAISS_HOME
+export FAISSR_REQUIRE_FAISS=1 FAISSR_FAISS_SOURCE=bundled
+export FAISSR_USE_CUDA=1 FAISSR_REQUIRE_CUDA=1 FAISSR_CUDA_ARCH=120
+export FAISSR_CUDA_PTX_ARCH=none FAISSR_USE_CUVS=1 FAISSR_REQUIRE_CUVS=1
+export FAISSR_USE_CUVS_COMPACT=1
+export FASTEMBEDR_USE_CUDA=1 FASTEMBEDR_REQUIRE_CUDA=1 FASTEMBEDR_CUDA_ARCH=120
+export FASTEMBEDR_USE_NCCL=1
+Rscript --vanilla tsne-builds.R > "$stage/sources.csv"
+while IFS=, read -r package revision tree; do
+    case "$package" in
+        faissR) src=$FAISSR_SRC ;;
+        fastEmbedR) src=$FASTEMBEDR_SRC ;;
+        *) exit 1 ;;
+    esac
+    test "$(git -C "$src" rev-parse "$revision^{tree}")" = "$tree"
+    mkdir "$stage/$package"
+    git -C "$src" archive "$revision" | tar -xf - -C "$stage/$package"
+    sed -i "1a RemoteSha: $revision" "$stage/$package/DESCRIPTION"
+    R CMD INSTALL -l "$stage/lib" "$stage/$package" </dev/null
+done < "$stage/sources.csv"
+Rscript --vanilla -e 'source("figure6-tsne.R"); print(check_tsne_builds())'
+```
+
+Keep this `R_LIBS` on the worker. Before fitting, the worker verifies the
+installed revisions and saves both native library hashes in
+`fit/embedding-graph.json`. It checks them again after the fit, outside the
+timer. Different compilers may produce different binaries from the same
+source.
 
 ## Prepare once
 

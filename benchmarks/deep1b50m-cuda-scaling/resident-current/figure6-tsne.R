@@ -1,6 +1,7 @@
 # From resident-current, after preparing the inputs with inputs.py.
 # This worker never builds KNN and never supplies starting coordinates.
 source("measure.R", local = TRUE)
+source("tsne-builds.R", local = TRUE)
 
 check_scaling_pca <- function(cfg, n, devices) {
     stopifnot(isTRUE(cfg$prepared_knn), identical(cfg$keep_knn, FALSE),
@@ -39,6 +40,7 @@ check_file <- function(path, expected) {
 }
 
 run_scaling <- function(work, dest, cards, validator) {
+    packages <- check_tsne_builds()
     n <- 50000000L
     devices <- seq_len(cards) - 1L
     stopifnot(cards %in% c(1L, 2L, 4L, 8L), dir.exists(work),
@@ -70,9 +72,10 @@ run_scaling <- function(work, dest, cards, validator) {
         "372c42ffaf7f28fb18dbdd9a3a0af3cc5253d965243e9403e62ee26e1869a3b7"
     publish_receipt("embedding-graph", list(sha256 = expected,
         matches_original = original, devices = ids, audit = audit,
-        distance_check = distances), dest)
+        distance_check = distances, packages = packages), dest)
     fit <- measure_current("tsne",
         function() timed_scaling_tsne(x, graph, devices), dest)
+    stopifnot(identical(packages, check_tsne_builds()))
     if (original) stopifnot(isTRUE(fit$config$repair_upload_rows == 17309))
     y <- file.path(dest, "xy.f32")
     checked <- export_layout(fit$layout, n, y)

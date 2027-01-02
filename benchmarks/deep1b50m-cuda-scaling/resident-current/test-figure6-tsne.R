@@ -33,6 +33,24 @@ run_scaling_tsne <- function(x, graph, devices, workers, seed) {
         timings = cbind(elapsed = c(knn = 1, initialization = 3, embedding = 2)))
 }
 bad <- function(expr) stopifnot(inherits(try(force(expr), silent = TRUE), "try-error"))
+pins <- tsne_sources()
+stopifnot(identical(pins$package, c("faissR", "fastEmbedR")),
+    identical(substr(pins$exact_public_commit, 1L, 7L),
+        c("2eb68be", "1970e1b")))
+packages <- setNames(lapply(pins$exact_public_commit, function(rev)
+    list(revision = rev, native_sha256 = strrep("a", 64L))), pins$package)
+stopifnot(identical(check_tsne_builds(rev(packages)), rev(packages)))
+other <- read.csv("../file-backed-knn/replay-pins.csv",
+    colClasses = "character")
+for (name in pins$package) {
+    wrong <- packages
+    wrong[[name]]$revision <- other$revision[other$package == name]
+    bad(check_tsne_builds(wrong))
+}
+bad(check_tsne_builds(packages["faissR"]))
+packages$faissR$native_sha256 <- "invalid"
+bad(check_tsne_builds(packages))
+cat("PASS resident t-SNE source lock and rejection of file-backed builds\n")
 for (width in c(1L, 2L, 4L, 8L)) {
     devices <- seq_len(width) - 1L
     fit <- timed_scaling_tsne(x, f$graph, devices)
