@@ -109,8 +109,9 @@ coordinates.
   used 20 optimizer workers when bound to 24, 32 or 40 cores, as
   recorded in `native_host_workers`.
 - [Table S8](summaries/index-components.csv) records synthetic operations
-  at ten billion logical rows. These checks do not measure a complete
-  search, PCA or embedding at that scale.
+  at ten billion logical rows. [Run the component checks](indexing/README.md)
+  on a Linux CPU with synthetic data. They exercise the specified operations
+  without performing a complete search, PCA or embedding at that scale.
 - [Table S9 and Figure S3](summaries/imagenet.csv) compare three t-SNE
   settings on 1,281,167 ImageNet rows. The timed fit excludes KNN,
   PCA and output. The class check searched the full layout for each
