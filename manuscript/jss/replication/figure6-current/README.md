@@ -27,7 +27,9 @@ article's existing figure label. These steps require no GPUs or raw data.
   index construction, search and graph return or file output. The resident
   planner selected different index settings for one and multiple GPUs.
   All measured KNN configurations exceeded 0.99 recall on 128 exact
-  queries and on a held-out subset of 64.
+  queries and on a held-out subset of 64. Separate instructions cover
+  [resident KNN](../../../../benchmarks/deep1b50m-cuda-scaling/resident-current/knn-scaling.md)
+  and the [file-backed KNN protocol](../../../../benchmarks/deep1b50m-cuda-scaling/file-backed-knn/README.md).
 - **t-SNE.** The fastEmbedR times include neighbor repair, CUDA PCA,
   affinity preparation and 750 iterations at perplexity 30.
 - **Fuzzy UMAP.** The fastEmbedR times include building the fuzzy graph,
