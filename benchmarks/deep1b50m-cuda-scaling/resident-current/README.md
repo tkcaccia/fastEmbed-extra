@@ -1,4 +1,8 @@
-# Figure 6. Resident Deep1B 50M with initialization included
+# Resident Deep1B 50M with initialization included
+
+This directory documents the earlier resident comparison. See
+[Figure 6](../../../manuscript/jss/replication/figure6-current/README.md)
+for the current resident and file-backed data and rendering instructions.
 
 The [29 December resident UMAP comparison](umap-scaling.md) reports one
 to eight GPUs on the same saved graph. It includes fresh spectral

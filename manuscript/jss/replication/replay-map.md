@@ -33,37 +33,30 @@ To recalculate seed ranges from the companion receipts, add
 [workstation runbook](../../../benchmarks/workstation-deep1b-embedding-scaling-20261214/README.md)
 for the separate Linux and macOS comparison.
 
-### Resident GPU comparison
+### GPU scaling on Deep1B 50M
 
-Verify the Figure 6 terminal receipts when importing new results, as
-described in the [resident comparison runbook](../../../benchmarks/deep1b50m-cuda-scaling/resident-current/README.md).
-To verify the published measurements and redraw Figure 6 alone, use base R
-with Cairo graphics and DejaVu Sans. From the publication source directory
-run the following commands.
+Run these commands from the JSS source directory with R, Cairo graphics
+and Liberation Sans installed.
 
-```sh
-GPU_RUN="$COMPANION/benchmarks/deep1b50m-cuda-scaling/resident-current"
-(cd "$GPU_RUN/results" && sha256sum -c SHA256SUMS)
-cmp "$GPU_RUN/results/figure6.csv" replication/figure6-current/figure6.csv
-cmp "$GPU_RUN/render.R" replication/figure6-current/render.R
-Rscript --vanilla replication/figure6-current/render.R \
-  replication/figure6-current/figure6.csv figures/resident-gpu-scale.pdf pair
-```
+    (cd replication/figure6-current && sha256sum --check --strict SHA256SUMS)
+    Rscript --vanilla replication/figure6-current/verify.R replication/figure6-current
+    Rscript --vanilla replication/figure6-current/render.R replication/figure6-current/figure6.csv figures/resident-gpu-scale.pdf
 
-The first column measures neighbor search. The other two columns start
-with a resident feature matrix and precomputed neighbors. Each package
-computes its own initial layout. The t-SNE time includes PCA and all 750
-iterations. The fuzzy UMAP time includes graph construction, spectral
-initialization and all 200 epochs. The cuML fits with precomputed neighbors
-use one GPU. The [integrated eight-GPU RAPIDS workflow](../../../benchmarks/deep1b50m-cuda-scaling/rapids-integrated-8gpu/RESULTS.md)
-includes neighbor search and has a separate timing definition.
+The [plot data and timing definitions](figure6-current/README.md) cover
+the 1 January audit of 50 million Deep1B vectors. The three columns show
+KNN, t-SNE and UMAP. Search is timed separately. The four cuML UMAP
+fits all used one GPU and supplied initial coordinates. The integrated
+RAPIDS comparison in Section 6.5 uses its own timer and appears only
+in the text. The verification script recomputes the difference from
+[the supplied-start records](figure6-current/rapids-umap.csv) and the
+cuVS search time. The original comparison is documented in the
+[eight-GPU workflow](../../../benchmarks/deep1b50m-cuda-scaling/rapids-integrated-8gpu/RESULTS.md).
 
-The cuVS KNN curve uses the one- and two-card measurements from 11 December.
-The earlier embedding fits used supplied coordinates and are excluded.
-The archived receipt audit below reproduces that earlier cohort only.
+To audit only the historical paired study that supplied the cuVS observations,
+use the following command from the JSS source directory.
 
 ```sh
-OLD_RUN="$COMPANION/benchmarks/deep1b50m-cuda-scaling/resident-paired-20261211"
+OLD_RUN="../../benchmarks/deep1b50m-cuda-scaling/resident-paired-20261211"
 python3 -B replication/audit-figure6-receipts.py "$OLD_RUN/verified-receipts" "$OLD_RUN/report.py"
 ```
 

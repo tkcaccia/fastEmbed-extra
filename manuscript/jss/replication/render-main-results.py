@@ -207,8 +207,9 @@ def render_gpu(_archived_rows=None, output=ROOT.parent / "figures"):
     target = output / "resident-gpu-scale.pdf"
     with TemporaryDirectory(dir=output) as tmp:
         pdf = Path(tmp) / target.name
+        run(["Rscript", "--vanilla", current / "verify.R", current], check=True)
         run(["Rscript", "--vanilla", current / "render.R",
-             current / "figure6.csv", pdf, "pair"], check=True)
+             current / "figure6.csv", pdf], check=True)
         pdf.replace(target)
 
 

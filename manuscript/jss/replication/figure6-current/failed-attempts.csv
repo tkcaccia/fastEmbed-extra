@@ -1,0 +1,3 @@
+method,software,version,gpus,initialization,status,attempt_duration_s,failed_attempt_peak_ram_gib,failed_attempt_peak_vram_gib,diagnosis,receipt_sha256
+tsne,RAPIDS cuML,26.12.00,1,pca,cuda_capacity,72.92090463399654,92.7180404663086,89.1611328125,"GPU allocation of 12,400,000,000 bytes failed.",2560dee01ab86b8cfae075010ec464dcf70bdaa24d1493d11953094cc959c68f
+umap,RAPIDS cuML,26.12.00,1,spectral,nonfinite_layout,243.13028099900112,94.58601379394531,90.6591796875,At least one nonfinite coordinate. First occurrence and count unknown.,6059ea4900580759f4bcafdbda53d1bd04018f067734a32628b8cc3193b0e574

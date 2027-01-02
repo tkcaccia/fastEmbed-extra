@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/resident-gpu-scale.pdf}
+\caption{GPU scaling on 50 million Deep1B vectors using RTX PRO 6000
+Blackwell cards. Each row shares a logarithmic scale. Embedding times
+exclude neighbor search. For \mbox{\pkg{fastEmbedR}}, KNN uses
+\pkg{faissR} and embedding times include initialization. The four open
+circles at one GPU show \pkg{cuML} UMAP fits with a supplied start and
+different neighbor graphs. We offset the symbols for clarity. Times
+are single observations except for resident t-SNE on four and eight
+GPUs, where we show the median of two runs. Memory panels show peak
+host RAM, peak simultaneous VRAM across cards and the largest peak
+on any one card.}
+\label{fig:gpu-scale}
+\end{figure}

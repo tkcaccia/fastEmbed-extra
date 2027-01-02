@@ -1,0 +1,102 @@
+{
+  "sha256": "88b90add13069c999c3194e4bb7357c163aac999a0d23a4a5e401022aefb16aa",
+  "predictor_sha256": "e3e42ce79480a146b46441bc5a80a0aeb9d744e419a0d732b7c34f1a7fdf8864",
+  "logical_bytes": 115200,
+  "group_properties": [
+    {
+      "size": 16,
+      "features": 2,
+      "max_internal": 0.0118201169,
+      "min_external": 1.3491183678,
+      "min_strictly_closer_peers": 234,
+      "min_rank": 235
+    },
+    {
+      "size": 31,
+      "features": 2,
+      "max_internal": 0.0352287585,
+      "min_external": 1.3491183678,
+      "min_strictly_closer_peers": 106,
+      "min_rank": 107
+    }
+  ],
+  "directed_cross_pairs": 992,
+  "ranks": {
+    "1": {
+      "per_component": {
+        "16": {
+          "slots": 16,
+          "same": 0,
+          "cross": 16,
+          "saved_rank_30": 0
+        },
+        "31": {
+          "slots": 31,
+          "same": 30,
+          "cross": 1,
+          "saved_rank_30": 30
+        }
+      },
+      "slots": 47,
+      "cross_id_order": 17,
+      "shared_order_range": [
+        16,
+        32
+      ],
+      "arbitrary_per_row_min": 0,
+      "mean_random_permutation": 21.565217
+    },
+    "15": {
+      "per_component": {
+        "16": {
+          "slots": 240,
+          "same": 80,
+          "cross": 160,
+          "saved_rank_30": 80
+        },
+        "31": {
+          "slots": 465,
+          "same": 300,
+          "cross": 165,
+          "saved_rank_30": 300
+        }
+      },
+      "slots": 705,
+      "cross_id_order": 325,
+      "shared_order_range": [
+        240,
+        480
+      ],
+      "arbitrary_per_row_min": 0,
+      "mean_random_permutation": 323.478261
+    },
+    "30": {
+      "per_component": {
+        "16": {
+          "slots": 480,
+          "same": 165,
+          "cross": 315,
+          "saved_rank_30": 165
+        },
+        "31": {
+          "slots": 930,
+          "same": 589,
+          "cross": 341,
+          "saved_rank_30": 589
+        }
+      },
+      "slots": 1410,
+      "cross_id_order": 656,
+      "shared_order_range": [
+        480,
+        736
+      ],
+      "arbitrary_per_row_min": 240,
+      "mean_random_permutation": 646.956522
+    }
+  },
+  "earlier_predictor_16_rows_at_15": {
+    "within": 240,
+    "total": 240
+  }
+}

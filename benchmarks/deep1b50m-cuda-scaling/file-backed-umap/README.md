@@ -1,8 +1,9 @@
 # File-backed CUDA UMAP validation
 
 This independent check exercises the coordinated optimizer on one and two
-GPUs. [Figure 6](../resident-current/README.md) uses resident fits. These
-runs write to a fresh output directory and leave its results untouched.
+GPUs. It writes to a fresh output directory and leaves the measurements in
+[Figure 6](../../../manuscript/jss/replication/figure6-current/README.md)
+untouched.
 
 Use Linux with an exclusive allocation, two visible NVIDIA GPUs, NCCL,
 `nvidia-smi`, R with CUDA and NCCL builds of fastEmbedR and faissR, jsonlite,

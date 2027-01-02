@@ -216,5 +216,5 @@ python3 -Bs score_float.py "$INPUT" "$UMAP_START" "$OUTPUT/fits" "$OUTPUT/float"
 
 The historical edge-motion probe failed to improve neighborhood
 preservation and was discarded. It is outside the reproducible comparison.
-Use [resident-current](../resident-current/) for Figure 6. Each estimator
-there computes its own starting positions within its timed fit.
+See [Figure 6](../../../manuscript/jss/replication/figure6-current/README.md)
+for the scaling measurements and the initialization used by each method.

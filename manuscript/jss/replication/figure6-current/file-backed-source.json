@@ -1,0 +1,16 @@
+{
+  "faissR": {
+    "base_commit": "2eb68be53dc4587628d855b6e2f66df5c5889a35",
+    "modified": true,
+    "tree": "bd894035d33dd70d131bc36fb9c69c575e8bb790",
+    "sha256": "60ba09f3aa7833bb97de4c901bbb2eee59d77ab73d1b22388014390d1705d5de",
+    "gzip_sha256": "e8ebf99fb6b3943817b0d91c29ef3c2ccaa4723411628fece2d78f6945f88f81"
+  },
+  "fastEmbedR": {
+    "base_commit": "8e8cc18c753e4bac2375343b1092953b1cb51542",
+    "modified": true,
+    "tree": "25c2bc208b107124d61025dc126bfd718722625c",
+    "sha256": "50cb2f585ba033b9b3615f3493dea0c6c06bd34b43a18603229a6028315990f8",
+    "gzip_sha256": "bc87dda495ca1fc5a54448cd38e7654dfba3dc6f844a3217dbbd80ee0dddafdf"
+  }
+}
