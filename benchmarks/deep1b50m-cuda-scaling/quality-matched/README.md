@@ -2,6 +2,8 @@
 
 The published scaling comparison allowed each workflow to build a different neighbour graph. This companion experiment asks how much of a quality difference persists with **identical input neighbours and initial coordinates**. It does not replace the 50-million-row scaling comparison.
 
+See the [50M CUDA checkpoint diagnostic](corner/README.md) for the separate analysis of 42 coincident points in a file-backed fit. The offline check uses only the Python standard library.
+
 ## Run
 
 Use the same source-locked CUDA builds of faissR and fastEmbedR as the scaling tests. Keep the package build receipt and the hashes of these scripts with each result. The R environment needs float and jsonlite. The [RAPIDS lock](../resident-paired-20261211/runtime/recovery/locks/rapids-lock.txt) includes cuML 26.06.00, CuPy 14.1.1, NumPy 2.4.6 and SciPy 1.16.3. Its [cuML estimator](https://github.com/rapidsai/cuml/blob/v26.06.00/python/cuml/cuml/manifold/umap/umap.pyx) accepts supplied coordinates and KNN arrays. Select a single visible GPU for this diagnostic. The enclosing job can use additional GPUs for the separate scaling tests.

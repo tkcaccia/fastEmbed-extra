@@ -9,7 +9,11 @@ import itertools
 import json
 import math
 from pathlib import Path
+from statistics import median
 import sys
+
+from check_cpu_tables import verify_cpu_tables
+from replay_figure2_controls import verify as verify_controls
 
 
 ROOT = Path(__file__).resolve().parent
@@ -123,6 +127,50 @@ def verify_comparisons():
     expected = itertools.product(datasets, ("tsne", "umap"), (1, 2, 4, 8, 12, 16, 24, 32, 40))
     check({(r["dataset"], r["method"], int(r["workers"])) for r in rows} == set(expected),
           "CPU scaling grid")
+    for row in rows:
+        bound = int(row["workers"])
+        limit = row["dataset"] == "MetRef" and row["method"] == "umap"
+        check(int(row["native_host_workers"]) == (min(20, bound) if limit else bound),
+              "CPU optimizer workers")
+        check(0 < int(row["reported_rss_through_call_kib"])
+              <= int(row["reported_worker_peak_rss_kib"]), "CPU peak memory scopes")
+
+
+def verify_usps():
+    archive = ROOT.parents[1] / "provenance/runs/20261127-usps-umap-graphs-a1"
+    manifest = (archive / "SHA256SUMS").read_bytes()
+    expected = "fc1ba9cedbf68d3ab847e712a1acf21933eaa328e5a0894f3f20804994e089aa"
+    check(hashlib.sha256(manifest).hexdigest() == expected, "USPS archive manifest")
+    for line in manifest.decode("ascii").splitlines():
+        digest, name = line.split("  ", 1)
+        check(hashlib.sha256((archive / name).read_bytes()).hexdigest() == digest, name)
+    evidence = archive / "evidence"
+    ref = json.loads((evidence / "reference.json").read_bytes())
+    check(ref["exact"] and ref["n"] == 11000 and ref["k"] == 30
+          and ref["n_eval"] == 2000, "USPS neighbor or evaluation scope")
+    modes = ("fuzzy", "binary")
+    fits = {mode: {} for mode in modes}
+    for seed in range(41, 47):
+        for mode in modes:
+            path = evidence / f"{mode}-{seed}.json"
+            fit = json.loads(path.read_bytes())
+            cfg = fit["config"]
+            check(fit["status"] == "pass" and fit["actual_backend"] == "cpu"
+                  and fit["mode"] == mode and fit["seed"] == seed
+                  and fit["n"] == ref["n"] and fit["k"] == ref["k"]
+                  and fit["knn_seconds"] == 0 and cfg["n.cores_effective"] == 2
+                  and cfg["n_epochs"] == 200, f"USPS protocol: {path.name}")
+            if seed != 41:  # Both warm-ups are audited but excluded from the medians.
+                fits[mode][seed] = (
+                    fit["seconds"], cfg["graph_elapsed_sec"],
+                    cfg["initialization_elapsed_sec"], fit["peak_through_fit_kib"] / 1024,
+                    fit["trustworthiness"], fit["preservation"])
+    print("Table S5: mode, call s, graph s, init s, peak MiB, trust@30, preserve@30")
+    for mode, cases in fits.items():
+        cells = map(median, zip(*cases.values()))
+        print("{}, {:.3f}, {:.3f}, {:.3f}, {:.1f}, {:.4f}, {:.4f}".format(mode, *cells))
+    ratio = median(fits["binary"][s][0] / fits["fuzzy"][s][0] for s in fits["fuzzy"])
+    print(f"USPS median paired binary/fuzzy call time ratio: {ratio:.2f}")
 
 
 def verify_other_tables():
@@ -149,6 +197,10 @@ def verify_other_tables():
 if __name__ == "__main__":
     verify_sources()
     verify_workstations()
+    verify_cpu_tables()
+    verify_controls((ROOT / "summaries/figure2-controls.csv").read_text(encoding="utf-8"),
+                    ROOT / "summaries/workstations.csv")
     verify_comparisons()
     verify_other_tables()
-    print("Verified the January aggregate files, four count grids and eight summary tables.")
+    verify_usps()
+    print("Verified the January aggregate files, four count grids and eight summary tables plus Figure 2 controls.")

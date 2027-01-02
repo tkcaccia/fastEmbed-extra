@@ -21,7 +21,7 @@ matches the index against the labels and numbers emitted by LaTeX.
 | Article Figure 6 | [Resident and file-backed GPU scaling](../manuscript/jss/replication/figure6-current/README.md) · [Separate integrated eight-GPU workflow](deep1b50m-cuda-scaling/rapids-integrated-8gpu/RESULTS.md) |
 | Supplementary Table S3 | [CUDA archive and follow-up cohorts](publication-20270102/summaries/cuda-comparison.csv) |
 | Supplementary Table S4 | [Comparator protocol](../manuscript/jss/replication/supplement-evidence/s4-comparator-contract.csv) |
-| Supplementary Table S5 and Figure S1 | [Paired USPS fuzzy and binary UMAP fits](../provenance/runs/20261127-usps-umap-graphs-a1/manifest.md) |
+| Supplementary Table S5 and Figure S1 | [Paired USPS fuzzy and binary UMAP fits](../manuscript/jss/replication/supplement-evidence/s6-manifest.md) |
 | Supplementary Tables S6 and S7 | [Resident CPU t-SNE and UMAP scaling](publication-20270102/summaries/cpu-scaling.csv) |
 | Supplementary Table S8 | [Ten-billion-row component checks](publication-20270102/summaries/index-components.csv) |
 | Supplementary Table S9 and Figure S3 | [ImageNet affinity comparison](publication-20270102/summaries/imagenet.csv) |

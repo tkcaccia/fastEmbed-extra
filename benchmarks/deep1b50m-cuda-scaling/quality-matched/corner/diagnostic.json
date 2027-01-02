@@ -1,0 +1,153 @@
+{
+  "dataset": "Deep1B",
+  "rows": 50000000,
+  "seed": 42,
+  "commits": {
+    "fastEmbedR": "f3ef446f8bec1eaf9a58f46f2b76805b7dd515f8",
+    "faissR": "897223468e82aa562c52322a65bc9dedecddaa9e"
+  },
+  "settings": {
+    "backend": "coordinated CUDA",
+    "storage": "file-backed",
+    "devices": 1,
+    "dimensions": 2,
+    "graph": "reciprocal fuzzy",
+    "scheduled_epochs": 200,
+    "negative_sample_rate": 5,
+    "learning_rate": 1,
+    "min_dist": 0.1,
+    "repulsion_strength": 1,
+    "coordinate_limit": 16
+  },
+  "group": {
+    "rows": 42,
+    "directed_unit_weight_edges": 1590,
+    "directed_external_edges": 0,
+    "degree_histogram": {
+      "41": 30,
+      "30": 12
+    }
+  },
+  "measured": {
+    "spectral_sha256": "79c0bd26ad3d35bc74076cfa604601391bb80f8689bacacc6ee42f86ef111fc0",
+    "checkpoints": [
+      {
+        "epoch": 1,
+        "edge_visits": 2591816408,
+        "distinct_group_pairs": 42,
+        "x_range": [
+          -0.590924322605133,
+          -0.505076229572296
+        ],
+        "y_range": [
+          0.209745720028877,
+          0.245583102107048
+        ],
+        "at_corner": 0,
+        "hash": "79c0bd26ad3d35bc74076cfa604601391bb80f8689bacacc6ee42f86ef111fc0"
+      },
+      {
+        "epoch": 2,
+        "edge_visits": 5183632816,
+        "distinct_group_pairs": 1,
+        "x_range": [
+          -16,
+          -16
+        ],
+        "y_range": [
+          16,
+          16
+        ],
+        "at_corner": 42,
+        "hash": "f8d39064146948f6b6ddf709db63a92b4ccbb6cf4efefd85d286d6db76b26862"
+      }
+    ],
+    "checkpoint_2_reload_verified": true
+  },
+  "modeled": {
+    "first_active_index": 1,
+    "device_power_approximation": {
+      "negative_draws": 6360,
+      "negative_updates": 6360,
+      "unclamped_xy_range": [
+        [
+          -258.6607360839844,
+          -234.00241088867188
+        ],
+        [
+          97.71279907226562,
+          109.75810241699219
+        ]
+      ],
+      "minimum_overshoot_xy": [
+        218.00241088867188,
+        81.71279907226562
+      ],
+      "predicted_corner_rows": 42,
+      "predicted_corner_xy": [
+        -16,
+        16
+      ],
+      "attraction": {
+        "signed_sum_xy": [
+          0.0,
+          0.0
+        ],
+        "sum_row_norms": 606.0345511332995
+      },
+      "repulsion": {
+        "signed_sum_xy": [
+          -10200.654167175293,
+          4247.5012855529785
+        ],
+        "sum_row_norms": 11049.749501171207
+      }
+    },
+    "ordinary_power": {
+      "negative_draws": 6360,
+      "negative_updates": 6360,
+      "unclamped_xy_range": [
+        [
+          -259.8612976074219,
+          -232.71644592285156
+        ],
+        [
+          97.17787170410156,
+          110.22235870361328
+        ]
+      ],
+      "minimum_overshoot_xy": [
+        216.71644592285156,
+        81.17787170410156
+      ],
+      "predicted_corner_rows": 42,
+      "predicted_corner_xy": [
+        -16,
+        16
+      ],
+      "attraction": {
+        "signed_sum_xy": [
+          0.0,
+          0.0
+        ],
+        "sum_row_norms": 603.0270561974347
+      },
+      "repulsion": {
+        "signed_sum_xy": [
+          -10175.6216506958,
+          4237.09822845459
+        ],
+        "sum_row_norms": 11022.641785558571
+      }
+    }
+  },
+  "source_sha256": {
+    "cuda_trace": "63a7860b5e6e10056d21cefc67df80aac0bbd9912e97a844e6ee3e00cd9dbb37",
+    "diagnostic_runner": "b6af4e45a63b4fe98e3dabc56e5e38e3393caf45acd6009ca379bcaaf70f892a",
+    "host_model": "105333c9c440441cb8d1bfe4c2b3161dccfaff9fb7513b1d19972acebf7d9097",
+    "host_report": "5c97e1f0e6c1e51d781c375b3dd3b4ea9bfc3dad5c96b19f8ce314046d12d25d",
+    "graph_offsets": "f3b7238adab03cf92f5b0aadfaae476671593aca3169206f35a54f31aa22035a",
+    "graph_pairs": "5a479185d278618930fafccab4f57744ef9a0d53a2c5154fae57ca612faaafa5",
+    "graph_tiles": "484db3d332d59251e2bea4bb2d0abd425fa882dc6bf2f81414f9c6e8b69cd21e"
+  }
+}

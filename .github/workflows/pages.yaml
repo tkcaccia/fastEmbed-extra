@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 -B benchmarks/check-publication-benchmarks.py
           python3 -B benchmarks/publication-20270102/verify.py
+          python3 -IB benchmarks/deep1b50m-cuda-scaling/quality-matched/corner/verify.py
           python3 -B tools/test-replication-site.py
       - name: Verify the Figure 6 data
         working-directory: manuscript/jss/replication/figure6-current

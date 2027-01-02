@@ -35,13 +35,10 @@ directory that does not exist.
 Rscript --vanilla benchmarks/worked-example-flow18/code.R NEW_OUTPUT_DIR
 ```
 
-The USPS comparison is now Table S5. Its [source record](supplement-evidence/s6-manifest.md)
-keeps the original file name. To replay Figure S1 from the retained page,
-run this command from `manuscript/jss`.
-
-```sh
-python3 -B replication/render-supplement-usps.py replication/supplement-evidence/usps-source-page.pdf supp-usps-umap.pdf --page 1
-```
+The `verify.py` command also prints both rows of Table S5
+and the within-seed binary/fuzzy time ratio. The
+[USPS guide](supplement-evidence/s6-manifest.md) gives the command and
+software versions for rendering Figure S1 from the archived page.
 
 ## GPU scaling on Deep1B 50M
 

@@ -139,6 +139,5 @@ benchmark replication materials in fastEmbed-extra.
    document that limitation. Before submitting to JSS, build the final
    PDFs from editable source and reconcile them with the checked results.
 
-Apply the repository guidance to new runs and editorial work. [fastEmbed-extra
-coordination instructions](../../AGENTS.md) · [Scientific writing
-guidance](https://github.com/tkcaccia/agent-guide/blob/3063c74ceb7fcc9f472f4727ff30acf406310b26/11-scientific-writing/AGENTS.md)
+Use the [replication guide](replication/README.md) to match each display
+to its inputs and verification commands before revising a result.

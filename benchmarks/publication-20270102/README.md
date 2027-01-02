@@ -15,7 +15,11 @@ python3 -B benchmarks/publication-20270102/render_comparisons.py output
 ```
 
 The first command checks the [file hashes](SHA256SUMS), grid counts,
-timing sums, eligibility and coverage. Each following script renders the indicated figures. Use the versions
+timing sums, eligibility and coverage. It also checks [all 586 printed
+cells](check_cpu_tables.py) across Tables S2, S6 and S7, including
+rounding, footnotes, row order and the distinction between peak memory
+through fitting and peak memory through worker exit. Each rendering script
+uses the summaries for the indicated figures. Use the versions
 below for each command to match the reference hashes. The final command
 checks all seven published outputs. Font and graphics libraries
 can also affect file hashes.
@@ -47,6 +51,15 @@ coordinates.
   fresh spectral initialization and optimization with checkpoints.
   The two fits used different package revisions. The common 2,048-row
   panel identifies the sample used for quality scoring only.
+- [Figure 2 controls](summaries/figure2-controls.csv) list the 117 completed
+  fits by seed, backend and storage mode, with a fingerprint for each fit
+  record. All used 30 neighbors, perplexity 30 and 250 + 500 iterations.
+  The [timing check](replay_figure2_controls.py) recomputes the minimum,
+  median and maximum in each of the 43 measured configurations and checks
+  all five memory refusals. Resident fits report the PCA solver. For
+  file-backed fits we inferred PCA from the worker and package source
+  because the records identify only the initialization backend.
+  These records do not establish identical starting coordinates.
 - [Figures 2 and 3 and Table S11](summaries/workstations.csv) cover six
   Deep1B sizes from 1M to 50M. Each system used eight CPU workers or one
   GPU. Fit times exclude KNN. Time and memory fields give the median
@@ -81,10 +94,20 @@ coordinates.
   describes a separate proposal. The editable supplement assembles
   panels A and B in `supplement-body.tex` from `replication/supplement-s3.tex`
   and `replication/dec17-cuda-comparison/s3-a3-panel.tex`.
+- [Table S5 and Figure S1](../../manuscript/jss/replication/supplement-evidence/s6-manifest.md)
+  compare two UMAP workflows on USPS. The verifier reads the original
+  job records and prints the measured medians and paired time ratio.
+  The figure uses both archived layouts from seed 42.
 - [Tables S6 and S7](summaries/cpu-scaling.csv) cover 644 resident CPU
   fits in 216 configurations. Both methods used supplied neighbors.
   The single-worker Deep1B 10M entries are single fits. The other 214
-  cells report three-fit medians. Peak worker RSS is in KiB.
+  cells report three-fit medians. The tables use
+  `reported_rss_through_call_kib` divided by 1,048,576 to give peak
+  resident memory in GiB at fit return. The separate
+  `reported_worker_peak_rss_kib` includes subsequent scoring and can
+  be higher. The `workers` field counts bound cores. On MetRef, UMAP
+  used 20 optimizer workers when bound to 24, 32 or 40 cores, as
+  recorded in `native_host_workers`.
 - [Table S8](summaries/index-components.csv) records synthetic operations
   at ten billion logical rows. These checks do not measure a complete
   search, PCA or embedding at that scale.

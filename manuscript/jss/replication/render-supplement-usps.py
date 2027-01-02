@@ -19,7 +19,7 @@ COLORS = ("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
 def render(source, destination, page):
     with tempfile.TemporaryDirectory(prefix="fer-usps-render-") as temp:
         prefix = Path(temp) / "page"
-        subprocess.run(["/usr/bin/pdftoppm", "-f", str(page), "-l", str(page), "-singlefile",
+        subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-singlefile",
                         "-r", str(DPI), "-png", str(source), str(prefix)], check=True)
         page = Image.open(prefix.with_suffix(".png")).convert("RGB")
         panels = [page.crop(tuple(round(value * DPI / 72) for value in box))

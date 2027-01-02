@@ -32,8 +32,8 @@ available in this repository.
   with compact inputs. The replay guide specifies the required software
   and the original timing scope.
 - [Run the generated-data CPU example](manuscript/jss/replication/README.md)
-  on an ordinary workstation. The example pins gpuinfo, faissR and fastEmbedR
-  and uses up to two CPU workers.
+  on an ordinary workstation. The guide identifies the tested
+  faissR and fastEmbedR versions. The example uses up to two CPU workers.
 - [Acquire and prepare the research data](DATASETS.md). The workstation, Ada,
   and CUDA runbooks list their own hardware and resource requirements.
 - [Read the numerical evidence audit](benchmarks/numerical-validation.md)

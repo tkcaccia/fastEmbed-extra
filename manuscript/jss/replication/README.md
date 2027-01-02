@@ -7,33 +7,47 @@ The [replay guide](replay-map.md) gives the commands for the retained results.
 
 ## Small CPU reproduction on generated data
 
-Start with the [pinned clean Linux CPU replay](../../../provenance/runs/20261126-jss-current-clean-cpu-a1/manifest.md)
-for the exact build recipe, package pins, and captured `sessionInfo()`.
-It checks the resident and file-backed routes with generated data and
-supplied neighbors on a fresh CPU-only installation.
+From the repository root, run the following in a shell on a Linux
+workstation with R 4.6 and the packages below installed. No GPU,
+input downloads or access to a cluster are needed for the example.
 
-The [fastEmbedR 47915ac replay](../../../provenance/runs/20261126-jss-small-cpu-release-47915ac-a3/manifest.md)
-includes the 192-row generated example and its captured `sessionInfo()`.
-It checks CPU resident and file-backed KNN, PCA, t-SNE and UMAP,
-plus Leiden and Louvain on the same graph. The replay uses at most
-two CPU workers and gives the exact package revisions.
+```sh
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1 TZ=UTC
+ctl=benchmarks/linux/jss-memory-aware-20261124
+Rscript --vanilla "$ctl/reproduce-cpu.R" "$ctl/fit-precomputed.R"
+```
 
-The [clean Linux CPU installation and replay](../../../provenance/runs/20261125-jss-small-cpu-reproduction-a1/manifest.md)
-pins the three package commits and records the build, exit status and
-`sessionInfo()`. It checks independently scored KNN and rank-two PCA,
-t-SNE and UMAP with the same supplied neighbors in resident and file-backed
-storage, and Leiden and Louvain on one prepared graph. The example
-generates its 192-row input and uses at most two CPU workers.
+We ran this command with [faissR 0.1.3](https://github.com/tkcaccia/faissR/commit/897223468e82aa562c52322a65bc9dedecddaa9e)
+and [fastEmbedR 0.2.0](https://github.com/tkcaccia/fastEmbedR/commit/67c2c84628cbeaf83021a5d3680de152e760fb6a)
+on Linux. The [installation guide](https://github.com/tkcaccia/fastEmbedR/blob/main/docs/installation.md)
+lists build requirements. To select these revisions in a fresh R
+library, use the following R commands.
 
-The [resident iris reproduction](../../../provenance/runs/20261126-jss-resident-cpu-reproduction-a2/manifest.md)
-checks the public calls on a newer pinned build with CUDA hidden.
-The script explicitly runs a one-core Leiden fit so a pre-existing
-`n.cores` option does not change its restart configuration.
+```r
+install.packages("remotes")
+Sys.setenv(FAISSR_FAISS_SOURCE = "bundled", FAISSR_USE_CUDA = "0",
+           FASTEMBEDR_USE_CUDA = "0")
+remotes::install_github("tkcaccia/fastEmbedR",
+    ref = "67c2c84628cbeaf83021a5d3680de152e760fb6a", upgrade = "never")
+```
+
+This version of fastEmbedR pins the faissR revision above. The
+[example](../../../benchmarks/linux/jss-memory-aware-20261124/reproduce-cpu.R)
+generates 192 observations with eight features. It checks rank-two
+PCA, compares both KNN results with an exact search and verifies all
+neighbor IDs and distances after writing the shared graph to disk.
+The two recall values should both be 1. The script checks Leiden and
+Louvain on a shared graph and verifies finite coordinates for every
+row from both storage routes. The [embedding calls](../../../benchmarks/linux/jss-memory-aware-20261124/fit-precomputed.R)
+must each report zero neighbor search time. The short t-SNE test
+uses 30 neighbors, perplexity 10 and 20 + 40 iterations. Its times
+do not enter any article comparison.
 
 ## Archived evidence
 
-Use the [benchmark index](../../../benchmarks/publication-benchmarks.csv) for the studies in this
-edition and the [bundled source pages](supplement-evidence/source-page-lineage.md)
-for exact supplementary replay. The historical gallery, KNN routing notes and
-earlier table labels describe archived campaigns. They are separate from the
-current replay inputs.
+The [November console output](../../../provenance/runs/20261126-jss-current-clean-cpu-a1/stdout.txt)
+records a different build. Its helper checksum and site-specific
+installation instructions apply to the original job. Use the command
+above for this checkout. The [source pages](supplement-evidence/source-page-lineage.md)
+identify the preserved historical displays.

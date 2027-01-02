@@ -28,18 +28,31 @@ directory.
 | Dataset | Redistribution in this repository | Acquisition/preparation rule |
 |---|---|---|
 | COIL20 | No | Download from the Columbia Object Image Library provider or another source whose terms permit your use; record image preprocessing. |
-| USPS | No | Obtain from OpenML or the original provider; optional Kaggle replication requires the user's own credentials and acceptance of Kaggle terms. |
+| USPS | No | Load the 11,000 images and 256 pixel values per row from `Rdimtools::usps` in the original order. The OpenML release has a different row count. See the [input check](manuscript/jss/replication/supplement-evidence/s6-manifest.md). |
 | FashionMNIST | No | Download from the Zalando Research release; retain source checksums. |
 | MNIST | No | Download the official IDX files or an equivalent documented public mirror; benchmark flattened 28 by 28 images. |
 | MetRef | No | Load from the KODAMA R package and apply the documented zero-column removal, normalization, scaling, and donor-label procedure. |
 | flow18 and mass41 | No | Use the [opt-SNE marker table download helper](benchmarks/worked-example-flow18/README.md). Obtain labels and preprocessing metadata from the dataset release when needed for a benchmark. |
 | FlowRepository FR-FCM-ZYRM | No | Obtain from FlowRepository accession FR-FCM-ZYRM under its access terms; record channel selection and transformation. |
-| Tabula Muris | No | The bundled benchmark object uses the legacy Seurat droplet/FACS Figshare release (DOI 10.6084/m9.figshare.5821263.v1): 100,102 retained cells, PCA50, and 32 tissue labels. The 70,118-cell Bioconductor `TabulaMurisData` droplet resource is a different preparation. Record QC, normalization, feature selection, PCA, and labels. |
-| Macosko2015 retina | No | Obtain from the Macosko et al. retinal single-cell release/GEO source; record filtering, normalization, feature selection, and labels. |
+| Tabula Muris | No | The benchmark used the legacy Seurat droplet/FACS Figshare release (DOI 10.6084/m9.figshare.5821263.v1): 100,102 retained cells, PCA50, and 32 tissue labels. The 70,118-cell Bioconductor `TabulaMurisData` droplet resource is a different preparation. Record QC, normalization, feature selection, PCA, and labels. |
+| Macosko2015 retina | No | The [GSE63473 study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63473) supplies the original data. The analysis used 44,808 rows and 50 PC scores. The original export did not fully record normalization and feature selection, so a new PCA may differ. |
 | ImageNet features | **Restricted** | The user must obtain ImageNet under ImageNet's terms and generate or lawfully obtain the documented feature representation. Do not upload images, labels tied to restricted files, or derived feature matrices unless redistribution is expressly permitted. |
 
-This table is a reproducibility guide, not legal advice. Verify the current
+The [input records](provenance/runs/20261125-jss-workflow-inputs-crosswalk-a1/inputs.csv)
+give the dimensions and digests for these eleven matrices. Verify the
 provider terms before downloading or redistributing any dataset.
+
+## Deep1B
+
+The separate [Big ANN Deep1B base](https://big-ann-benchmarks.com/neurips21.html)
+has one billion rows and 96 float32 values per row. For Figures 2 and 3,
+take every tenth base vector in the recorded order and use the first
+1, 2, 5, 10, 20 and 50 million rows of that selection. Search within
+each subset. At each size, both workstations reuse the same rank-30
+lists and exclude that search from the embedding time. The
+[workstation guide](benchmarks/publication-20270102/README.md)
+describes the comparison. The billion-row demonstration uses the entire
+base with its own graph.
 
 ## Dataset identity
 
