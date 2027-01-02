@@ -11,7 +11,7 @@ if (!dir.create(out, recursive = TRUE)) stop("Need a fresh output folder")
 options(warn = 1, n.cores = max(2L, g))
 suppressPackageStartupMessages(library(fastEmbedR))
 invisible(suppressPackageStartupMessages(loadNamespace("faissR")))
-stopifnot(as.character(packageVersion("fastEmbedR")) == "0.2",
+stopifnot(packageVersion("fastEmbedR") == "0.2.0",
     as.character(packageVersion("faissR")) == "0.1.3")
 as_dbl <- function(x) {
     if (inherits(x, "float32")) return(float::dbl(x))

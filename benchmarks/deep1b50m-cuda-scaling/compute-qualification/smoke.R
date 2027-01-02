@@ -25,9 +25,6 @@ pca_case <- function(dev) {
     tcrossprod(fit$loadings)
 }
 embedding <- function(dev, method) {
-    prev <- options(fastEmbedR.cuda_wide_csr_build = method == "fresh",
-        fastEmbedR.cuda_wide_csr_reuse = TRUE)
-    on.exit(options(prev))
     if (method == "tsne") return(fastEmbedR::tsne_knn(one$ids, one$distances,
         Y_init = y, n_neighbors = k, perplexity = k, backend = "cuda",
         devices = dev, early_exaggeration_iter = 0L, n_iter = 2L,

@@ -12,6 +12,11 @@ the runtime receipt and the test-script hashes.
 See the [four-GPU results, matched controls and limitations](FOUR-GPU.md).
 These runs use the package sources identified in their build receipts.
 Place `protocol.R` in the working directory for every R worker.
+The current smoke test uses the automatic CUDA graph builder and checks
+that the fresh fit reuses the graph on the devices. Run it with enough
+free GPU memory for that route. The version check accepts equivalent R
+version labels `0.2` and `0.2.0`. Use the recorded source hashes to
+distinguish builds.
 
 ## Input and checks
 
