@@ -2,7 +2,7 @@
 
     python inputs.py prepare SOURCE_FBIN WORK RECORDS
     python inputs.py recall WORK RECORDS PREDICTED.csv
-    python inputs.py score WORK RECORDS {tsne,umap} LAYOUT.f32
+    python inputs.py score WORK RECORDS {tsne,umap} LAYOUT.f32 [--saved-graph-ids IDS.u32]
 
 Both CSV panels and neighbor IDs are one-based. Raw matrices are row-major
 little-endian float32 without an fbin header. The original evaluation panel
@@ -324,6 +324,36 @@ def scored_coordinates(path, n, rows, reference):
     return panel, report
 
 
+def saved_graph_overlap(layout, ids, rows, fit, method, digest, n, k=K):
+    """Compare the original graph links for the panel with neighbors in the entire layout."""
+    require(fit["method"] == method and fit["n"] == n and fit["k"] == k and
+            fit["feature_sha256"] == PREFIX and fit["layout"]["sha256"] == digest,
+            "fit and scored layout differ")
+    stamp = identity(ids)
+    require(stamp[2] == 4*n*k and len(rows) >= 2 and rows == sorted(set(rows))
+            and 1 <= rows[0] <= rows[-1] <= n, "invalid saved graph or evaluation rows")
+    checksum = hashlib.sha256()
+    reference = {}
+    with ids.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 22), b""):
+            checksum.update(chunk)
+        require(checksum.hexdigest() == fit["graph"]["ids_sha256"], "saved graph checksum")
+        for q in rows:
+            stream.seek((q-1)*k*4)
+            links = set(np.frombuffer(stream.read(k*4), "<u4").tolist())
+            require(len(links) == k and q not in links and min(links) >= 1 and
+                    max(links) <= n, "invalid saved graph neighbor")
+            reference[q] = links
+    result = full_overlap(layout, n, reference, digest, k=k)
+    require(identity(ids) == stamp, "saved graph changed during scoring")
+    # This panel uses all evaluation rows. The exact-query split does not apply.
+    result.pop("holdout_hits")
+    result.pop("holdout_slots")
+    result["reference_sha256"] = checksum.hexdigest()
+    result["reference"] = "original one-based graph IDs before any neighbor repair"
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="action", required=True)
@@ -339,6 +369,8 @@ def main():
             sub.add_argument("--output",type=Path)
             if action == "score":
                 sub.add_argument("method",choices=("tsne","umap"))
+                sub.add_argument("--saved-graph-ids", type=Path,
+                                 help="Original ID file for a file-backed fit with fit.json")
             sub.add_argument("result",type=Path)
     a = p.parse_args()
     meta, ref = historical(a.receipt, a.exact)
@@ -354,6 +386,11 @@ def main():
     else:
         features = evaluation_features(a.work/"input.f32", meta)
         y, report = scored_coordinates(a.result, N, meta["evaluation_rows"], ref)
+        if a.saved_graph_ids:
+            fit = json.loads((a.result.parent/"fit.json").read_text())
+            report["saved_graph"] = saved_graph_overlap(
+                a.result, a.saved_graph_ids, meta["evaluation_rows"], fit, a.method,
+                report["sha256"], N)
         metrics = quality(features,y)
         report.update(method=a.method, evaluated_rows=len(y), metrics=metrics,
             k=K, trustworthiness=metrics["30"]["trustworthiness"],

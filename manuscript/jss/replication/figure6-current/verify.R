@@ -78,6 +78,16 @@ stopifnot(nrow(suite) == 24L, all(suite$knn_k == 30L),
           all(u$spectral_steps == ifelse(u$series == "resident", 25, 50)),
           all(u$umap_min_dist == ifelse(u$series == "resident", 0.01, 0.1)))
 
+# Selected queries search the entire layout. Counts have different references
+# and denominators from the within-panel preservation scores.
+file_emb <- subset(emb, series == "file-backed")
+stopifnot(all(emb$exact128_links %in% 0:(128L * 30L)),
+          all(file_emb$saved_graph_links_2000 %in% 0:(2000L * 30L)),
+          all(is.na(emb$saved_graph_links_2000[emb$series == "resident"])))
+for (group in split(file_emb, file_emb$layout_sha256))
+    stopifnot(length(unique(group$exact128_links)) == 1L,
+              length(unique(group$saved_graph_links_2000)) == 1L)
+
 # The two package trees for each build refer to a single benchmark lock.
 locks <- read_data("source-locks.csv")
 cohort <- ifelse(suite$series == "file-backed", "file-backed",

@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -81,6 +82,22 @@ def resource_totals(out, fit):
                 scratch_gib=stage["peak_scratch_bytes"]/2**30)
 
 
+def check_builds(fit):
+    with Path(__file__).with_name("replay-pins.csv").open(newline="") as f:
+        pins = list(csv.DictReader(f))
+    packages = fit.get("packages", {})
+    require(fit.get("protocol") == "file-backed-knn-replay" and
+            set(packages) == {p["package"] for p in pins} == {"faissR", "fastEmbedR"},
+            "missing replay build identities")
+    for pin in pins:
+        pkg = packages[pin["package"]]
+        require(pkg.get("revision") == pin["revision"] and
+                pkg.get("version") == pin["version"] and
+                re.fullmatch("[a-f0-9]{64}", str(pkg.get("native_sha256"))),
+                f"wrong build identity for {pin['package']}")
+    return packages
+
+
 def audit(work, records, out):
     meta, ref = historical(asset("input-receipt.json"), asset("exact-50m.csv"))
     verify(work, records, meta, ref)
@@ -93,6 +110,7 @@ def audit(work, records, out):
             fit["n"] == N and fit["k"] == K and fit["backend"] == "cuda" and
             fit["storage"] == "file-backed" and fit["provider"] == "faissR",
             "wrong fit")
+    packages = check_builds(fit)
     resources = resource_totals(out, fit)
     stamps = {p: identity(p) for p in (folder / "knn.indices.u32",
                                       folder / "knn.distances.f32")}
@@ -103,6 +121,7 @@ def audit(work, records, out):
     require(all(identity(p) == stamp for p, stamp in stamps.items()),
             "graph changed during audit")
     result = dict(cards=fit["width"], rows=N, edges=N*K, hashes=hashes,
+                  protocol=fit["protocol"], packages=packages,
                   resources=resources, quality=quality)
     save(out / "records/knn-audit.json", result)
     print(json.dumps(result, indent=2, allow_nan=False))

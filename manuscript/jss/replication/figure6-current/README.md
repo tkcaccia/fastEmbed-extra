@@ -85,7 +85,9 @@ group over its lifetime.
 panel. Columns ending in `_at_30` refer to ranks within that panel.
 The separate `exact128_links` and `saved_graph_links_2000` counts evaluate
 128 and 2,000 queries against all 50 million positions. Their reference
-neighbors come from exact search and the supplied graph, respectively.
+neighbors come from exact search and the supplied graph before repair,
+respectively. The [file-backed scoring command](../../../../benchmarks/deep1b50m-cuda-scaling/file-backed-embeddings/README.md#measure-one-fit)
+recomputes both counts outside the fit timer.
 The integrated cuML UMAP scored higher on trustworthiness and neighbor
 preservation than either fastEmbedR configuration. Different graphs and
 starts prevent attribution to the optimizer. A [boundary audit](umap-corner-audit.json)

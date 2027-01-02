@@ -1,10 +1,11 @@
 """Small CPU tests. No GPU allocation or input download."""
+import csv
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from audit import check_features, np, resource_totals, scan_graph
+from audit import check_builds, check_features, np, resource_totals, scan_graph
 
 
 class Audit(unittest.TestCase):
@@ -21,6 +22,20 @@ class Audit(unittest.TestCase):
         self.ids.tofile(self.root / "knn.indices.u32")
         self.dist.tofile(self.root / "knn.distances.f32")
         return scan_graph(self.root, 5, 2, block=2)[:2]
+
+    def test_build_identity(self):
+        with Path(__file__).with_name("replay-pins.csv").open(newline="") as f:
+            packages = {p.pop("package"): dict(p, native_sha256="a"*64)
+                        for p in csv.DictReader(f)}
+        fit = dict(protocol="file-backed-knn-replay", packages=packages)
+        self.assertEqual(check_builds(fit), packages)
+        self.assertRaises(ValueError, check_builds, {"versions": {}})
+        self.assertRaises(ValueError, check_builds, dict(fit, protocol="original"))
+        packages["fastEmbedR"]["native_sha256"] = "bad"
+        self.assertRaises(ValueError, check_builds, fit)
+        packages["fastEmbedR"]["native_sha256"] = "b"*64
+        packages["faissR"]["revision"] = "c"*40
+        self.assertRaises(ValueError, check_builds, fit)
 
     def test_quality(self):
         i, d = self.scan()

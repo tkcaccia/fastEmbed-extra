@@ -3,6 +3,18 @@
 file_knn_limits <- list(ram = floor(12.8 * 2^30), vram = 4.625 * 2^30)
 file_knn_input <- "31f974fbc76702e06cd07fb639f313440313745ff2870d20c54d6d0a13c61890"
 
+file_knn_builds <- function(packages) {
+    pins <- read.csv("replay-pins.csv", colClasses = "character")
+    stopifnot(setequal(names(packages), pins$package))
+    for (i in seq_len(nrow(pins))) {
+        pkg <- packages[[pins$package[i]]]
+        stopifnot(identical(pkg$version, pins$version[i]),
+            identical(pkg$revision, pins$revision[i]),
+            isTRUE(grepl("^[0-9a-f]{64}$", pkg$native_sha256)))
+    }
+    packages
+}
+
 file_knn_call <- function(x, prefix, width) {
     stopifnot(length(width) == 1L, width %in% c(1L, 2L, 4L, 8L))
     # Match the original call and let the package select CAGRA settings.
@@ -56,6 +68,7 @@ run_file_knn <- function(work, dest, cards) {
     stopifnot(faissR::cuvs_available(), faissR:::file_cagra_compact_supported_cpp(),
         fastEmbedR:::massive_cuda_device_count_cpp() == width,
         length(unique(fastEmbedR:::massive_cuda_device_uuids(seq_len(width) - 1L))) == width)
+    packages <- file_knn_builds(fixed_packages())
     input <- normalizePath(file.path(work, "input.f32"), mustWork = TRUE)
     stopifnot(file.size(input) == 4 * rows * 96)
     stamp <- check_file(input, file_knn_input)
@@ -77,12 +90,12 @@ run_file_knn <- function(work, dest, cards) {
     peak <- as.numeric(strsplit(hwm, "[[:space:]]+")[[1L]][2L]) * 1024
     file_knn_checks(fit, prefix, width, rows, peak)
     plan <- fit$resources
-    versions <- lapply(c("fastEmbedR", "faissR"), function(p) as.character(packageVersion(p)))
-    names(versions) <- c("fastEmbedR", "faissR")
+    stopifnot(identical(fixed_packages(), packages))
     # Emit a completion record only after both data files and the route pass.
     # Recall and the physical per-card peaks require the separate audits.
     publish_receipt("knn", list(width = width, n = rows, k = 30L, seed = 42L,
-        workers = 8L, input_sha256 = file_knn_input, versions = versions,
+        workers = 8L, input_sha256 = file_knn_input,
+        protocol = "file-backed-knn-replay", packages = packages,
         wall_s = elapsed[["elapsed"]], cpu_s = sum(elapsed[1:2]),
         peak_rss_bytes = peak, io = io$delta, limit = file_knn_limits,
         backend = fit$backend, provider = fit$knn_provider, route = fit$method,
@@ -101,5 +114,6 @@ if (sys.nframe() == 0L) {
     if (length(args) != 3L) stop("Usage: file-backed-knn.R WORK NEW_FIT_DIR CARDS")
     source("../resident-current/knn-scaling.R", local = TRUE)
     source("../resident-current/measure.R", local = TRUE, chdir = TRUE)
+    source("../file-backed-embeddings/export-fixed.R", local = TRUE)
     do.call(run_file_knn, as.list(args))
 }

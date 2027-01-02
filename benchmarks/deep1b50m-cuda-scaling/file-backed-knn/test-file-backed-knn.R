@@ -8,6 +8,18 @@ fixture <- function() {
     root <- tempfile("file-knn-")
     stopifnot(dir.create(root))
     on.exit(unlink(root, recursive = TRUE))
+    pins <- read.csv("replay-pins.csv", colClasses = "character")
+    pkgs <- lapply(seq_len(nrow(pins)), function(i) list(
+        version = pins$version[i], revision = pins$revision[i],
+        native_sha256 = strrep("a", 64L)))
+    names(pkgs) <- pins$package
+    stopifnot(identical(file_knn_builds(pkgs), pkgs))
+    reject(file_knn_builds(pkgs[-1L]))
+    pkgs$faissR$revision <- strrep("a", 40L)
+    reject(file_knn_builds(pkgs))
+    pkgs$faissR$revision <- pins$revision[pins$package == "faissR"]
+    pkgs$fastEmbedR$native_sha256 <- NULL
+    reject(file_knn_builds(pkgs))
     prefix <- file.path(root, "knn")
     n <- 32L
     files <- paste0(prefix, c(".indices.u32", ".distances.f32"))

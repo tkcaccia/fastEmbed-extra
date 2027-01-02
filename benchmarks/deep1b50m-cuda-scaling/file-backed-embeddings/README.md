@@ -73,8 +73,17 @@ python3 -B ../compute-qualification/monitor.py --cards "$CARDS" --timeout 7200 \
   "$GRAPH/knn.distances.f32" "$CARDS" "$OUT/fit"
 test -s "$OUT/fit/fit.json"
 python3 -B ../resident-current/inputs.py score "$WORK" "$META" "$METHOD" \
-  "$OUT/fit/xy.f32" --output "$OUT/quality.json"
+  "$OUT/fit/xy.f32" --saved-graph-ids "$GRAPH/knn.indices.u32" \
+  --output "$OUT/quality.json"
 ```
+
+The scoring step runs outside the fit timer. It checks the graph and
+layout digests against `fit.json`. In `quality.json`, `full_layout.total_hits`
+gives `exact128_links` out of 3,840 links and `saved_graph.total_hits`
+gives `saved_graph_links_2000` out of 60,000. Both searches use all
+50 million output rows, excluding each query itself. The second uses
+the original graph before any neighbor repair, including for t-SNE.
+The separate `metrics` scores rank neighbors within the 2,000-row panel.
 
 [t-SNE](tsne.R) includes duplicate repair with two slots, fresh CUDA
 PCA, 250 exaggerated and 500 ordinary iterations with perplexity 30,

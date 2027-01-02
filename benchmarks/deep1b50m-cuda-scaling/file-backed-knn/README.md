@@ -10,7 +10,7 @@ the independent graph audit and all embedding work.
 ## Scope of replication
 
 The [source record](../../../manuscript/jss/replication/figure6-current/source-locks.csv)
-identifies the builds used for the published values. The faissR commit below
+identifies the builds used for the published values. The faissR replay commit
 matches the measured tree. The fastEmbedR worker used a development tree
 (`25c2bc208b107124d61025dc126bfd718722625c`) without an exact public
 commit. This protocol uses a public snapshot with the same R dispatch for
@@ -23,20 +23,21 @@ separate output directories. Approximate graph construction can vary.
 ## Build and prepare once
 
 Use a fresh Linux environment on RTX PRO 6000 Blackwell hardware with
-R, the packages' R dependencies, CUDA, cuVS, NCCL, Python 3, NumPy and
-SciPy. Set `FAISSR_SRC` and `FASTEMBEDR_SRC` to clean checkouts of
+R, the packages' R dependencies, the R package digest, CUDA, cuVS, NCCL,
+Python 3, NumPy and SciPy. Start in this directory. Set `FAISSR_SRC`
+and `FASTEMBEDR_SRC` to clean checkouts of
 [faissR](https://github.com/tkcaccia/faissR) and
-[fastEmbedR](https://github.com/tkcaccia/fastEmbedR) at the commits below.
+[fastEmbedR](https://github.com/tkcaccia/fastEmbedR) at the commits
+listed in [replay-pins.csv](replay-pins.csv).
 Set `CUDA_HOME`, `CUVS_HOME` and `NCCL_HOME` to the installation roots.
 Install faissR first via `R CMD INSTALL`. Automatic resolution of the
 historical fastEmbedR Remotes field would select another faissR revision.
 
 ```bash
 set -euo pipefail
-test "$(git -C "$FAISSR_SRC" rev-parse HEAD)" = b73523da9bdc0447ef0b17dfa588246fe93ca0be
-test "$(git -C "$FASTEMBEDR_SRC" rev-parse HEAD)" = 7ee6bf8e5c775d083ba18530bddf8fffe6bacf56
-test -z "$(git -C "$FAISSR_SRC" status --porcelain)"
-test -z "$(git -C "$FASTEMBEDR_SRC" status --porcelain)"
+stage=$(mktemp -d)
+mkdir "$stage/lib"
+export R_LIBS="$stage/lib${R_LIBS:+:$R_LIBS}"
 unset FAISS_HOME
 export FAISSR_REQUIRE_FAISS=1 FAISSR_FAISS_SOURCE=bundled
 export FAISSR_USE_CUDA=1 FAISSR_REQUIRE_CUDA=1 FAISSR_CUDA_ARCH=120
@@ -44,11 +45,36 @@ export FAISSR_CUDA_PTX_ARCH=none FAISSR_USE_CUVS=1 FAISSR_REQUIRE_CUVS=1
 export FAISSR_USE_CUVS_COMPACT=1
 export FASTEMBEDR_USE_CUDA=1 FASTEMBEDR_REQUIRE_CUDA=1 FASTEMBEDR_CUDA_ARCH=120
 export FASTEMBEDR_USE_NCCL=1 FASTEMBEDR_USE_ORDERED_SPECTRAL=1 FASTEMBEDR_USE_PACKED_TSNE=0
-R CMD INSTALL --preclean "$FAISSR_SRC"
-R CMD INSTALL --preclean "$FASTEMBEDR_SRC"
+while IFS=, read -r package version revision; do
+    case "$package" in
+        faissR) src=$FAISSR_SRC ;;
+        fastEmbedR) src=$FASTEMBEDR_SRC ;;
+        *) exit 1 ;;
+    esac
+    test "$(git -C "$src" rev-parse HEAD)" = "$revision"
+    mkdir "$stage/$package"
+    git -C "$src" archive "$revision" | tar -xf - -C "$stage/$package"
+    desc="$stage/$package/DESCRIPTION"
+    grep -Fxq "Version: $version" "$desc"
+    sed -i "1a RemoteSha: $revision" "$desc"
+    R CMD INSTALL -l "$stage/lib" "$stage/$package" </dev/null
+done < <(tail -n +2 replay-pins.csv)
+Rscript --vanilla -e 'library(faissR); library(fastEmbedR)
+source("../file-backed-embeddings/export-fixed.R")
+source("file-backed-knn.R")
+print(file_knn_builds(fixed_packages()))'
 ```
 
-Start in this directory. Set `SOURCE_FBIN` to the
+Keep the same library on the worker. The build reads the two commits in
+[replay-pins.csv](replay-pins.csv) directly from Git. It adds the commit
+identifier to each staged DESCRIPTION before installation. The original
+checkouts stay untouched. The worker rejects different revisions before
+the timed call and hashes the two loaded native libraries before and after
+it. A hash identifies a particular binary. Different compilers can produce
+different hashes from the same source. New receipts identify this protocol
+replay separately from the historical measurements.
+
+Set `SOURCE_FBIN` to the
 [100M stride-ten input](../resident-current/README.md#reproduction).
 Use absolute paths for the feature directory `WORK` and input record
 directory `META`. If the resident comparison already prepared this pair,

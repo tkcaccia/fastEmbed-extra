@@ -142,6 +142,44 @@ class InputTest(unittest.TestCase):
             self.assertEqual(scores["full_layout"]["total_slots"], 120)
             self.assertEqual(scores["full_layout"]["layout_sha256"], sha(layout.read_bytes()))
             self.assertEqual(set(scores["metrics"]),{"10","30","100"})
+            self.assertNotIn("saved_graph",scores)
+            # Pick different reference IDs from the exact and within-panel checks.
+            graph = self.work/"knn.indices.u32"
+            graph_ids = (np.arange(n)[:,None] + np.arange(1,31)) % n + 1
+            graph_ids.astype("<u4").tofile(graph)
+            stamp = dict(method="tsne", n=n, k=30, feature_sha256=audit.PREFIX,
+                         graph=dict(ids_sha256=sha(graph.read_bytes())),
+                         layout=dict(sha256=scores["sha256"]))
+            (work/"fit.json").write_text(json.dumps(stamp))
+            out = records/"with-graph.json"
+            invoke("score",work,records,"tsne",layout,"--saved-graph-ids",graph,
+                   "--output",out)
+            extra = json.loads(out.read_bytes())
+            saved = extra.pop("saved_graph")
+            self.assertEqual(extra, scores)
+            self.assertEqual(saved["reference_sha256"],stamp["graph"]["ids_sha256"])
+            self.assertNotIn("holdout_hits",saved)
+            self.assertEqual(saved["total_slots"],220*30)
+            y = x[:n,:2].astype(float)
+            d = ((y[:,None,:]-y[None,:,:])**2).sum(axis=2)
+            np.fill_diagonal(d,np.inf)
+            nearest = np.argsort(d,axis=1,kind="stable")[:220,:30]+1
+            hits = [len(set(a)&set(b)) for a,b in zip(nearest,graph_ids)]
+            self.assertEqual(saved["hits"],hits)
+            self.assertEqual(saved["total_hits"],sum(hits))
+            self.assertEqual(saved["queries"],meta["evaluation_rows"])
+            with self.assertRaisesRegex(ValueError,"fit and scored layout differ"):
+                invoke("score",work,records,"umap",layout,"--saved-graph-ids",graph)
+            graph_ids[-1,0] = 0  # Even corruption outside the panel must be detected.
+            graph_ids.astype("<u4").tofile(graph)
+            with self.assertRaisesRegex(ValueError,"saved graph checksum"):
+                invoke("score",work,records,"tsne",layout,"--saved-graph-ids",graph)
+            graph_ids[0,0] = 1
+            graph_ids.astype("<u4").tofile(graph)
+            stamp["graph"]["ids_sha256"] = sha(graph.read_bytes())
+            (work/"fit.json").write_text(json.dumps(stamp))
+            with self.assertRaisesRegex(ValueError,"invalid saved graph neighbor"):
+                invoke("score",work,records,"tsne",layout,"--saved-graph-ids",graph)
             with self.assertRaises(ValueError):
                 invoke("prepare",source,work,records)
             marker = records/"input.json"
