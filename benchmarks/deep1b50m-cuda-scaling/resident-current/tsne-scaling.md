@@ -61,9 +61,18 @@ features `WORK`, the input records `META` and a new validator file
 
 ```bash
 python3 -B inputs.py prepare "$SOURCE_FBIN" "$WORK" "$META"
+python3 -B inputs.py preflight "$WORK" "$META"
 bash build-validator.sh "$VALIDATOR"
 Rscript --vanilla test-figure6-tsne.R
 ```
+
+To reuse staged data on a different machine, copy `input.f32`,
+`audit-rows.csv` and `evaluation-rows.csv` into `WORK`. Use a fresh local
+`META` directory on that machine. Skip `prepare` and run `preflight`
+before fitting. It checks the complete 19.2 GB feature digest and both
+panels, then records local file identities. Keep those files unchanged
+through scoring. Subsequent checks reuse the local receipt. A receipt
+from a different filesystem cannot establish the identity of a copy.
 
 The test checks the call and PCA records with simulated replies. The
 [worker](figure6-tsne.R) requires the trusted uncompressed graph RDS

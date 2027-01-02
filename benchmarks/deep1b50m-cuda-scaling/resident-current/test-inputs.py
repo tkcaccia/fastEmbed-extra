@@ -91,6 +91,65 @@ class InputTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit.recall(ref,{1:{2,3}},n=5,k=2)
 
+    def test_preflight_after_copy(self):
+        n, d = 8, 3
+        x = np.arange(n*d, dtype="<f4").reshape(n, d)
+        meta = dict(rows=n, dimensions=d, evaluation_rows=[1, 3, 5],
+                    evaluation_sha256=sha(x[[0, 2, 4]].tobytes()))
+        ref = {6: {1}, 7: {2}}
+        records = self.work/"host1"
+        copied = self.work/"copy"
+        copied.mkdir()
+        original = {"input.f32": x.tobytes(),
+                    "audit-rows.csv": audit.row_csv(sorted(ref)),
+                    "evaluation-rows.csv": audit.row_csv(meta["evaluation_rows"])}
+        for name, contents in original.items():
+            (self.work/name).write_bytes(contents)
+            (copied/name).write_bytes(contents)
+
+        def preflight(work, dest):
+            argv = ["inputs.py", "preflight", str(work), str(dest)]
+            with mock.patch("sys.argv", argv):
+                audit.main()
+
+        with mock.patch.multiple(audit, N=n, D=d, PREFIX=sha(x.tobytes())), \
+             mock.patch.object(audit, "historical", return_value=(meta, ref)):
+            preflight(self.work, records)
+            receipt = (records/"input.json").read_bytes()
+            with self.assertRaisesRegex(ValueError, "staged file changed"):
+                preflight(copied, records)
+            self.assertEqual((records/"input.json").read_bytes(), receipt)
+
+            local = self.work/"host2"
+            for name, contents in original.items():
+                # Corrupt a feature outside the evaluation panel or a panel ID.
+                (copied/name).write_bytes(contents[:-1] + bytes([contents[-1] ^ 1]))
+                with self.assertRaisesRegex(ValueError, "SHA-256 mismatch|changed panel IDs"):
+                    preflight(copied, local)
+                self.assertFalse((local/"input.json").exists())
+                (copied/name).write_bytes(contents)
+
+            def replace_file(path, meta):
+                other = self.work/"new.f32"
+                other.write_bytes(x.tobytes())
+                other.replace(path)
+
+            with mock.patch.object(audit, "evaluation_features", side_effect=replace_file):
+                with self.assertRaisesRegex(ValueError, "staged file changed"):
+                    preflight(copied, local)
+            self.assertFalse((local/"input.json").exists())
+            preflight(copied, local)
+            check = json.loads((local/"input.json").read_text())
+            self.assertIsNone(check["input_stage_seconds"])
+            self.assertNotEqual(check["files"], json.loads(receipt)["files"])
+            preflight(copied, local)
+            audit.verify(copied, local, meta, ref)
+            (copied/"input.f32").write_bytes(x.tobytes()[:-1])
+            with self.assertRaisesRegex(ValueError, "staged file changed"):
+                audit.verify(copied, local, meta, ref)
+            with self.assertRaisesRegex(ValueError, "staged feature length"):
+                preflight(copied, self.work/"short")
+
     def test_holdout_threshold_is_strict(self):
         ref = {q: set(range(1,31)) for q in range(101,121)}
         observed = ref.copy()

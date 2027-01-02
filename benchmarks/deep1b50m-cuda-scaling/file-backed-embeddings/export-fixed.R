@@ -23,6 +23,30 @@ fixed_packages <- function() {
     list(fastEmbedR = pkg("fastEmbedR"), faissR = pkg("faissR"))
 }
 
+# Workers and tests run in their own directory. Resolve the pin file
+# when this script is sourced, before a caller can change directories.
+if (sys.nframe() > 0L) {
+    fixed_pin_file <- file.path(normalizePath(".."), "file-backed-knn",
+        "replay-pins.csv")
+}
+
+fixed_builds <- function(packages = fixed_packages()) {
+    pins <- read.csv(fixed_pin_file, colClasses = "character")
+    expected <- c("faissR", "fastEmbedR")
+    stopifnot(identical(sort(pins$package), sort(expected)),
+        identical(sort(names(packages)), sort(expected)),
+        all(grepl("^[0-9a-f]{40}$", pins$revision)))
+    for (i in seq_len(nrow(pins))) {
+        name <- pins$package[i]
+        pkg <- packages[[name]]
+        if (!identical(pkg$version, pins$version[i]) ||
+            !identical(pkg$revision, pins$revision[i]))
+            stop("Install the Figure 6 file-backed revision of ", name)
+        stopifnot(isTRUE(grepl("^[0-9a-f]{64}$", pkg$native_sha256)))
+    }
+    packages
+}
+
 fixed_hash <- function(path, skip = 0L) {
     digest::digest(file = path, algo = "sha256", skip = skip)
 }

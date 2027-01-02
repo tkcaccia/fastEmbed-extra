@@ -16,6 +16,11 @@ repeat the protocol using the public revisions in the
 Keep new measurements separate. Even when layouts agree, the runtime
 can differ. An exact source replay requires the missing patch.
 
+Before scanning the inputs, each worker checks the installed versions and
+commit IDs against [the file-backed pins](../file-backed-knn/replay-pins.csv).
+It checks the identities and native library hashes again after the fit.
+Use the same installation throughout. The checks run outside the timer.
+
 Use an isolated CUDA and NCCL installation with R packages digest,
 float and jsonlite. The auxiliary scripts require NumPy and SciPy.
 Record both source commits, build options and the GPU driver. Run these
@@ -57,11 +62,13 @@ absolute output path `OUT` for each fit. Set `METHOD` to `tsne` or
 `umap`, `CARDS` to 1, 2, 4 or 8 and `CORES` to a comma-separated list
 of eight permitted physical cores. Expose precisely the allocated GPUs
 to both CUDA and the monitor. Stage the features and graph on local
-storage before starting the clock.
+storage before starting the clock. For a copy of the staged input, use
+a fresh local `META` directory for the preflight record.
 
 ```bash
 set -euo pipefail
 umask 077
+python3 -B ../resident-current/inputs.py preflight "$WORK" "$META"
 case "$METHOD" in tsne|umap) ;; *) exit 2 ;; esac
 mkdir "$OUT"
 export OMP_NUM_THREADS=8 OMP_THREAD_LIMIT=8 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1

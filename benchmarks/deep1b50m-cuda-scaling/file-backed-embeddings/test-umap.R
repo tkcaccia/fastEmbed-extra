@@ -1,8 +1,15 @@
 # Offline contract test. No package installation, input graph or GPU required.
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1L])
-source(file.path(dirname(normalizePath(script)), "export-fixed.R"))
+source(file.path(dirname(normalizePath(script)), "export-fixed.R"), chdir = TRUE)
 source(file.path(dirname(normalizePath(script)), "umap.R"))
 reject <- function(x) stopifnot(inherits(try(x, silent = TRUE), "try-error"))
+pins <- read.csv(fixed_pin_file, colClasses = "character")
+packages <- setNames(lapply(seq_len(nrow(pins)), function(i)
+    list(version = pins$version[i], revision = pins$revision[i],
+        native_sha256 = strrep("c", 64L))), pins$package)
+stopifnot(identical(fixed_builds(packages), packages))
+packages$fastEmbedR$revision <- strrep("0", 40L)
+reject(fixed_builds(packages))
 reject(fixed_devices("3"))
 reject(fixed_devices("1.5"))
 for (width in c(1L, 2L, 4L, 8L)) {

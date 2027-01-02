@@ -1,6 +1,7 @@
 """Figure 6 resident input preparation and post-fit audits, outside fit timers.
 
     python inputs.py prepare SOURCE_FBIN WORK RECORDS
+    python inputs.py preflight WORK RECORDS
     python inputs.py recall WORK RECORDS PREDICTED.csv
     python inputs.py score WORK RECORDS {tsne,umap} LAYOUT.f32 [--saved-graph-ids IDS.u32]
 
@@ -145,7 +146,12 @@ def prepare(source, work, records, meta, reference):
         for name in STAGED_FILES:
             (tmp/name).chmod(0o444)
             (work/name).hardlink_to(tmp/name)
-    info = dict(n=N, dimensions=D, k=K, seed=SEED, epochs=200, distance="euclidean",
+    save(records/"input.json", staged_record(work, meta, reference, input_s))
+    print(f"Prepared {N} rows and two one-based panels for package-native initialization", flush=True)
+
+
+def staged_record(work, meta, reference, input_s):
+    return dict(n=N, dimensions=D, k=K, seed=SEED, epochs=200, distance="euclidean",
         input_sha256=PREFIX, input_stage_seconds=input_s, initialization=INITIALIZATION,
         selection="first 50M rows of 100M mod10 fbin, SHA-256 excludes the header",
         evaluation_rows=meta["evaluation_rows"], evaluation_sha256=meta["evaluation_sha256"],
@@ -153,8 +159,27 @@ def prepare(source, work, records, meta, reference):
         evaluation_ids_sha256=EVAL_IDS, audit_ids_sha256=QUERY_IDS, index_base=1,
         exact_sha256=EXACT, receipt_sha256=RECEIPT, numpy=np.__version__, layout_audit=FULL_AUDIT,
         files={name: identity(work/name) for name in STAGED_FILES})
-    save(records/"input.json", info)
-    print(f"Prepared {N} rows and two one-based panels for package-native initialization", flush=True)
+
+
+def preflight(work, records, meta, ref):
+    """Bind copied data to this filesystem once, without replacing prior receipts."""
+    path = records/"input.json"
+    if not path.exists():
+        info = staged_record(work, meta, ref, None)
+        feature = work/"input.f32"
+        require(info["files"]["input.f32"][2] == N*D*4, "staged feature length")
+        check_files(work, info, meta, ref)
+        checksum = hashlib.sha256()
+        with feature.open("rb") as stream:
+            for block in iter(lambda: stream.read(1 << 24), b""):
+                checksum.update(block)
+        require(checksum.hexdigest() == PREFIX, "raw feature prefix SHA-256 mismatch")
+        evaluation_features(feature, meta)
+        check_files(work, info, meta, ref)
+        records.mkdir(parents=True, exist_ok=True)
+        save(path, info)
+    verify(work, records, meta, ref)
+    print(f"Verified local staging for {N} rows and both panels.", flush=True)
 
 
 def verify(work, records, meta, ref):
@@ -169,11 +194,18 @@ def verify(work, records, meta, ref):
             receipt["evaluation_rows"] == meta["evaluation_rows"] and
             receipt["audit_queries"] == sorted(ref) and receipt["holdout_queries"] == sorted(ref)[1::2],
             "wrong input receipt")
+    check_files(work, receipt, meta, ref)
+
+
+def check_files(work, receipt, meta, ref):
+    for name, rows in (("audit-rows.csv", sorted(ref)),
+                       ("evaluation-rows.csv", meta["evaluation_rows"])):
+        expected = row_csv(rows)
+        with (work/name).open("rb") as panel:
+            require(panel.read(len(expected) + 1) == expected, "changed panel IDs")
     for name in STAGED_FILES:
-        require(identity(work/name) == receipt["files"][name], f"staged file changed: {name}")
-    require((work/"audit-rows.csv").read_bytes() == row_csv(sorted(ref)) and
-            (work/"evaluation-rows.csv").read_bytes() == row_csv(meta["evaluation_rows"]),
-            "changed panel IDs")
+        require(identity(work/name) == receipt["files"][name],
+                f"staged file changed: {name}. For a copy, use preflight with fresh records.")
 
 
 def recall(ref, observed, n=N, k=K):
@@ -357,7 +389,7 @@ def saved_graph_overlap(layout, ids, rows, fit, method, digest, n, k=K):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest="action", required=True)
-    for action in ("prepare", "score", "recall"):
+    for action in ("prepare", "preflight", "score", "recall"):
         sub = commands.add_parser(action)
         if action == "prepare":
             sub.add_argument("source",type=Path)
@@ -365,7 +397,7 @@ def main():
         sub.add_argument("records",type=Path)
         sub.add_argument("--receipt",type=Path,default=asset("input-receipt.json"))
         sub.add_argument("--exact",type=Path,default=asset("exact-50m.csv"))
-        if action != "prepare":
+        if action in ("score", "recall"):
             sub.add_argument("--output",type=Path)
             if action == "score":
                 sub.add_argument("method",choices=("tsne","umap"))
@@ -376,6 +408,9 @@ def main():
     meta, ref = historical(a.receipt, a.exact)
     if a.action == "prepare":
         prepare(a.source, a.work, a.records, meta, ref)
+        return
+    if a.action == "preflight":
+        preflight(a.work, a.records, meta, ref)
         return
     verify(a.work, a.records, meta, ref)
     if a.action == "recall":

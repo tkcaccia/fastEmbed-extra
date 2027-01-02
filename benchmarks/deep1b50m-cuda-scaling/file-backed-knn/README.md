@@ -60,9 +60,9 @@ while IFS=, read -r package version revision; do
     R CMD INSTALL -l "$stage/lib" "$stage/$package" </dev/null
 done < <(tail -n +2 replay-pins.csv)
 Rscript --vanilla -e 'library(faissR); library(fastEmbedR)
-source("../file-backed-embeddings/export-fixed.R")
+source("../file-backed-embeddings/export-fixed.R", chdir = TRUE)
 source("file-backed-knn.R")
-print(file_knn_builds(fixed_packages()))'
+print(fixed_builds())'
 ```
 
 Keep the same library on the worker. The build reads the two commits in
@@ -90,6 +90,10 @@ reference is included in the repository. It does not require another fit.
 
 ## Measure one allocation
 
+If you copied the staged inputs, use a fresh local `META` directory.
+The [preflight](../resident-current/tsne-scaling.md#prepare-once) checks
+the feature digest and both query panels before the fit.
+
 Set `CARDS` to 1, 2, 4 or 8. Each allocation needs exactly that many
 otherwise idle GPUs visible to both CUDA and nvidia-smi. Set `OUT` to a
 new absolute path on local storage. Allow 144 GiB for scratch in addition
@@ -100,6 +104,7 @@ working memory and a separate 1.5 GiB context allowance.
 ```bash
 set -euo pipefail
 umask 077
+python3 -B ../resident-current/inputs.py preflight "$WORK" "$META"
 mkdir "$OUT"
 mkdir "$OUT/records"
 here=$PWD

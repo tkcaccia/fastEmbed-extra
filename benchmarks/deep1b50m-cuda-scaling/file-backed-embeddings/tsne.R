@@ -66,6 +66,7 @@ run_tsne <- function(data, ids, distances, cards, dest) {
         requireNamespace("fastEmbedR", quietly = TRUE),
         requireNamespace("faissR", quietly = TRUE), !file.exists(dest))
     devices <- fixed_devices(cards)
+    packages <- fixed_builds()
     check_cuda_width(devices)
     inp <- fixed_inputs(data, ids, distances, n)
     x <- if (inp$format == "fbin") fastEmbedR::massive_matrix(inp$data, format = "fbin") else
@@ -84,12 +85,13 @@ run_tsne <- function(data, ids, distances, cards, dest) {
     cat("END tsne", sprintf("%.6f", as.numeric(Sys.time())), "\n")
     flush(stdout())
     after <- fixed_process()
+    stopifnot(identical(packages, fixed_builds()))
     stopifnot(identical(inp$stamp, file.info(rownames(inp$stamp))[names(inp$stamp)]),
         z$wall_s > 0, is.na(after[3L]) || after[3L] <= fixed_limit$ram)
     check_tsne(z, n, devices, dest, inp$historical)
     receipt <- c(z[c("wall_s", "repair_s", "pca_s", "optimizer_s", "repaired_rows")],
         list(method = "tsne", n = n, k = 30L, perplexity = 30L, seed = 42L,
-            workers = 8L, devices = devices, packages = fixed_packages(), limit = fixed_limit,
+            workers = 8L, devices = devices, packages = packages, limit = fixed_limit,
             graph = inp$graph, feature_sha256 = inp$feature_sha256,
             route = z$fit$backend, iterations = 750L,
             peak_rss_bytes = unname(after[3L]), io = as.list((after - before)[1:2]),
@@ -108,6 +110,6 @@ if (sys.nframe() == 0L) {
     if (length(args) != 5L)
         stop("Usage: Rscript tsne.R DATA_FBIN IDS_U32 DISTANCES_F32 GPUS OUTPUT_DIR")
     script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
-    source(file.path(dirname(script), "export-fixed.R"), local = TRUE)
+    source(file.path(dirname(script), "export-fixed.R"), local = TRUE, chdir = TRUE)
     do.call(run_tsne, as.list(args))
 }

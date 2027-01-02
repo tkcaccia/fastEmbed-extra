@@ -67,6 +67,7 @@ run_umap <- function(data, ids, distances, cards, out) {
         requireNamespace("jsonlite", quietly = TRUE),
         requireNamespace("fastEmbedR", quietly = TRUE),
         requireNamespace("faissR", quietly = TRUE))
+    packages <- fixed_builds()
     check_cuda_width(devices)
     inputs <- fixed_inputs(data, ids, distances, umap_rows)
     stopifnot(dir.create(out, mode = "0700"))
@@ -92,6 +93,7 @@ run_umap <- function(data, ids, distances, cards, out) {
     elapsed <- proc.time() - t0
     stamp("END")
     after <- fixed_process()
+    stopifnot(identical(packages, fixed_builds()))
     stopifnot(elapsed[["elapsed"]] > 0, umap_check(fit, dest, cards, inputs$historical),
         identical(inputs$stamp, file.info(rownames(inputs$stamp))[names(inputs$stamp)]),
         is.na(after[3L]) || after[3L] <= fixed_limit$ram)
@@ -105,7 +107,7 @@ run_umap <- function(data, ids, distances, cards, out) {
     io <- (after - before)[c("read_bytes", "write_bytes")]
     result <- list(method = "umap", width = length(devices), n = umap_rows,
         k = 30L, seed = 42L, workers = 8L, devices = devices, epochs = 200L,
-        packages = fixed_packages(),
+        packages = packages,
         feature_sha256 = inputs$feature_sha256, graph = inputs$graph,
         limit = fixed_limit, import_excluded_s = imported,
         wall_s = elapsed[["elapsed"]], cpu_s = sum(elapsed[1:2]),
@@ -130,6 +132,6 @@ if (sys.nframe() == 0L) {
     if (length(args) != 5L)
         stop("Usage: Rscript umap.R DATA_FBIN IDS_U32 DISTANCES_F32 GPUS OUTPUT_DIR")
     script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1L])
-    source(file.path(dirname(normalizePath(script)), "export-fixed.R"), local = TRUE)
+    source(file.path(dirname(normalizePath(script)), "export-fixed.R"), local = TRUE, chdir = TRUE)
     do.call(run_umap, as.list(args))
 }

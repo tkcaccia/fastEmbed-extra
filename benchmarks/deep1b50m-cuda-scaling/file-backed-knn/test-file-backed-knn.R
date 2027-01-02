@@ -1,5 +1,6 @@
 # Base R only. Exercise dispatch and receipt guards with a tiny fake return.
 # No CUDA, package installation, network access or feature matrix is needed.
+source("../file-backed-embeddings/export-fixed.R")
 source("file-backed-knn.R")
 .knn_current_call <- function(...) list(...)
 reject <- function(expr) stopifnot(inherits(try(force(expr), silent = TRUE), "try-error"))
@@ -13,13 +14,17 @@ fixture <- function() {
         version = pins$version[i], revision = pins$revision[i],
         native_sha256 = strrep("a", 64L)))
     names(pkgs) <- pins$package
-    stopifnot(identical(file_knn_builds(pkgs), pkgs))
-    reject(file_knn_builds(pkgs[-1L]))
+    stopifnot(identical(fixed_builds(pkgs), pkgs))
+    reject(fixed_builds(pkgs[-1L]))
     pkgs$faissR$revision <- strrep("a", 40L)
-    reject(file_knn_builds(pkgs))
+    reject(fixed_builds(pkgs))
     pkgs$faissR$revision <- pins$revision[pins$package == "faissR"]
+    pkgs$fastEmbedR$revision <- NULL
+    reject(fixed_builds(pkgs))
+    pkgs$fastEmbedR$revision <- pins$revision[pins$package == "fastEmbedR"]
+    reject(fixed_builds(c(pkgs, pkgs[1L])))
     pkgs$fastEmbedR$native_sha256 <- NULL
-    reject(file_knn_builds(pkgs))
+    reject(fixed_builds(pkgs))
     prefix <- file.path(root, "knn")
     n <- 32L
     files <- paste0(prefix, c(".indices.u32", ".distances.f32"))

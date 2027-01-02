@@ -51,6 +51,25 @@ def check_sources(data, trace, report):
                     require(source[k] == v, k)
 
 
+def paired_scores(rows):
+    """Check the denominators and report the two pairs in Supplementary Section 2.3."""
+    for seed in ("42", "45"):
+        pair = {r["method"]: r for r in rows if r["seed"] == seed}
+        for method in ("UMAP coordinated", "UMAP inplace"):
+            r = pair[method]
+            scores = []
+            for name in ("primary_2000", "replication_2000"):
+                t, c, p = (float(r[f"{name}_{metric}_at30"]) for metric in
+                           ("trustworthiness", "continuity", "preservation"))
+                require(all(0 <= x <= 1 for x in (t, c, p)), "invalid panel score")
+                links = p * 2000 * 30
+                require(abs(links - round(links)) < 1e-7, "invalid panel hit count")
+                scores.append(f"{t:.3f}/{c:.3f}/{p:.2%}")
+            hits = int(r["exact1024_retained"])
+            require(0 <= hits <= 1024 * 30, "invalid full-layout hit count")
+            print(f"{seed} {method}: {scores[0]}, {scores[1]}, {hits}/30720")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trace", type=Path, help="Original CUDA trace receipt, if available")
@@ -122,6 +141,7 @@ def main():
             require(math.hypot(*stats["signed_sum_xy"]) <= stats["sum_row_norms"],
                     "vector norm bound")
     check_sources(d, args.trace, args.report)
+    paired_scores(fits)
     print("PASS. The first layout matches the start. All 42 tracked rows share "
           "the predicted corner in the second layout.")
     if args.trace or args.report:

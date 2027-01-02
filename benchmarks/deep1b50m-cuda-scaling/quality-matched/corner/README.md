@@ -48,7 +48,15 @@ seeds were 42 and 45. Under the coordinated update all 42 points still
 coincided at the last epoch for both seeds. In-place updates kept all
 42 positions distinct. They took less time but used more host RAM.
 
-The two 2,000-row panels compare neighborhoods within each panel.
+The first 2,000-row panel uses the query rows in the integrated RAPIDS
+comparison. The second has no rows in common with the first. We ranked
+neighbors within each panel. The verifier prints trustworthiness,
+continuity and preservation at 30 neighbors for both panels in that
+order, followed by a separate count of exact links in the full layout.
+These scores support Supplementary Section 2.3. The two fastEmbedR
+optimizers also differ in their accumulation of updates and may draw
+different negative samples. The RAPIDS fit used another graph and start.
+
 The separate full-layout test queried 1,024 points and compared their
 30 closest points in the entire embedding with exact input neighbors.
 For seed 42 the two update orders retained 150 and 162 of 30,720 links.

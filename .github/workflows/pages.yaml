@@ -28,6 +28,11 @@ jobs:
           python3 -B benchmarks/publication-20270102/verify.py
           python3 -IB benchmarks/deep1b50m-cuda-scaling/quality-matched/corner/verify.py
           python3 -B tools/test-replication-site.py
+      - name: Check the Figure 6 package revisions and memory limits on synthetic inputs
+        working-directory: benchmarks/deep1b50m-cuda-scaling/file-backed-knn
+        run: |
+          Rscript --vanilla test-file-backed-knn.R
+          Rscript --vanilla ../file-backed-embeddings/test-umap.R
       - name: Verify the Figure 6 data
         working-directory: manuscript/jss/replication/figure6-current
         run: |
