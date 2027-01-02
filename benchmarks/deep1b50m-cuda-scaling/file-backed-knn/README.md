@@ -122,3 +122,33 @@ python3 -B test_audit.py
 The tests exercise dispatch, invalid data, partial final blocks, recall,
 memory accounting and rejection of incomplete graphs. They use small
 fixtures and make no performance claims.
+
+## Check exact duplicates across two saved graphs
+
+An exact-query sample may miss rare groups of identical rows. After both
+ordinary graph audits succeed, run this optional CPU check outside the
+timed fits. Set `CONTROL` and `CANDIDATE` to the two output directories.
+Both graphs must use the same input in the same row order. The checker
+reads the two saved graphs without changing either one.
+
+```bash
+checkdir=$(mktemp -d)
+g++ -O3 -std=c++20 duplicate-links.cpp -o "$checkdir/duplicate-links"
+python3 -B test_duplicate_links.py "$checkdir/duplicate-links"
+"$checkdir/duplicate-links" "$WORK/input.f32" "$CONTROL/fit" "$CANDIDATE/fit" \
+    > "$checkdir/duplicate-links.json"
+```
+
+This audit covers the 96-variable, rank-30 Deep1B protocol up to 50M rows.
+It accepts a headerless float32 matrix or the same rows with an eight-byte
+fbin header. It needs two passes over the input, one pass over each graph
+and about 1 GiB of RAM on the 50M study input. The checker groups candidate
+matches by fingerprint, then confirms equality of all 96 features. A
+collision or inconsistent zero-distance label stops the check.
+
+For a duplicate group of size *m*, each row can recover at most
+min(30, *m* − 1) distinct non-self matches. Any valid choice among tied
+observations counts. The report separates rows missing any of these
+matches from rows missing every match. A difference in the number of
+matches between independent approximate fits cannot identify its cause.
+This check supplements recall against exact queries.
